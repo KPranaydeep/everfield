@@ -682,7 +682,7 @@ const headsIcon='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circl
 const countButton=g=>'<button data-action="count" class="rsvp '+(g.rsvp.yes?'positive':'')+'" aria-label="Attendance for '+esc(g.name)+' · '+guestCount(g)+'">'+headsIcon+guestCount(g)+'</button>';
 const rule=(g,k)=>k==='all'||(k==='due'&&rule(g,'follow')&&(!g.due||g.due<=today()))||(k==='follow'&&g.sent&&(g.rsvp.state==='Unknown'||g.rsvp.maybe))||(k==='unknown'&&g.rsvp.state==='Unknown')||(k==='yes'&&g.rsvp.yes)||(k==='maybe'&&g.rsvp.maybe)||(k==='no'&&g.rsvp.state==='Declined');
 function changeView(food){
- foodMode=food;foodFilter='all';member='';bySender=false;resetView();render()
+ const current=filter;foodMode=food;foodFilter='all';member='';bySender=false;resetView();filter=current;render()
 }
 $('invitesTab').onclick=()=>changeView(false);
 $('foodTab').onclick=()=>changeView(true);
@@ -826,7 +826,7 @@ $('people').onclick=e=>{
 $('me').onclick=choose;
 function resetView(){tagFilter='';mode='active';filter='All';$('find').value=''}
 function openEvent(id){
- modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;language=getPref(languagePref())==='te'?'te':'en';epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();scope=who;
+ modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;language=getPref(languagePref())==='te'?'te':'en';epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();scope=who;filter=null;
  link=rootLink+(id?'.'+id:'');history.replaceState(null,'',link);
  $('eventName').textContent=titleOf(id);$('total').hidden=false;$('total').textContent='Checking shared status…';
  $('meters').innerHTML='';$('sample').textContent='';$('tabs').innerHTML='';$('scope').innerHTML='';
@@ -852,6 +852,8 @@ function render(){
  $('excluded').setAttribute('aria-pressed',mode==='skipped');$('bin').setAttribute('aria-pressed',mode==='bin');
  const subset=mode==='bin'?deleted:mode==='skipped'?skipped:active.filter(g=>!scope||(scope==='none'?!g.owner:scope===g.owner));
  const count=tally(subset);
+ // Choose the opening tab once, after the current profile's guests have loaded.
+ if(filter===null)filter=!records.archived&&count<subset.length?'Pending':'All';
  $('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(mode==='active'&&k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[mode==='active'?subset.length:active.length,mode==='active'?subset.length-count:active.length-tally(active),mode==='active'?count:tally(active)][i]+'</span></button>').join('');
  const query=$('find').value.trim().toLowerCase();
  if(foodMode){
@@ -1182,7 +1184,7 @@ function importGuests(){
     onlineOnly();
     if(!equal(result,parse())){preview();$('err').textContent='List changed. Review again.';return}
     await save(Object.fromEntries(valid.map(x=>['n'+newId(),x])),true);
-    modal.close();scope='';changeView(false);notify(valid.length+' households added')
+    modal.close();scope='';filter='All';changeView(false);notify(valid.length+' households added')
    })
   }catch(e){$('err').textContent=e.message}
  }
