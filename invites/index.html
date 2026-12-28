@@ -166,6 +166,55 @@ hr{margin:15px 0;border:none;border-top:1px solid var(--line)}
 @media(max-width:650px){.bar{gap:2px}.bar button{padding:6px 4px}.identity{gap:4px}.identity #me{gap:3px}.inactive .who{grid-column:1/3}}
 @media(max-width:370px){.identity #me:after{display:none}.identity button{font-size:.8rem}.identity #share{gap:4px;padding:6px}.brand{letter-spacing:-1px}}
 #app.loading>:not(#alert,#list,.bar),#app.loading #export,#app.loading #backup{display:none}
+#viewMode{display:flex;background:#f4ebe5;padding:4px;gap:4px;border-radius:13px;margin:0 0 15px}
+#viewMode button{flex:1;color:#71564b;font-size:.98rem}
+#viewMode [aria-pressed=true]{background:white;color:var(--wine);box-shadow:0 2px 6px #532a2214}
+#viewMode b{font-size:.83rem;background:#e0eee4;color:#216449;border-radius:12px;padding:1px 8px}
+#foodSummary,#teamCounts,#foodFilters{display:none}
+.food #meters,.food .summary,.food .options,.food #tabs{display:none}
+.food #foodSummary,.food #teamCounts{display:block;border-radius:16px;padding:20px;background:white;border:1px solid var(--line);margin:14px 0}
+.food #foodSummary{background:#fffbf5;border-color:#e6d2be}
+.caterTop,.teamHead,.foodRow,.food #foodFilters{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.food #foodFilters{margin-bottom:12px;scroll-margin-top:10px;justify-content:flex-start;flex-wrap:wrap}
+.overline{color:#865832;letter-spacing:.12em;font-size:.76rem;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.math,.caveat{color:#725d4e;font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
+.math{margin-top:8px}
+.foodStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.foodStats button{flex-direction:column;padding:10px 5px;gap:0;background:white;border-color:var(--line);font-size:.91rem}
+.foodStats strong{font:600 1.6rem var(--serif);color:#68293d}
+.foodStats button:first-child strong{color:var(--green)}
+.foodStats button:hover,.foodStats [aria-pressed=true],.chip{background:#f9eae5;border-color:#ce9d93}
+#teamCounts table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.94rem;font-variant-numeric:tabular-nums}
+#teamCounts th,#teamCounts td{text-align:right;padding:6px;border-bottom:1px solid #eee6e0}
+#teamCounts th:first-child{text-align:left;padding-left:0}
+#teamCounts thead{color:#735c51;font-size:.86rem}
+#teamCounts th button{justify-content:flex-start;text-align:left;color:var(--wine);min-height:34px;padding:2px}
+#teamCounts .chosen{background:#f8eeeb}
+.foodRow{padding:13px 18px;overflow-wrap:anywhere}
+.foodRow+.foodRow{border-top:1px solid var(--line)}
+.rsvp{color:var(--wine);background:#fff7f3;border-color:#eed6c9;font-size:.88rem;padding:7px 12px;line-height:1.28}
+.rsvp.positive{background:#eff8f3;color:var(--green);border-color:#cce6d7}
+.actions:has(.rsvp)>button{min-width:0;flex:1;gap:5px;padding:6px}
+.actions:has(.rsvp) .mark{flex:.8}
+.actions:has(.rsvp) .mark .icon{display:none}
+.foodRow .rsvp{flex:none;max-width:48%}
+.countFields{display:flex;gap:10px;align-items:flex-end}
+.countFields .field{flex:1;min-width:0;margin:3px 0 12px}
+.countFields input{font-size:1.05rem}
+.countHint{background:#f3e8df;border-radius:10px;padding:12px 14px;margin:4px 0 14px;color:#694632;font-size:.94rem;font-weight:500}
+#decline{margin:8px auto 0}
+@media(max-width:650px){
+ #viewMode{margin-bottom:10px}#viewMode button{font-size:.9rem;padding:7px 2px;gap:4px}
+ .food #foodSummary,.food #teamCounts{padding:13px;margin:12px 0}
+ .foodStats{grid-template-columns:repeat(2,1fr);gap:7px;margin:11px 0}
+ .foodStats button{display:grid;grid-template-columns:auto 1fr;text-align:left;column-gap:9px;padding:9px;line-height:1.2}
+ .foodStats strong{grid-row:1/3;font-size:1.35rem}
+ .foodStats small{grid-column:2}
+ .caterTop h2{font-size:1.6rem}.caterTop button{padding:8px 10px}.math,.caveat{font-size:.88rem}
+ .teamHead{flex-wrap:wrap}#teamCounts th,#teamCounts td{padding:5px 3px}#teamCounts th button,#teamCounts thead{font-size:.84rem}
+ .foodRow{padding:12px;gap:7px}.foodRow .rsvp{padding:8px;gap:4px}
+ .foodRow .rsvp .icon{display:none}
+}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
@@ -176,10 +225,12 @@ hr{margin:15px 0;border:none;border-top:1px solid var(--line)}
 <main class="wrap" id="app" hidden>
 <div id="alert" hidden></div>
 <div id="eventBar"><button id="events" class="ghost">Functions</button><button id="newEvent" class="ghost">＋ New function</button></div>
+<div id="viewMode" role="group" aria-label="View"><button id="invitesTab">Invitations</button><button id="foodTab">Food &amp; plates</button></div>
+<section id="foodSummary" aria-label="Plate plan"></section><section id="teamCounts" aria-label="People by family member"></section>
 <section id="meters" aria-label="Invitation progress"></section>
 <section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button></section>
 <div class="controls"><div class="search"><input type="search" id="find" aria-label="Search guests" placeholder="Search guests"></div><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button class="primary" id="add"></button></div>
-<div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
+<div id="foodFilters"></div><div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
 <section id="list" aria-label="Guests"></section>
 <div class="bar"><button id="sync" title="Refresh shared status"></button><button id="backup" class="ghost">Backup</button><button id="export" class="ghost">Export CSV</button></div>
 </main>
@@ -207,7 +258,7 @@ $('decoration').innerHTML=['','right'].map(cls=>'<svg class="art '+cls+'" viewBo
 art();
 $('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
 const seed='RIJbYWazr4/1MJFcaJuLZjqv/3R3/6HqId7AibNtjno27jSGyfTTyol9QT7opaQaxkdQGWr3ouk08f4VExzzyhXFqoXihoUdizmqvV8Vb8n/nCU9iYygZN+VjyKbpF0xBxeKhK5v/GrupkRec4f3NMEQAMaE03P0cgcCCW1kGYPB5PirNXzomXfph5aQF5ZWRnFVjJ2kgzX0vCMoWkjBVIHkMPaVbOOG7Tz6gXOrCITFdzFIbaI0VkfCuJ3MfWT9U3bWksNc0FKPwXu+tQn+qsaipXhjY98ylolttxwEMoeosdeIOW/fUe2zt5JJkqcUwu/5AnxHylr2x7nvGw3E02UY0Rd6ofUvhxdoyeSXlPlQXpGlam66i69LWW3wi539M8cndwknxeMZokMnRsHTr8KbV2He3jHqNor1w8MRoyTBww7kobscUAajb89nXJvZOwczbfJ23W9C6btt5yeijGXLk0oD3QfTJlZnlGsWBsXgCsGAWjl6pYCAuQKWumXmUq9Y3FcBwGoiNHxsjcRppwwGbaDNx1uEyKnXL6VOMOqILA==';
-const settingsBox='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';
+const settingsBox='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';
 const original='Dear {name},\n\nWe’re delighted to invite you and your family to our engagement ceremony. We would love to celebrate this special day with you and receive your blessings. 💐\n\nWith love,\nOur family';
 let key,base,link,names=[],records={},wire={},filter='All',device='',who='',busy=false,reading=false,epoch=0,notifyTimer,success=false,lastCheck=0;
 const modal=$('modal');
@@ -307,13 +358,166 @@ function guest(id){
  const deleted=!!book['d'+id],initial=eventId?(records.roster||[]).includes(id):!data.origin;
  const included=!deleted&&(records['i'+id]??(initial||data.origin===eventId));
  const owner=records['a'+id]??records.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:'');
- return {id,name,phone,...s,lock,other:lock&&(lock.device!==device||lock.by!==who),owner,deleted,included}
+ return {id,name,phone,...s,rsvp:Count.read(records['r'+id]),lock,other:lock&&(lock.device!==device||lock.by!==who),owner,deleted,included}
 }
 const everyone=()=>guestIds().map(guest);
 const guests=()=>everyone().filter(g=>g.included);
 const date=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const msg=()=>records['m'+person]||(eventId?(records.template||'Namaste {name}! 🙏\n\nPlease join us for '+eventTitle()+'.\n\nWith love,\n{sender}'):presets[person]);
 const textFor=g=>msg().replace(/\{(name|sender|function)\}/g,(_,k)=>({name:g.name,sender:who,function:eventTitle()})[k]);
+// Counts are per invitation within one function. A missing response and
+// an explicit decline must stay distinct, including in exported data.
+const Count = {
+  read(v){
+    const [yes,maybe,no]=v||[];
+    if(no===1)return {yes:0,maybe:0,state:'Declined'};
+    const a=Number.isSafeInteger(yes)&&yes>0?yes:0,b=Number.isSafeInteger(maybe)&&maybe>0?maybe:0;
+    return {yes:a,maybe:b,state:b?(a?'Partial':'Estimated'):a?'Confirmed':'Unknown'}
+  },
+  totals(rows){
+    const t={groups:0,sent:0,yes:0,maybe:0,unknown:0,waiting:0,declined:0,pre:0,follow:0};
+    for(const g of rows){
+      if(!g.included)continue;
+      const r=g.rsvp;
+      t.groups++;t.sent+=Number(!!g.sent);
+      t.yes+=r.yes;t.maybe+=r.maybe;
+      if(!g.sent)t.pre+=r.maybe;
+      if(r.state==='Unknown'){t.unknown++;if(g.sent)t.waiting++}
+      if(r.state==='Declined')t.declined++;
+      if(g.sent&&(r.maybe||r.state==='Unknown'))t.follow++;
+    }
+    return t
+  },
+  plan(t,options){
+    const {hosts=0,percent=100,buffer=0}=options||{};
+    const possible=Math.ceil(t.maybe*percent/100);
+    const base=t.yes+possible+hosts;
+    const extra=Math.ceil(base*buffer/100);
+    return {hosts,percent,buffer,possible,base,extra,plates:base+extra}
+  },
+  groups(rows,family,bySender){
+    const names=family.map(f=>f[0]),other=bySender?'Other sender':'Unassigned';
+    const groups=new Map(names.map(n=>[n,[]]));
+    for(const g of rows){
+      if(!g.included)continue;
+      let k=bySender?(g.sent?g.by:'Not invited'):g.owner;
+      if(!names.includes(k))k=bySender&&!g.sent?'Not invited':other;
+      if(!groups.has(k))groups.set(k,[]);
+      groups.get(k).push(g)
+    }
+    return [...groups].map(([name,list])=>({name,...Count.totals(list)}))
+  }
+};
+let foodMode=false,foodFilter='all',bySender=false,member='';
+const guestCount=g=>{
+ const r=g.rsvp;
+ return r.state==='Unknown'?(g.sent?'Add count':'Estimate'):r.state==='Declined'?'Not coming':[r.yes?r.yes+' confirmed':'',r.maybe?r.maybe+' possible':''].filter(Boolean).join(' · ')
+};
+const headsIcon='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6.5 5 0 0 1 13 0v2M16 4a3.5 3.5 0 0 1 0 7M18 14c3 1 4 2 4 6"/></svg>';
+const countButton=g=>'<button data-action="count" class="rsvp '+(g.rsvp.yes?'positive':'')+'" aria-label="Attendance for '+esc(g.name)+' · '+guestCount(g)+'">'+headsIcon+guestCount(g)+'</button>';
+const rule=(g,k)=>k==='all'||(k==='follow'&&g.sent&&(g.rsvp.state==='Unknown'||g.rsvp.maybe))||(k==='unknown'&&g.rsvp.state==='Unknown')||(k==='yes'&&g.rsvp.yes)||(k==='maybe'&&g.rsvp.maybe)||(k==='no'&&g.rsvp.state==='Declined');
+function changeView(food){
+ foodMode=food;foodFilter='all';member='';bySender=false;resetView();render()
+}
+$('invitesTab').onclick=()=>changeView(false);
+$('foodTab').onclick=()=>changeView(true);
+const pl=(n,word)=>n+' '+word+(n===1?'':'s');
+function showFood(active){
+ const t=Count.totals(active),plan=Count.plan(t,records.meal);
+ $('app').classList.toggle('food',foodMode);
+ $('foodTab').setAttribute('aria-pressed',foodMode);$('invitesTab').setAttribute('aria-pressed',!foodMode);
+ $('foodTab').innerHTML='Food &amp; plates'+(plan.plates?' <b>'+plan.plates+'</b>':'');
+ if(!foodMode)return;
+ const unknown=t.unknown?t.unknown+(t.unknown===1?' entry':' entries')+' without a count.'+(t.waiting?' '+t.waiting+' already invited.':''):'Every entry has a count or a decline.';
+ const pending=t.pre?' Possible guests include '+t.pre+' from pending invitations.':'';
+ $('foodSummary').innerHTML='<div class="caterTop"><div><div class="overline">Whole function</div><h2>'+(plan.plates||t.maybe||!t.unknown?pl(plan.plates,'plate'):'No count yet')+'</h2></div><button id="mealSettings" class="outline">'+icon('edit')+'Plan plates</button></div>'+
+ '<div class="math">'+t.yes+' confirmed + '+plan.possible+' of '+t.maybe+' possible ('+plan.percent+'%) + '+plan.hosts+' others + '+plan.extra+' spare ('+plan.buffer+'%)</div>'+
+ '<div class="foodStats">'+[['Confirmed',t.yes,'yes'],['Possible',t.maybe,'maybe'],['No count',t.unknown,'unknown'],['Declined',t.declined,'no']].map(([title,n,k])=>'<button data-filter="'+k+'" aria-pressed="'+(foodFilter===k&&!member)+'"><strong>'+n+'</strong>'+title+'<small>'+(k==='yes'||k==='maybe'?'people':'entries')+'</small></button>').join('')+'</div>'+
+ '<div class="caveat">'+esc(unknown)+(t.unknown?' Add estimates to include them in the plan.':'')+esc(pending)+'</div>';
+ const groups=Count.groups(active,family,bySender);
+ $('teamCounts').innerHTML='<div class="teamHead"><strong>Family breakdown</strong><select id="groupBy" aria-label="Group attendance by"><option value="owner">Assigned to</option><option value="sender" '+(bySender?'selected':'')+'>Invited by</option></select></div>'+
+ '<table><thead><tr><th>Family member</th><th>Yes</th><th>Possible</th><th>No count</th></tr></thead><tbody>'+
+ groups.map(r=>'<tr class="'+(r.name===member?'chosen':'')+'"><th><button data-member="'+esc(r.name)+'" aria-pressed="'+(r.name===member)+'">'+esc(r.name)+'</button></th><td>'+r.yes+'</td><td>'+r.maybe+'</td><td>'+r.unknown+'</td></tr>').join('')+
+ '</tbody></table><small>Tap a name to filter the guest list. Totals above cover the whole function.</small>';
+ $('groupBy').onchange=e=>{bySender=e.target.value==='sender';member='';render()};
+ $('mealSettings').onclick=mealSettings;
+ const area=active.filter(matchesMember);
+ $('foodFilters').innerHTML=(member?'<button id="clearMember" class="chip">'+esc(member)+icon('close')+'</button>':'')+'<select aria-label="Attendance filter" id="foodStatus">'+[['all','All guests'],['follow','Follow up'],['unknown','No count'],['yes','Confirmed'],['maybe','Possible'],['no','Declined']].map(([v,label])=>'<option value="'+v+'" '+(foodFilter===v?'selected':'')+'>'+label+' ('+area.filter(g=>rule(g,v)).length+')</option>').join('')+'</select>';
+ if(member)$('clearMember').onclick=()=>{member='';render()};
+ $('foodStatus').onchange=e=>{foodFilter=e.target.value;render()}
+}
+function matchesMember(g){
+ if(!member)return true;
+ if(!bySender)return (g.owner||'Unassigned')===member;
+ if(!g.sent)return member==='Not invited';
+ return (family.some(f=>f[0]===g.by)?g.by:'Other sender')===member
+}
+$('foodSummary').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;member='';foodFilter=foodFilter===b.dataset.filter?'all':b.dataset.filter;$('find').value='';render();$('foodFilters').scrollIntoView({block:'start'})};
+$('teamCounts').onclick=e=>{const b=e.target.closest('[data-member]');if(!b)return;member=member===b.dataset.member?'':b.dataset.member;foodFilter='all';$('find').value='';render()};
+function foodRow(g){
+ const label=g.sent?'Invited by '+(g.by||'family'):'Not invited yet';
+ const sub='Assigned to '+(g.owner||'nobody')+' · '+label;
+ return '<div class="foodRow" data-id="'+g.id+'"><div><strong>'+esc(g.name)+'</strong><small>'+esc(sub)+'</small></div>'+countButton(g)+'</div>'
+}
+const numberBox=(id,label,v,max=10000)=>'<label class="field">'+label+'<input type="number" inputmode="numeric" min="0" max="'+max+'" step="1" id="'+id+'" placeholder="0" value="'+esc(v)+'"></label>';
+function readNumber(id){
+ const input=$(id);
+ if(!input.validity.valid||!Number.isInteger(Number(input.value)))return null;
+ return Number(input.value||0)
+}
+function attendance(id){
+ const g=guest(id),r=g.rsvp,previous=JSON.stringify(records['r'+id]);
+ const follow='Namaste! 🙏 We’re planning the food for '+eventTitle()+'. Could you please let us know how many people from your family will join us, including yourself? Thank you!\n\n'+who;
+ show(g.name,'<p>'+esc(eventTitle())+' · '+(g.sent?'Invited by '+esc(g.by||'family'):'Not invited yet')+'</p>'+
+ '<p>Count everyone in this group, including the named guest. Only count each person once across the list.</p>'+
+ '<div class="countFields">'+(g.sent?numberBox('sure','Confirmed',r.yes||''):'')+numberBox('maybe',g.sent?'Additional possible':'Estimated people',r.maybe||'')+'</div>'+
+ '<div class="countHint" id="countHint"></div>'+button('saveCount','Save count')+
+ (g.sent?button('decline','Not coming','wide outline'):'')+
+ (r.state!=='Unknown'?button('clearCount','Clear count','wide ghost'):'')+
+ (g.sent?'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(follow)+'">'+icon('wa')+'Ask on WhatsApp</a>':''));
+ const values=()=>[g.sent?readNumber('sure'):0,readNumber('maybe')];
+ function hint(){
+  const [yes,maybe]=values();
+  $('countHint').textContent=yes===null||maybe===null?'Use whole numbers from 0 to 10,000.':g.sent?(yes+' confirmed · up to '+(yes+maybe)+' people in total'):'This estimate stays separate from confirmed guests.'
+ }
+ if(g.sent)$('sure').oninput=hint;$('maybe').oninput=hint;hint();
+ function submit(value){
+  run(async()=>{
+   const now=guest(id);
+   if(!now.included||now.at!==g.at||now.name!==g.name||previous!==JSON.stringify(records['r'+id])){modal.close();notify('Guest or count changed. Review before saving.');return}
+   await save({['r'+id]:value});modal.close();notify(g.name+' · '+guestCount(guest(id)))
+  })
+ }
+ $('saveCount').onclick=()=>{
+  const [yes,maybe]=values();
+  if(yes===null||maybe===null||yes+maybe===0){$('err').textContent=g.sent?'Enter a positive count or choose Not coming.':'Enter a positive estimate.';return}
+  submit([yes,maybe,0])
+ };
+ if(g.sent)$('decline').onclick=()=>submit([0,0,1]);
+ if($('clearCount'))$('clearCount').onclick=()=>submit([0,0,0])
+}
+function mealSettings(){
+ const current=JSON.stringify(records.meal),t=Count.totals(guests()),m=Count.plan(t,records.meal);
+ show('Plan plates','<p>'+esc(eventTitle())+' · One plate per person. Unknown groups add no plates until you enter an estimate.</p>'+
+ numberBox('hosts','Hosts, staff and others outside the list',m.hosts)+
+ '<div class="countFields">'+numberBox('percent','Possible guests to include (%)',m.percent,100)+numberBox('buffer','Extra plates (%)',m.buffer,100)+'</div>'+
+ '<div class="countHint" id="estimate"></div><p>Possible guests and extra plates are each rounded up. Settings apply to this function for everyone.</p>'+button('saveMeal','Save plate plan'));
+ const settings=()=>({hosts:readNumber('hosts'),percent:readNumber('percent'),buffer:readNumber('buffer')});
+ const recalc=()=>{
+  const prefs=settings();if(Object.values(prefs).includes(null)){$('estimate').textContent='Use whole numbers. Percentages must be 0 to 100.';return}
+  const next=Count.plan(t,prefs);
+  $('estimate').textContent=next.plates+' plates · '+t.yes+' confirmed + '+next.possible+' of '+t.maybe+' possible + '+next.hosts+' others + '+next.extra+' spare'
+ };
+ for(const id of ['hosts','percent','buffer'])$(id).oninput=recalc;
+ recalc();
+ $('saveMeal').onclick=()=>{
+  const prefs=settings();if(Object.values(prefs).includes(null))return;
+  run(async()=>{
+   if(current!==JSON.stringify(records.meal)){modal.close();notify('Plan changed. Review before saving.');return}
+   await save({meal:prefs});modal.close();notify('Plate plan saved')
+  })
+ }
+}
 const initials=i=>'<span class="avatar p'+i+'">'+esc(family[i][2])+'</span>';
 const options=(chosen,all=false)=>(all?'<option value="">All family members</option>':'')+family.map(([name])=>'<option '+(chosen===name?'selected':'')+' value="'+esc(name)+'">'+esc(name)+'</option>').join('')+'<option value="'+(all?'none':'')+'" '+(chosen===(all?'none':'')?'selected':'')+'>'+(all?'Unassigned':'Assign to…')+'</option>';
 function choose(){
@@ -334,7 +538,7 @@ $('people').onclick=e=>{
 $('me').onclick=choose;
 function resetView(){scope='';mode='active';filter='All';$('find').value=''}
 function openEvent(id){
- modal.close();$('app').classList.add('loading');eventId=requested=id;epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
+ modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
  link=rootLink+(id?'.'+id:'');history.replaceState(null,'',link);
  $('eventName').textContent=titleOf(id);$('total').hidden=false;$('total').textContent='Checking shared status…';
  $('meters').innerHTML='';$('sample').textContent='';$('tabs').innerHTML='';$('scope').innerHTML='';
@@ -350,6 +554,7 @@ function render(){
  if(!success||person<0)return;
  $('app').classList.remove('loading');
  const all=everyone(),active=all.filter(g=>g.included),mine=active.filter(g=>g.owner===who),skipped=all.filter(g=>!g.included&&!g.deleted),deleted=all.filter(g=>g.deleted);
+ showFood(active);
  const personal=active.filter(g=>g.sent&&g.by===who).length,unassigned=active.filter(g=>!g.owner&&!g.sent).length;
  $('eventName').textContent=eventTitle();$('kicker').textContent='Family invitations';$('total').textContent=tally(active)+' invited  ·  '+(active.length-tally(active))+' pending';
  $('meters').innerHTML=meter('My assignments',mine,personal+' sent by me',who)+meter('Whole family',active,unassigned+' unassigned','');
@@ -361,6 +566,11 @@ function render(){
  const count=tally(subset);
  $('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(mode==='active'&&k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[mode==='active'?subset.length:active.length,mode==='active'?subset.length-count:active.length-tally(active),mode==='active'?count:tally(active)][i]+'</span></button>').join('');
  const query=$('find').value.trim().toLowerCase();
+ if(foodMode){
+  const filtered=active.filter(g=>matchesMember(g)&&rule(g,foodFilter)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
+  $('list').innerHTML=filtered.map(foodRow).join('')||'<div class="empty">No matching entries. Choose another filter.</div>';
+  return
+ }
  const shown=subset.filter(g=>(mode!=='active'||filter==='All'||(filter==='Invited')===!!g.sent)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
  const note=mode==='bin'?'Deleted across all functions. Restore to recover previous selections.':mode==='skipped'?'Outside this function’s guest list. Include anyone you want to invite.':'';
  $('list').innerHTML=(note?'<div class="note">'+note+'</div>':'')+(shown.map(row).join('')||'<div class="empty">'+(query?'No matching guests.':mode!=='active'?'No guests here.':scope===who&&!mine.length?'No assignments yet. Choose Whole family to assign guests.':filter==='Pending'?'No pending invitations.':'No guests in this view.')+'</div>')
@@ -371,7 +581,7 @@ function row(g){
  const action=(a,label,cls='mark')=>'<button class="'+cls+'" data-action="'+a+'">'+label+'</button>';
  const assignee=g.included?'<select class="assign '+(g.owner?'hasOwner':'')+'" aria-label="Assign '+esc(g.name)+'">'+options(g.owner)+'</select>':'';
  const state=g.included?'<div class="state '+(g.sent?'done':g.lock?'active':'')+'"><span>'+(g.sent?'Invited':g.lock?'In progress':'Pending')+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>':'';
- const actions=g.deleted?action('restore','Restore'):!g.included?action('include','Include here'):g.sent?action('undo',icon('undo')+'Undo invite'):g.other?action('check','Check status'):action('wa',icon('wa')+'WhatsApp','wa')+action('mark',icon('check')+'Mark invited');
+ const actions=g.deleted?action('restore','Restore'):!g.included?action('include','Include here'):g.sent?countButton(g)+action('undo',icon('undo')+'Undo invite'):g.other?action('check','Check status'):action('wa',icon('wa')+'WhatsApp','wa')+action('mark',icon('check')+'Mark invited');
  return '<div class="row '+(!g.included?'inactive':'')+'" data-id="'+g.id+'"><button class="who" data-action="details" title="Guest details"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button>'+state+assignee+'<div class="actions">'+actions+'</div><button class="more" data-action="details" aria-label="Manage '+esc(g.name)+'">•••</button></div>'
 }
 $('meters').onclick=e=>{const b=e.target.closest('button');if(b){resetView();scope=b.dataset.scope;render()}};
@@ -388,8 +598,8 @@ $('list').onchange=e=>{
 };
 $('list').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy)return;
- const id=b.closest('.row').dataset.id,a=b.dataset.action;
- if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else if(a==='restore'||a==='include')membership(id,a);else start(id)
+ const id=b.closest('[data-id]').dataset.id,a=b.dataset.action;
+ if(a==='count')attendance(id);else if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else if(a==='restore'||a==='include')membership(id,a);else start(id)
 };
 // Guest names and phone numbers belong to the shared directory.
 // Inclusion, assignments, messages and sent status belong to one function.
@@ -419,7 +629,7 @@ function details(id){
    if(existing){$('err').textContent=existing.deleted?'Already in Deleted. Restore this guest there.':existing.included?'That name is already included. Add a distinguishing detail.':'Already in the guest book. Find them under Skipped and choose Include here.';return}
    const gid=id||'x'+Date.now().toString(36)+crypto.randomUUID().slice(0,6);
    await save({['n'+gid]:{...(id?book['n'+id]:{origin:eventId}),name,phone:phone.length===10&&!raw.startsWith('+')?'91'+phone:phone}},true);
-   modal.close();if(!id)resetView();render();notify(id?'Guest updated':'Guest added')
+   modal.close();if(!id){resetView();member='';foodFilter='all'}render();notify(id?'Guest updated':'Guest added')
   })
  }
 }
@@ -462,7 +672,7 @@ function createEvent(){
 $('newEvent').onclick=createEvent;
 // Portable, human-readable snapshot for moving to another tool later.
 $('backup').onclick=()=>{
- show('Back up guest book','<p>Save all functions, invitations, assignments, guest names and numbers in one readable JSON file. Keep the file private. This tracker does not automatically import backups.</p>'+button('download','Download all functions'));
+ show('Back up guest book','<p>Save all functions, invitations, assignments, attendance, plate plans, guest names and numbers in one readable JSON file. Keep the file private. This tracker does not automatically import backups.</p>'+button('download','Download all functions'));
  $('download').onclick=()=>run(async()=>{
   const directory=everyone().map(({id,name,phone,deleted})=>({id,name,phone,deleted}));
   const functions=[];
@@ -472,9 +682,9 @@ $('backup').onclick=()=>{
     const origin=book['n'+id]?.origin;
     const initial=eid?(data.roster||[]).includes(id):!origin;
     const s=data['s'+id]||{};
-    return {id,name,included:!deleted&&(data['i'+id]??(initial||origin===eid)),assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
+    return {id,name,attendance:Count.read(data['r'+id]),included:!deleted&&(data['i'+id]??(initial||origin===eid)),assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
    });
-   functions.push({title:titleOf(eid),messages:Object.fromEntries(family.map(([name],i)=>[name,data['m'+i]||(eid?data.template:presets[i])])),people})
+   functions.push({title:titleOf(eid),mealPlan:Count.plan(Count.totals(people.map(g=>({...g,sent:g.invited,rsvp:g.attendance}))),data.meal),messages:Object.fromEntries(family.map(([name],i)=>[name,data['m'+i]||(eid?data.template:presets[i])])),people})
   }
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),directory,functions},null,2)],{type:'application/json'}));
   a.download='Aahvanam-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);modal.close()
@@ -486,14 +696,14 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);modal.
 }
 function confirmStatus(id,undo){
 const g=guest(id);
-show(undo?'Undo invitation?':'Mark invited?', '<p>'+(undo?'Move <b>'+esc(g.name)+'</b> back to Pending? This won’t unsend a WhatsApp message.':'Confirm you have invited <b>'+esc(g.name)+'</b>. Everyone will see the updated status.')+'</p>'+button('yes',undo?'Move to pending':'Mark invited')+button('no','Cancel','wide ghost'));
-$('no').onclick=()=>modal.close();$('yes').onclick=()=>changeStatus(id,undo,g.at)
+show(undo?'Undo invitation?':'Mark invited?', '<p>'+(undo?'Move <b>'+esc(g.name)+'</b> back to Pending? This clears their attendance count. It won’t unsend a WhatsApp message.':'Confirm you have invited <b>'+esc(g.name)+'</b>. Everyone will see the updated status.')+'</p>'+button('yes',undo?'Move to pending':'Mark invited')+button('no','Cancel','wide ghost'));
+$('no').onclick=()=>modal.close();$('yes').onclick=()=>changeStatus(id,undo,g.at,g.rsvp)
 }
-function changeStatus(id,undo,at){
+function changeStatus(id,undo,at,was){
 run(async()=>{
 const g=guest(id);
-if(!g.included||g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
-await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
+if((undo&&JSON.stringify(was)!==JSON.stringify(g.rsvp))||!g.included||g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
+await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),...(undo?{['r'+id]:[0,0,0]}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
 setPref(pendingKey(),'');modal.close();notify(g.name+(undo?' moved to pending':' marked as invited'))
 })
 }
@@ -535,8 +745,8 @@ compose(id)
 })
 }
 $('export').onclick=()=>{
-const lines=guests().map(g=>[g.name,g.owner||'Unassigned',g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'']);
-const csv=[['Guest','Assigned to','Status','Invited by','Time'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+const lines=guests().map(g=>[g.name,g.owner||'Unassigned',g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'',g.rsvp.state,g.rsvp.state==='Unknown'?'':g.rsvp.yes,g.rsvp.state==='Unknown'?'':g.rsvp.maybe]);
+const csv=[['Guest','Assigned to','Status','Invited by','Time','Attendance','Confirmed people','Possible additional people'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=eventTitle()+'-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 $('sync').onclick=()=>refresh();
