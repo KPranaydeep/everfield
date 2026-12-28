@@ -26,6 +26,7 @@ main{width:min(720px,89%);margin:auto;padding:clamp(28px,5vh,55px) 0 35px} .line
 @media(max-width:360px){.brand svg{display:none}nav button{padding:6px}#cloud,#sync{font-size:.74rem}}
 .qr{display:block;width:min(100%,310px);height:auto;position:static;z-index:auto;margin:0 auto;image-rendering:pixelated;border-radius:8px}.unlock{display:block;width:100%;background:white;border:1px solid #a8b8ae;padding:12px 4px;color:#153f39;font:600 clamp(1.04rem,4.5vw,1.45rem) monospace;letter-spacing:.055em;border-radius:9px;text-align:center;margin:7px auto 12px;text-transform:uppercase;user-select:all}fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 16px;min-width:0;overflow-wrap:anywhere}fieldset label{display:block;padding:8px;font-weight:bold;cursor:pointer}fieldset input{accent-color:var(--ink)}#sent{color:#426b5d}
 @media(max-width:395px){#sync,#journal{font-size:.8rem;padding:5px 8px}nav{gap:4px}.brand svg{width:22px}}
+.modes{margin-top:16px;display:flex;gap:3px;border:1px solid #cdd3c7;border-radius:16px;padding:3px}.modes button{flex:1;font-size:.92rem;line-height:1.2;padding:7px}.modes button[aria-pressed=true]{background:var(--deep);color:white}dialog h2,dialog li{overflow-wrap:anywhere}dialog li{margin:8px 0}dialog #err:empty{display:none}
 </style>
 </head>
 <body>
@@ -205,17 +206,89 @@ function journal(){
  document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>openLayer(+b.dataset.layer));
  $('#fromMenu').onclick=syncOptions;if($('#see'))$('#see').onclick=review;$('#import').onclick=()=>importBox();$('#backup').onclick=()=>download(JSON.stringify(state,null,2),'2027-private-backup.json');$('#restore').onclick=()=>importBox(true);$('#clear').onclick=()=>{dialog('Erase this journal?','<p>All 2027 layers and answers in this browser will be removed. Your downloads and chat messages will stay where they are.</p><div class="row"><button class="outline" id="cancel">Cancel</button><button id="erase" class="danger">Erase all layers</button></div>');$('#cancel').onclick=journal;$('#erase').onclick=()=>{try{localStorage.removeItem(key);known=null;corrupt=false;state=fresh();show()}catch{tell('Storage is unavailable.')}}}
 }
-function importBox(restore=false){
+// Extract a single coach reply locally. Backups always use strict JSON.
+function decodeReply(raw){
+ const text=raw.trim();
+ if(!text)throw Error('Paste the reply or choose a file first.');
+ if(text.length>500000)throw Error('This is too long for one layer. Copy only the reply for this layer.');
+ const start=text.indexOf('{'),end=text.lastIndexOf('}');
+ if(start<0||end<start)throw Error('Missing the beginning or end of the JSON. Copy the full block including { and }. For a written plan, choose Plain text plan.');
+ const source=text.slice(start,end+1);
+ try{return JSON.parse(source)}catch{}
+ // Only normalize formatting after strict JSON fails. Preserve quotes within prose.
+ let out='',quoted=false,escaped=false;
+ for(let i=0;i<source.length;i++){
+   const ch=source[i];
+   if(escaped){out+=ch;escaped=false;continue}
+   if(quoted&&ch==='\\'){out+=ch;escaped=true;continue}
+   if(/[\u200b\ufeff\u2060]/u.test(ch))continue;
+   if(ch==='"'||ch==='“'||ch==='”'){
+     if(!quoted){out+='"';quoted=true;continue}
+     let j=i+1;
+     while(j<source.length&&/\s/u.test(source[j]))j++;
+     if(':,]}'.includes(source[j])){quoted=false;out+='"';continue}
+     out+=ch==='"'?'\\"':ch;continue
+   }
+   if(quoted){
+     out+=ch==='\n'?'\\n':ch==='\r'?'\\r':ch==='\t'?'\\t':ch;
+   }else{
+     if(ch===','){
+       let j=i+1;while(j<source.length&&/\s/u.test(source[j]))j++;
+       if(source[j]==='}'||source[j]===']')continue
+     }
+     out+=/\s/u.test(ch)?' ':ch
+   }
+ }
+ try{return JSON.parse(out)}catch{
+   throw Error('Couldn’t read the entire layer. Clear the box and copy one complete JSON block. If you have the plan as ordinary text, select Plain text plan.')
+ }
+}
+function readCoachReply(raw,n,plain){
+ const txt=raw.trim();
+ if(plain){
+   if(!txt||txt.length>20000)throw Error('Paste a written plan of up to 20,000 characters.');
+   if(/^\s*[{\[]/.test(txt)||/["“]layer["”]\s*:/.test(txt))throw Error('This looks like JSON. Choose Coach JSON, or paste only the written plan.');
+   return clean({layer:n,title:'My 2027 plan',reflection:'',plan:txt},n)
+ }
+ const v=decodeReply(raw);
+ if(v?.version==='remember-1')throw Error('That is a journal backup. Use My journal → Restore backup instead.');
+ if(Number.isInteger(v?.layer)&&v.layer!==n)throw Error('This copy is for layer '+v.layer+'. This browser expects layer '+n+'. Check My journal for the layers saved here.');
+ return clean(v,n)
+}
+function importBox(restore=false,initial='',plain=false){
  const n=state.layers.length+1;
- dialog(restore?'Restore a backup':'Import layer '+n,'<p>'+(restore?'Select your 2027 private backup. You’ll be asked before replacing the current journal.':'Choose the JSON reply from your coach or paste it below. Your earlier answers stay intact.')+'</p><input type="file" class="full" accept=".json,application/json,text/plain" aria-label="Choose JSON file"><textarea spellcheck="false" aria-label="Paste JSON" placeholder="Or paste JSON here"></textarea><p role="alert" id="err" class="error"></p><button id="read" class="primary">Preview</button><details><summary>What format works?</summary><p class="small" id="example"></p></details>');
- $('#example').textContent=restore?'Use the file from My journal → Save backup.':'Example: '+JSON.stringify({layer:n,title:'Time together',reflection:'A question to test together.',questions:[['Who gets your next free evening?','Pick one evening this week.','What could you move?']]})+' — a final reply can replace questions with a plan string.';
- const input=$('dialog input'),area=$('dialog textarea');
- input.onchange=async()=>{try{if(!input.files.length)return;if(input.files[0].size>8000000)throw Error();area.value=await input.files[0].text();$('#err').textContent=''}catch{$('#err').textContent='Could not read this file. Choose a JSON file under 8 MB.'}};
- $('#read').onclick=()=>{try{
- const v=JSON.parse(area.value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')),data=restore?parseBackup(v):clean(v,n);
- dialog(restore?'Replace this journal?':data.title,'<p>'+(restore?'Restore '+data.layers.length+' layer(s) and replace the journal in this browser?':esc(data.reflection))+'</p>'+(restore?'':'<p class="small">'+(data.plan?'Your 2027 plan':data.questions.length+(data.questions.length===1?' question':' questions'))+'</p>')+'<div class="row"><button class="primary" id="accept">'+(restore?'Replace journal':'Add to journal')+'</button><button id="cancel">Cancel</button></div>');
- $('#cancel').onclick=journal;$('#accept').onclick=()=>{if(restore){state=data;corrupt=false;try{known=localStorage.getItem(key)}catch{}}else{state.layers.push(empty(data));state.at=n-1}show();if(!stored)tell('Storage unavailable. Save a backup before leaving.')};
- }catch(e){$('#err').textContent=e instanceof SyntaxError?'That is not valid JSON. Paste the complete reply or choose the JSON file.':e.message}}
+ const chooser='<div class="modes"><button id="asJson" aria-pressed="'+!plain+'">Coach JSON</button><button id="asText" aria-pressed="'+plain+'">Plain text plan</button></div>';
+ const instructions=restore?'Select your private backup. You will be asked before replacing this journal.':plain?'Paste the written plan below without JSON. Your earlier answers stay intact.':'Paste the full JSON block or select a file. Your earlier answers stay intact.';
+ dialog(restore?'Restore a backup':'Import layer '+n,(restore?'':chooser)+'<p id="guideImport">'+instructions+'</p><input type="file" class="full" accept=".json,.txt,application/json,text/plain" aria-label="Choose import file"><textarea autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Paste reply" placeholder="'+(plain?'Paste your plan here':'Paste JSON here')+'"></textarea><p role="alert" id="err" class="error"></p><div class="row"><button id="read" class="primary">Preview</button><button id="emptyBox">Clear box</button></div>');
+ const input=$('dialog input'),area=$('dialog textarea'),error=$('#err'),button=$('#read');
+ area.value=initial;
+ if(!restore){
+   $('#asText').onclick=()=>{if(!plain)importBox(false,area.value,true)};
+   $('#asJson').onclick=()=>{if(plain)importBox(false,area.value,false)}
+ }
+ $('#emptyBox').onclick=()=>{input.value='';area.value='';error.textContent='';area.focus()};
+ area.oninput=()=>{error.textContent='';input.value=''};
+ input.onchange=async()=>{
+   const f=input.files[0];if(!f)return;
+   button.disabled=true;area.value='';error.textContent='';
+   try{if(f.size>8000000)throw Error();const val=await f.text();if(input.files[0]===f)area.value=val}
+   catch{error.textContent='Couldn’t read this file. Use a file under 8 MB.'}
+   finally{button.disabled=false}
+ };
+ button.onclick=()=>{
+   const raw=area.value;
+   try{
+     const data=restore?parseBackup(JSON.parse(raw.trim())):readCoachReply(raw,n,plain);
+     const summary=restore?'<p>Restore '+data.layers.length+' layer(s) and replace this journal?</p>':(data.reflection?'<p class="excerpt">'+esc(data.reflection)+'</p>':'')+(data.plan?'<h3>Plan preview</h3><div class="plan">'+esc(data.plan)+'</div>':'<ol>'+data.questions.map(q=>'<li>'+esc(q[0])+'</li>').join('')+'</ol>');
+     dialog(restore?'Replace this journal?':esc(data.title),'<div class="row"><button class="primary" id="accept">'+(restore?'Replace journal':'Add to journal')+'</button><button id="cancel">Back to edit</button></div>'+summary);
+     $('#cancel').onclick=()=>importBox(restore,raw,plain);
+     $('#accept').onclick=()=>{
+       if(restore){state=data;corrupt=false;try{known=localStorage.getItem(key)}catch{}}
+       else{state.layers.push(empty(data));state.at=n-1}
+       show();if(!stored)tell('Storage unavailable. Save a backup before leaving.')
+     };
+   }catch(e){error.textContent=e instanceof SyntaxError?'Choose a complete 2027 JSON backup.':e.message}
+ }
 }
 $('#journal').onclick=journal;$('#help').onclick=()=>dialog('How this works','<p>Start with one memory. A sentence is enough. Write in any language, skip a question or tap a progress mark to jump back.</p><h3>One layer at a time</h3><p>Allow about 15–25 minutes for these ten questions. Four layers is a starting estimate. Stop once another answer is unlikely to change your choices.</p><p>Choose <b>Review answers</b>, then <b>Preview coach copy</b>. Paste the text into your ChatGPT conversation. Bring the JSON reply back to <b>My journal → Import next layer</b>.</p><h3>What stays here</h3><p>GitHub hosts this public page. The journal stores answers locally in this browser without encryption. Anyone using this browser profile may see them. No answers are uploaded automatically. Use Transfer on the original device to make an encrypted copy for another browser.</p><p><b>Keep for myself</b> leaves an answer out of the coach copy. Backups include everything. Save one before clearing browser data or changing devices.</p>');
 window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&e.newValue!==known){stored=false;corrupt=true;dialog('Journal changed elsewhere','<p>To avoid overwriting another tab, saving has paused. Back up this version through My journal, then reload the page.</p>')}});
@@ -358,6 +431,16 @@ function previewTransfer(copy){
 }
 function openTransfer(){
  const hash=location.hash;
+ if(hash==='#import' || /^#import-\d+$/.test(hash)){
+   history.replaceState(null,'',location.pathname+location.search);
+   const required=Number(hash.slice(8));
+   if(required&&required!==state.layers.length+1){
+     if(state.layers[required-1])openLayer(required-1);
+     else dialog('Check your browser','<p>This browser has '+state.layers.length+' layer(s). To import layer '+required+', open the link in the same browser where you answered layer '+(required-1)+'. You can also use Transfer to bring those entries here.</p>');
+   }else importBox();
+   return
+ }
+
  if(hash.startsWith('#take=')){
  const token=hash.slice(6);history.replaceState(null,'',location.pathname+location.search);receiveTransfer(token)
  }else if(hash==='#transfer'||hash==='#sync')syncOptions()
