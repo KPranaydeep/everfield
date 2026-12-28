@@ -254,6 +254,13 @@ textarea[lang=te],#testText[lang=te]{font-size:1.05rem}
  #testInvite{width:auto;flex:1 0 auto;min-height:48px;padding-inline:8px}
 }
 @media(max-width:440px){#mainLanguage,#testInvite{flex-basis:100%}}
+#confirmCounts{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:6px 0 12px}
+#confirmCounts button{border-color:#e4cfc3;background:white;color:var(--wine);font-size:1.1rem;min-height:46px;padding:6px}
+#confirmCounts [aria-pressed=true]{background:var(--wine);color:white;border-color:var(--wine)}
+#countSaved{color:var(--green);margin:10px 0 6px;overflow-wrap:anywhere}
+#countSaved+p{margin:6px 0 12px;font-size:.95rem}
+#countLater{margin:8px 0}
+#countPromptLabel{font-weight:600;font-size:.9rem}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
@@ -533,20 +540,39 @@ function readNumber(id){
  if(!input.validity.valid||!Number.isInteger(Number(input.value)))return null;
  return Number(input.value||0)
 }
-function attendance(id){
+function attendance(id,justInvited=false){
  const g=guest(id),r=g.rsvp,previous=JSON.stringify(records['r'+id]);
  const follow='Namaste! 🙏 We’re planning the food for '+eventTitle()+'. Could you please let us know how many people from your family will join us, including yourself? Thank you!\n\n'+who;
- show(g.name,'<p>'+esc(eventTitle())+' · '+(g.sent?'Invited by '+esc(g.by||'family'):'Not invited yet')+'</p>'+
- '<p>Count everyone in this group, including the named guest. Only count each person once across the list.</p>'+
- '<div class="countFields">'+(g.sent?numberBox('sure','Confirmed',r.yes||''):'')+numberBox('maybe',g.sent?'Additional possible':'Estimated people',r.maybe||'')+'</div>'+
+ const prompt=justInvited&&g.sent;
+ const earlier=prompt&&r.state==='Estimated';
+ const intro=prompt?
+  '<p id="countSaved"><b>'+esc(g.name)+'</b> · Invited</p>'+
+  '<p>Include '+esc(g.name)+' in the total.'+(earlier?' Earlier estimate · '+r.maybe+(r.maybe===1?' person.':' people.')+' Save a new count to replace it.':'')+'</p>'+
+  '<div id="countPromptLabel">Quick pick · confirmed people</div><div id="confirmCounts" role="group" aria-labelledby="countPromptLabel">'+
+  [1,2,3,4,5].map(n=>'<button data-people="'+n+'" aria-pressed="false">'+n+'</button>').join('')+'</div>':
+  '<p>'+esc(eventTitle())+' · '+(g.sent?'Invited by '+esc(g.by||'family'):'Not invited yet')+'</p>'+
+ '<p>Count everyone in this group, including the named guest. Only count each person once across the list.</p>';
+ show(prompt?'How many are coming?':g.name,intro+
+ '<div class="countFields">'+(g.sent?numberBox('sure','Confirmed',r.yes||''):'')+numberBox('maybe',g.sent?'Additional possible':'Estimated people',earlier?'':r.maybe||'')+'</div>'+
  '<div class="countHint" id="countHint"></div>'+button('saveCount','Save count')+
+ (prompt?button('countLater',earlier?'Keep estimate · follow up later':'Not sure yet · follow up later','wide outline'):'')+
  (g.sent?button('decline','Not coming','wide outline'):'')+
- (r.state!=='Unknown'?button('clearCount','Clear count','wide ghost'):'')+
+ (r.state!=='Unknown'&&!prompt?button('clearCount','Clear count','wide ghost'):'')+
  (g.sent?'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(follow)+'">'+icon('wa')+'Ask on WhatsApp</a>':''));
  const values=()=>[g.sent?readNumber('sure'):0,readNumber('maybe')];
  function hint(){
   const [yes,maybe]=values();
+  if(prompt){
+   for(const b of $('confirmCounts').children)b.setAttribute('aria-pressed',Number(b.dataset.people)===yes);
+   $('err').textContent='';
+   if(yes===0&&maybe===0){$('countHint').textContent='Tap a number or type a count. Only add possible guests who aren’t already confirmed.';return}
+  }
   $('countHint').textContent=yes===null||maybe===null?'Use whole numbers from 0 to 10,000.':g.sent?(yes+' confirmed · up to '+(yes+maybe)+' people in total'):'This estimate stays separate from confirmed guests.'
+ }
+ if(prompt){
+  for(const b of $('confirmCounts').children)b.onclick=()=>{$('sure').value=b.dataset.people;hint()};
+  $('countLater').onclick=()=>{modal.close();notify('Find '+g.name+' in Food & plates → Follow up')};
+  $('heading').tabIndex=-1;$('heading').focus({preventScroll:true})
  }
  if(g.sent)$('sure').oninput=hint;$('maybe').oninput=hint;hint();
  function submit(value){
@@ -851,7 +877,9 @@ run(async()=>{
 const g=guest(id);
 if((undo&&JSON.stringify(was)!==JSON.stringify(g.rsvp))||!g.included||g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
 await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),...(undo?{['r'+id]:[0,0,0]}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
-setPref(pendingKey(),'');modal.close();notify(g.name+(undo?' moved to pending':' marked as invited'))
+setPref(pendingKey(),'');
+if(!undo){attendance(id,true);return}
+modal.close();notify(g.name+' moved to pending')
 })
 }
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
