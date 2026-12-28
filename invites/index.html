@@ -215,6 +215,30 @@ hr{margin:15px 0;border:none;border-top:1px solid var(--line)}
  .foodRow{padding:12px;gap:7px}.foodRow .rsvp{padding:8px;gap:4px}
  .foodRow .rsvp .icon{display:none}
 }
+#testInvite{color:var(--wine);border:1px solid #e6c7c4;background:#fff6f2;white-space:nowrap}
+#testInvite:hover,.testChoices button:hover{background:#f8e7e1}
+#reviewed{color:var(--green);font-size:.83rem;margin-top:4px}
+.fromLine{margin:6px 0 15px}
+.testChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.testChoices button{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;border-color:var(--line);background:white;font-size:.9rem;line-height:1.25;padding:10px 3px;overflow-wrap:anywhere}
+.testChoices .avatar{width:34px;height:34px;font-size:.9rem}
+.testChoices button[aria-pressed=true]{background:#faece9;color:var(--wine);border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.testHeading{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+#testText{margin:0 0 8px;padding:14px;max-height:clamp(140px,28dvh,330px);line-height:1.5}
+#testDetails summary{cursor:pointer;font-size:.87rem;color:var(--wine);padding:8px 0;font-weight:550}
+#testDetails label{margin:6px 0}
+#testHint{margin:6px 0 12px;font-size:.9rem}
+#testOpen[aria-disabled=true]{opacity:.55;cursor:default}
+.testNote{margin:10px 0 13px;text-align:center}
+dialog:has(#testChoices){width:min(94%,530px)}
+@media(max-width:650px){
+ .summary{flex-wrap:wrap;gap:8px}
+ #testInvite{width:100%;min-height:44px;margin-top:2px}
+ dialog:has(#testChoices){width:100%;padding:20px 16px max(22px,env(safe-area-inset-bottom));max-height:96dvh}
+ .testChoices button{font-size:.88rem;padding:8px 2px}
+ .testChoices{gap:5px}
+ #testText{max-height:clamp(138px,25dvh,260px)}
+}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
@@ -228,7 +252,7 @@ hr{margin:15px 0;border:none;border-top:1px solid var(--line)}
 <div id="viewMode" role="group" aria-label="View"><button id="invitesTab">Invitations</button><button id="foodTab">Food &amp; plates</button></div>
 <section id="foodSummary" aria-label="Plate plan"></section><section id="teamCounts" aria-label="People by family member"></section>
 <section id="meters" aria-label="Invitation progress"></section>
-<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button></section>
+<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div><small id="reviewed" hidden>Reviewed on this device</small></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button><button id="testInvite">Test invitation</button></section>
 <div class="controls"><div class="search"><input type="search" id="find" aria-label="Search guests" placeholder="Search guests"></div><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button class="primary" id="add"></button></div>
 <div id="foodFilters"></div><div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
 <section id="list" aria-label="Guests"></section>
@@ -256,7 +280,7 @@ for(let i=0;i<25;i++)strands+=flower(i*15,4+23*Math.sin(i/24*Math.PI*2)-i*1.1,.8
 $('decoration').innerHTML=['','right'].map(cls=>'<svg class="art '+cls+'" viewBox="0 0 420 210">'+strands+'</svg>').join('')
 }
 art();
-$('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
+$('testInvite').innerHTML=icon('wa')+'Test invitation';$('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
 const seed='RIJbYWazr4/1MJFcaJuLZjqv/3R3/6HqId7AibNtjno27jSGyfTTyol9QT7opaQaxkdQGWr3ouk08f4VExzzyhXFqoXihoUdizmqvV8Vb8n/nCU9iYygZN+VjyKbpF0xBxeKhK5v/GrupkRec4f3NMEQAMaE03P0cgcCCW1kGYPB5PirNXzomXfph5aQF5ZWRnFVjJ2kgzX0vCMoWkjBVIHkMPaVbOOG7Tz6gXOrCITFdzFIbaI0VkfCuJ3MfWT9U3bWksNc0FKPwXu+tQn+qsaipXhjY98ylolttxwEMoeosdeIOW/fUe2zt5JJkqcUwu/5AnxHylr2x7nvGw3E02UY0Rd6ofUvhxdoyeSXlPlQXpGlam66i69LWW3wi539M8cndwknxeMZokMnRsHTr8KbV2He3jHqNor1w8MRoyTBww7kobscUAajb89nXJvZOwczbfJ23W9C6btt5yeijGXLk0oD3QfTJlZnlGsWBsXgCsGAWjl6pYCAuQKWumXmUq9Y3FcBwGoiNHxsjcRppwwGbaDNx1uEyKnXL6VOMOqILA==';
 const settingsBox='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';
 const original='Dear {name},\n\nWe’re delighted to invite you and your family to our engagement ceremony. We would love to celebrate this special day with you and receive your blessings. 💐\n\nWith love,\nOur family';
@@ -558,7 +582,7 @@ function render(){
  const personal=active.filter(g=>g.sent&&g.by===who).length,unassigned=active.filter(g=>!g.owner&&!g.sent).length;
  $('eventName').textContent=eventTitle();$('kicker').textContent='Family invitations';$('total').textContent=tally(active)+' invited  ·  '+(active.length-tally(active))+' pending';
  $('meters').innerHTML=meter('My assignments',mine,personal+' sent by me',who)+meter('Whole family',active,unassigned+' unassigned','');
- $('messageTitle').textContent=who+'’s message';$('sample').textContent=msg().replace(/\s+/g,' ');
+ showReviewStatus();$('messageTitle').textContent=who+'’s message';$('sample').textContent=msg().replace(/\s+/g,' ');
  $('scope').innerHTML=options(scope,true);$('scope').value=scope;
  $('excluded').textContent='Skipped '+skipped.length;$('bin').textContent='Deleted '+deleted.length;
  $('excluded').setAttribute('aria-pressed',mode==='skipped');$('bin').setAttribute('aria-pressed',mode==='bin');
@@ -634,15 +658,90 @@ function details(id){
  }
 }
 $('add').onclick=()=>details();
-$('edit').onclick=()=>{
+// Test invitations use the guest message renderer but never reserve a guest,
+// write a sent status, or enter the guest confirmation flow.
+const testPhones=new Map();
+const testRecipients=()=>family.map((_,index)=>index).filter(index=>index!==person);
+const testContext=()=>JSON.stringify([eventId,eventTitle(),person,who,msg()]);
+const reviewSlot=()=>'reviewed-'+eventId+'-'+person;
+async function reviewId(context){
+ const digest=await crypto.subtle.digest('SHA-256',enc.encode(context));
+ return btoa(String.fromCharCode(...new Uint8Array(digest)))
+}
+async function showReviewStatus(){
+ const context=testContext(),slot=reviewSlot();
+ $('reviewed').hidden=true;
+ if(getPref(slot)&&getPref(slot)===await reviewId(context)&&context===testContext())$('reviewed').hidden=false;
+}
+function previewFamily(initial){
+ const recipients=testRecipients();
+ let selected=recipients.includes(initial)?initial:recipients[0];
+ const version=testContext();
+ show('Test invitation',
+   '<p class="fromLine">From <b>'+esc(who)+'</b> · '+esc(eventTitle())+'</p>'+
+   '<div class="testChoices" id="testChoices" role="group" aria-label="Test recipient">'+recipients.map(i=>'<button data-recipient="'+i+'">'+initials(i)+'<span>'+esc(family[i][0])+'</span></button>').join('')+'</div>'+
+   '<div class="testHeading"><strong>Message preview</strong><button class="ghost" id="testEdit">'+icon('edit')+'Edit</button></div>'+
+   '<div id="testText" class="preview" tabindex="0" aria-label="WhatsApp message preview"></div>'+
+   '<details id="testDetails"><summary id="numberLabel"></summary><label class="field">WhatsApp number with country code<input type="tel" id="testPhone" maxlength="24" placeholder="+91" autocomplete="off"></label><small>Optional. Kept only while this page is open.</small></details>'+
+   '<p id="testHint"></p><a class="wa" id="testOpen" target="_blank" rel="noopener noreferrer">'+icon('wa')+'Open WhatsApp</a>'+
+   '<small class="testNote">Tests leave guest status, attendance and plate counts unchanged.</small>'+
+   button('testDone',icon('check')+'Looks good · back to guests','wide outline'));
+ const preview=$('testText'),phone=$('testPhone'),launch=$('testOpen');
+ function current(){
+  if(testContext()===version)return true;
+  previewFamily(selected);
+  $('err').textContent='The invitation changed. Review the updated message first.';
+  return false
+ }
+ function buildLink(){
+  const name=family[selected][0],raw=phone.value.trim();
+  let digits=raw.replace(/[ ()-]/g,'');
+  const valid=!raw||/^\+?[1-9]\d{6,14}$/.test(digits);
+  digits=digits.replace(/^\+/,'');
+  if(digits.length===10&&!raw.startsWith('+'))digits='91'+digits;
+  $('err').textContent='';
+  $('testHint').textContent=valid?(digits?'Check that +'+digits+' belongs to '+name+' before sending.':'Choose '+name+' in WhatsApp and press Send. Return here to test another recipient.'):'Enter a valid number with country code, or clear the field to select a chat.';
+  if(!valid){launch.removeAttribute('href');launch.setAttribute('aria-disabled','true');return}
+  launch.removeAttribute('aria-disabled');
+  launch.href='https://wa.me/'+digits+'?text='+encodeURIComponent(preview.textContent.trim())
+ }
+ function select(i){
+  selected=i;
+  for(const b of $('testChoices').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.recipient)===selected);
+  const name=family[i][0];
+  preview.textContent=textFor({name});preview.scrollTop=0;
+  phone.value=testPhones.get(i)||'';$('testDetails').open=false;
+  $('numberLabel').textContent=(phone.value?'Change':'Add')+' '+name+'’s number (optional)';
+  buildLink()
+ }
+ $('testChoices').onclick=e=>{const b=e.target.closest('button');if(b&&current())select(Number(b.dataset.recipient))};
+ phone.oninput=()=>{testPhones.set(selected,phone.value);$('numberLabel').textContent=(phone.value?'Change':'Add')+' '+family[selected][0]+'’s number (optional)';buildLink()};
+ launch.onclick=e=>{
+  if(!current()||!launch.hasAttribute('href')){e.preventDefault();return}
+  $('testHint').textContent='Check the message with '+family[selected][0]+'. Tap another name to test again.'
+ };
+ $('testEdit').onclick=()=>editMessage(selected);
+ $('testDone').onclick=async()=>{
+  if(!current())return;
+  const digest=await reviewId(version);
+  if(!$('testDone')||!modal.open||!current())return;
+  setPref(reviewSlot(),digest);modal.close();showReviewStatus();notify('Message reviewed for '+who)
+ };
+ select(selected)
+}
+$('testInvite').onclick=()=>{if(success&&!busy)previewFamily()};
+
+$('edit').onclick=()=>editMessage();
+function editMessage(returnTo){
  let before=msg();
  show('Edit message','<p>For <b>'+esc(who)+'</b> · '+esc(eventTitle())+'. Other senders keep their own messages. Use {name} for a guest, {sender} for yourself or {function} for the occasion.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="10">'+esc(before)+'</textarea></label>'+button('save','Save my message')+(!eventId?button('preset','Load original invitation','wide ghost'):'')+(!eventId&&records.msg?button('legacy','Load previous shared message','wide ghost'):''));
+ if(Number.isInteger(returnTo)){$('save').textContent='Save and test again';modal.querySelector('.close').onclick=()=>{if(!busy)previewFamily(returnTo)}}
  if($('legacy'))$('legacy').onclick=()=>$('message').value=records.msg;
  if($('preset'))$('preset').onclick=()=>$('message').value=presets[person];
  $('save').onclick=()=>{
   const value=$('message').value.trim();if(!value){$('err').textContent='Enter your message.';return}
   run(async()=>{if(before!==msg()){before=msg();$('err').textContent='This message changed elsewhere. Close to review or save again to replace it.';return}
-  await save({['m'+person]:value});modal.close();notify('Message updated for '+who)})
+  await save({['m'+person]:value});if(Number.isInteger(returnTo)){previewFamily(returnTo);return}modal.close();notify('Message updated for '+who)})
  }
 };
 $('events').onclick=()=>{
