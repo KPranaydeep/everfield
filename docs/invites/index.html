@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffaf4">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mantledb.sh; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mantledb.sh; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Aahvanam · Family invitations</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#392922;--wine:#862f43;--line:#e9dfd6;--muted:#776961;--green:#116b4f;--paper:#fffcf8;--serif:Georgia,'Times New Roman',serif}
@@ -261,22 +261,52 @@ textarea[lang=te],#testText[lang=te]{font-size:1.05rem}
 #countSaved+p{margin:6px 0 12px;font-size:.95rem}
 #countLater{margin:8px 0}
 #countPromptLabel{font-weight:600;font-size:.9rem}
+#app.loading #backup{display:inline-flex}
+#eventBar{flex-wrap:wrap;gap:3px}
+#eventBar button{padding-inline:7px}
+#ui{display:block;margin:auto;color:var(--wine);border:1px solid #e6cabc;background:white;min-width:100px}
+#reminders,.arrivalBar,#archiveStrip{width:100%;margin:8px 0 12px;background:#f7efdf;color:#6e481f;border:1px solid #e9d3b2;border-radius:12px;padding:10px 12px}
+#tagFilter{max-width:100%;margin-bottom:10px}
+#archiveStrip,.entry,.arrivalBar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#archiveInfo{flex:1;min-width:140px}
+.entry{border-bottom:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
+.toolBtn{margin:5px 0}.entry small,.arrivalBar small,.who small,.foodRow small{display:block;margin-top:4px}
+.scrollList,pre{max-height:32vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.foodExtra{display:flex;flex-wrap:wrap;gap:6px;padding:0 15px 12px;border-bottom:1px solid var(--line)}
+.foodExtra button{flex:1;font-size:.85rem;min-height:44px;padding:7px}
+.frozen :is(#edit,#testInvite,#add,#mealSettings,#reminders,.actions .mark,.more,.assign,.foodExtra,.options #excluded,.options #bin){display:none}
+.frozen .who,.frozen .rsvp{pointer-events:none}
+#alert{cursor:pointer}
+:lang(te) button{line-height:1.55}
+html[lang=te] :is(.tabs,.options,.bar,#eventBar){flex-wrap:wrap}
+html[lang=te] h2,html[lang=te] h1{letter-spacing:0}
+html[lang=te] .kicker{letter-spacing:0;font-size:.94rem}
+@media(max-width:650px){
+ #eventBar button{font-size:.84rem;min-height:44px}
+ html[lang=te] .brand{font-size:1.05rem;gap:4px}
+ html[lang=te] .identity button{font-size:.8rem}
+ html[lang=te] .brand svg{width:26px}
+ html[lang=te] .tabs button{padding:6px 5px}
+ html[lang=te] .tabs{justify-content:space-between}
+ html[lang=te] #teamCounts th,html[lang=te] #teamCounts td{font-size:.79rem;padding:5px 2px;overflow-wrap:anywhere}
+ .foodExtra{padding-inline:9px}
+}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
 <div class="hero"><div id="decoration" aria-hidden="true"></div><div class="kicker" id="kicker">Family invitations</div><h1 id="eventName">Guest book</h1>
 <div id="total">Invitation tracker</div><progress id="progress" value="0" max="35" hidden></progress></div>
 <div class="panel" id="gate"><h2>Open the guest list</h2><p>Use the full link from your family, or paste the link or access code below.</p><form id="enter"><input type="password" aria-label="Family link or access code" autocomplete="off" id="code" placeholder="Family link or access code" required><div class="error" role="alert" id="gateError"></div><button class="primary">Open list</button></form></div>
-<section id="choose" hidden class="wrap"><div id="people"></div><p>Choose your name to see your guests and invitation message.</p></section>
+<section id="choose" hidden class="wrap"><div id="people"></div><button id="ui"></button><p>Choose your name to see your guests and invitation message.</p></section>
 <main class="wrap" id="app" hidden>
 <div id="alert" hidden></div>
-<div id="eventBar"><button id="events" class="ghost">Functions</button><button id="newEvent" class="ghost">＋ New function</button></div>
-<div id="viewMode" role="group" aria-label="View"><button id="invitesTab">Invitations</button><button id="foodTab">Food &amp; plates</button></div>
+<div id="eventBar"><button id="events" class="ghost">Functions</button><button id="tools" class="ghost">Tools</button><button id="newEvent" class="ghost">＋ New function</button></div>
+<div id="archiveStrip" hidden><span id="archiveInfo"></span><button class="outline" id="reopen">Reopen function</button></div><div id="viewMode" role="group" aria-label="View"><button id="invitesTab">Invitations</button><button id="foodTab">Food &amp; plates</button></div>
 <section id="foodSummary" aria-label="Plate plan"></section><section id="teamCounts" aria-label="People by family member"></section>
 <section id="meters" aria-label="Invitation progress"></section>
-<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div><small id="reviewed" hidden>Reviewed on this device</small></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button><button id="testInvite">Test invitation</button></section>
+<button id="reminders" hidden></button><section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div><small id="reviewed" hidden>Reviewed on this device</small></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button><button id="testInvite">Test invitation</button></section>
 <div class="controls"><div class="search"><input type="search" id="find" aria-label="Search guests" placeholder="Search guests"></div><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button class="primary" id="add"></button></div>
-<div id="foodFilters"></div><div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
+<select id="tagFilter" aria-label="Filter by tag" hidden></select><div id="foodFilters"></div><div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
 <section id="list" aria-label="Guests"></section>
 <div class="bar"><button id="sync" title="Refresh shared status"></button><button id="backup" class="ghost">Backup</button><button id="export" class="ghost">Export CSV</button></div>
 </main>
@@ -314,20 +344,25 @@ const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c
 async function openBox(field,box){
 const b=bytes(box);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(field)},key,b.slice(12))))
 }
-async function seal(field,obj){
-const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(field)},key,enc.encode(JSON.stringify(obj)));
-return btoa(String.fromCharCode(...iv,...new Uint8Array(data)))
+async function seal(field,obj,k=key){
+const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(field)},k,enc.encode(JSON.stringify(obj)));
+const joined=new Uint8Array(12+data.byteLength);joined.set(iv);joined.set(new Uint8Array(data),12);
+ let binary='';for(let i=0;i<joined.length;i+=8192)binary+=String.fromCharCode(...joined.subarray(i,i+8192));return btoa(binary)
 }
 function getPref(k){try{return localStorage.getItem('aahvanam1-'+k)||''}catch{return ''}}
 function setPref(k,v){try{localStorage.setItem('aahvanam1-'+k,v)}catch{}}
 function notify(s){clearTimeout(notifyTimer);$('toast').textContent=s;$('toast').hidden=false;notifyTimer=setTimeout(()=>$('toast').hidden=true,3500)}
 function setSync(msg,failed=false){
+ if(msg==='Synced'&&syncNotice()){
+  $('sync').textContent=offline?'Offline':'Check sync';$('alert').hidden=false;$('alert').textContent=syncNotice();return
+ }
 $('sync').innerHTML=icon('sync')+esc(msg);$('sync').classList.toggle('problem',failed);$('alert').hidden=!failed;
 if(!success&&failed){$('list').innerHTML='<div class="empty">Tap the notice above to reload the list.</div>';$('total').textContent='Status unavailable';$('progress').hidden=true}
 $('alert').textContent='Couldn’t sync. The list may be out of date. Check your connection and tap here to retry.'
 }
-$('alert').onclick=()=>refresh();
+$('alert').onclick=()=>resolveOffline();
 async function api(method='GET',obj,url=base){
+ if(navigator.onLine===false)throw Error('offline');
 const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
 try{
 const r=await fetch(url,{method,signal:ctrl.signal,cache:'no-store',referrerPolicy:'no-referrer',...(obj?{headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})});
@@ -347,47 +382,201 @@ const button=(id,label,cls='primary')=>'<button id="'+id+'" class="'+cls+'">'+la
 let book={},family=[],presets=[],person=-1,rootLink='',eventId='',scope='',mode='active',requested='',ready=false;
 const eventTitle=()=>book['e'+eventId]?.title||(eventId?'Function':'Engagement');
 const eventUrl=id=>base.slice(0,-4)+'event-'+id;
-const pendingKey=()=>'sending-'+eventId+'-'+person;
+const pendingKey=()=>(secret.length===45?namespace:'')+'sending-'+eventId+'-'+person;
 const field=(id,k)=>id?id+'/'+k:k;
 const entries=()=>['',...Object.keys(book).filter(k=>/^e[a-z0-9]+$/.test(k)).sort().map(k=>k.slice(1))];
 const titleOf=id=>book['e'+id]?.title||(id?'Function':'Engagement');
 async function unpack(raw,id){
  if(!raw||raw.starts!==1)throw Error('Missing shared list');
  const out={};
- await Promise.all(Object.keys(raw).filter(k=>k!=='starts'&&/^[a-z0-9]+$/.test(k)).map(async k=>{
+ await Promise.all(Object.keys(raw).filter(k=>k!=='starts'&&raw[k]!=null&&/^[a-z0-9]+$/.test(k)).map(async k=>{
    out[k]=await openBox(field(id,k),raw[k])
  }));
  return out
 }
+// Cache only authenticated ciphertext. One outbox per book and function.
+let offline=false,conflict=null,noCache=false,namespace='',secret='';
+const vault=(id='',kind='data')=>'aah2:'+namespace+':'+kind+':'+id;
+function cached(id,kind){try{return JSON.parse(localStorage.getItem(vault(id,kind)))}catch{return null}}
+function stash(id,raw,kind){
+ try{localStorage.setItem(vault(id,kind),JSON.stringify(raw))}
+ catch{if(kind==='queue')throw problem('Storage full. Reconnect before saving.');noCache=true}
+}
+const problem=message=>Object.assign(new Error(message),{user:true});
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const scopedUrl=id=>id?eventUrl(id):base;
+const guard=fn=>navigator.locks?navigator.locks.request('aah2-'+namespace,fn):fn();
+const onlineOnly=()=>{if(offline||conflict)throw problem('Reconnect and finish syncing first.')};
+async function pack(changes,id,k=key){
+ const out={};
+ for(const [name,v] of Object.entries(changes))out[name]=v===null||name.startsWith('l')&&v.until===0?null:await seal(field(id,name),v,k);
+ return out
+}
+function applyPatch(raw,patch){
+ const next={...raw};
+ for(const [k,v] of Object.entries(patch))if(v===null)delete next[k];else next[k]=v;
+ return next
+}
+async function sendPatch(id,patch,method='PATCH',url=scopedUrl(id)){
+ const response=await api(method,method==='POST'?{starts:1,...patch}:patch,url);
+ if(!response?.success)throw problem('Save was not confirmed. Refresh the list before retrying.')
+}
 async function write(changes,id,method='PATCH'){
- const encrypted=method==='POST'?{starts:1}:{};
- for(const [k,v] of Object.entries(changes))encrypted[k]=k[0]==='l'&&v.until===0?null:await seal(field(id,k),v);
- const response=await api(method,encrypted,id?eventUrl(id):base);
- if(!response.success)throw Error('Write not confirmed')
+ onlineOnly();
+ const p=await pack(changes,id);
+ await sendPatch(id,p,method);
+ stash(id,applyPatch(method==='POST'?{starts:1}:cached(id),p))
+}
+const outbox=async id=>{const raw=cached(id,'queue');return raw?await openBox(field(id,'offline'),raw):null};
+const withQueue=(raw,q)=>q?applyPatch(raw,q.patch):raw;
+async function queueEdit(id,changes){
+ if(!Object.keys(changes).every(k=>/^(?:[arsuwil](?:\d+|x[a-z0-9]+)|mt?[0-3]|meal)$/.test(k)&&(!k.startsWith('l')||!changes[k]?.until)))throw problem('This action needs a connection. You can still record invitations, assignments and counts.');
+ const source=cached(id);if(!source)throw problem('No saved copy yet. Reconnect before editing.');
+ const q=await outbox(id)||{patch:{},before:{},by:who,at:Date.now()};
+ if(q.by!==who)q.by='Family';
+ for(const k of Object.keys(changes)){
+  if(k[0]==='l')continue;
+  const m=k.match(/^[arsuwi](\d+|x[a-z0-9]+)$/);
+  for(const f of m?[k,'s'+m[1],'r'+m[1],'i'+m[1]]:[k])if(!(f in q.before))q.before[f]=source[f]??null;
+  q.patch[k]=(await pack({[k]:changes[k]},id))[k]
+ }
+ if(Object.keys(q.patch).length)stash(id,await seal(field(id,'offline'),q),'queue')
+}
+function historyRows(data){return Object.entries(data).filter(([k,v])=>/^z\d+$/.test(k)&&v?.at).sort((a,b)=>b[1].at-a[1].at)}
+function logChange(data,changes,by=who){
+ const keys=Object.keys(changes).filter(k=>!k.startsWith('l')&&!/^e/.test(k));
+ if(!keys.length)return {};
+ const prev={},next={};
+ for(const k of keys){prev[k]=data[k]??null;next[k]=changes[k]}
+ const rows=historyRows(data),slot=rows.length>=20?rows.at(-1)[0]:'z'+Array.from({length:20},(_,i)=>i).find(i=>!data['z'+i]);
+ const first=keys.find(k=>/^s/.test(k))||keys[0],gid=first.slice(1);
+ const name=changes['n'+gid]?.name||book['n'+gid]?.name||names[Number(gid)]||'';
+ const title=keys.length>8?'Bulk update · '+keys.length:first==='meal'?'Plate plan':first==='archived'?'Archive':first[0]==='m'?'Invitation message':({a:'Assignment',s:'Invitation',r:'Headcount',n:'Guest details',i:'Guest list',d:'Deletion or restore',u:'Arrivals',w:'Follow up'})[first[0]]+' · '+name;
+ const log={at:Date.now(),by,title,prev,next};
+ if(first==='archived'){delete log.prev;delete log.next}
+ if(first[0]==='s'&&!Object.hasOwn(next,'r'+gid))log.check={['r'+gid]:data['r'+gid]??null};
+ if(JSON.stringify(log).length>9500){delete log.prev;delete log.next}
+ return {[slot]:log}
+}
+async function reconcile(id,raw,q){
+ if(!q)return raw;
+ const patch=q.patch,keys=Object.keys(patch);
+ if(!keys.every(k=>(raw[k]??null)===patch[k])){
+  if(Object.keys(q.before).some(k=>(raw[k]??null)!==q.before[k]&&(raw[k]??null)!==patch[k])){
+   conflict={id,q,raw};return withQueue(raw,q)
+  }
+  const data=await unpack(raw,id),changes={};
+  for(const k of keys)changes[k]=patch[k]===null?null:await openBox(field(id,k),patch[k]);
+  if(data.archived){conflict={id,q,raw};return withQueue(raw,q)}
+  const update={...patch,...await pack(logChange(data,changes,q.by),id)};
+  await sendPatch(id,update);
+  raw=applyPatch(raw,update)
+ }
+ localStorage.removeItem(vault(id,'queue'));return raw
+}
+async function readPair(id){
+ const ids=id?['',id]:[''];
+ const queues=await Promise.all(ids.map(outbox));
+ let sources;
+ try{
+  if(navigator.onLine===false)throw Error('offline');
+  sources=await Promise.all(ids.map(k=>api('GET',null,scopedUrl(k))));
+ }catch(e){
+  const copies=ids.map(k=>cached(k));
+  if(copies.some(x=>!x))throw e;
+  offline=true;return copies.map((v,i)=>withQueue(v,queues[i]))
+ }
+ if(sources.some(x=>x?.starts!==1))throw problem('Shared data unavailable. Check the link or restore your backup.');
+ offline=false;conflict=null;
+ for(let i=0;i<ids.length;i++){
+  const k=ids[i],v=sources[i];
+  if(queues[i]||!equal(v,cached(k)))await unpack(v,k);
+  sources[i]=await reconcile(k,v,queues[i]);
+  stash(k,conflict?.id===k?v:sources[i])
+ }
+ if(!conflict&&queueCount()){
+  for(const name of Object.keys(localStorage)){
+   if(!name.startsWith(vault('','queue')))continue;
+   const other=name.slice(vault('','queue').length);
+   if(ids.includes(other)||!/^([a-z0-9]{1,28})$/.test(other)||!sources[0]['e'+other])continue;
+   try{
+    const raw=await api('GET',null,scopedUrl(other));
+    await unpack(raw,other);
+    const result=await reconcile(other,raw,await outbox(other));
+    stash(other,conflict?raw:result);
+    if(conflict)break
+   }catch{break}
+  }
+ }
+ return sources
 }
 async function loadData(ticket){
- const [root,part]=await Promise.all([api(),eventId?api('GET',null,eventUrl(eventId)):null]);
+ const id=eventId;
+ const [root,part]=await guard(()=>readPair(id));
  if(ticket!==epoch)return;
  const signature=JSON.stringify([root,part]);
- if(success&&signature===wire){lastCheck=Date.now();setSync('Synced');return}
+ if(success&&signature===wire){lastCheck=Date.now();if(checkedDay!==today())render();setSync('Synced');return}
  const latest=await unpack(root,'');
- if(eventId&&!latest['e'+eventId])throw Error('Unknown function');
- const local=eventId?await unpack(part,eventId):latest;
+ if(id&&!latest['e'+id])throw problem('Function missing. Check the link.');
+ const local=id?await unpack(part,id):latest;
  if(ticket!==epoch)return;
  wire=signature;book=latest;records=local;success=true;lastCheck=Date.now();
  render();setSync('Synced')
 }
+async function save(changes,global=false,allowArchive=false){
+ if(conflict)throw problem('Review conflicting offline edits before continuing.');
+ const id=global?'':eventId,data=global?book:records;
+ if(records.archived&&!allowArchive)throw problem('Reopen the archived function to make changes.');
+ await guard(async()=>{
+  if(offline)await queueEdit(id,changes);
+  else{
+   Object.assign(changes,logChange(data,changes));
+   try{await write(changes,id)}
+   catch(e){
+    if(e.user||!(e.name==='AbortError'||e.name==='TypeError'||navigator.onLine===false))throw e;
+    for(const k of Object.keys(changes))if(k.startsWith('z'))delete changes[k];
+    offline=true;await queueEdit(id,changes)
+   }
+  }
+ });
+ for(const [k,v] of Object.entries(changes))if(v===null)delete data[k];else data[k]=v;
+ wire=null;render();setSync('Synced')
+}
+function queueCount(){try{return Object.keys(localStorage).filter(k=>k.startsWith(vault('','queue'))).length}catch{return 0}}
+function syncNotice(){
+ if(conflict)return 'Offline edits overlap with family changes. Tap to review.';
+ if(offline)return 'Offline · Using this device’s saved copy. '+(queueCount()?'Edits waiting to sync. ':'')+'Reconnect before sending WhatsApp invitations.';
+ if(queueCount())return 'Unsynced changes in another function. Tap to retry.';
+ if(noCache)return 'Device storage unavailable. Offline access may be limited.';
+ return ''
+}
+async function resolveOffline(){
+ if(!conflict){refresh();return}
+ const {id,q,raw}=conflict;
+ const lines=await Promise.all(Object.keys(q.patch).map(async k=>{
+  const val=async x=>x?JSON.stringify(await openBox(field(id,k),x)):'null';
+  const gid=k.slice(1),personName=book['n'+gid]?.name||names[Number(gid)]||'';
+  return '<p><b>'+esc(personName)+'</b><br>Phone · '+esc(changeLabel(k,JSON.parse(await val(q.patch[k]))))+'<br>Shared · '+esc(changeLabel(k,JSON.parse(await val(raw[k]))))+'</p>'
+ }));
+ show('Review offline changes','<p>'+esc(titleOf(id))+' · Choose which version to keep for all queued fields below. Other changes stay in place.</p>'+lines.join('')+button('takeCloud','Discard queued edits and use shared')+button('takeMine','Use my queued edits','wide outline'));
+ if(raw.archived){$('takeMine').hidden=true;$('err').textContent='This function is archived. Keep a backup of the phone copy before discarding any edits.'}
+ for(const b of ['takeCloud','takeMine'])$(b).onclick=async()=>{
+  if(!equal(q,await outbox(id))){modal.close();notify('The queue changed. Check sync again.');refresh();return}
+  if(b==='takeMine'){
+   for(const k of Object.keys(q.before))q.before[k]=raw[k]??null;
+   stash(id,await seal(field(id,'offline'),q),'queue')
+  }else localStorage.removeItem(vault(id,'queue'));
+  conflict=null;modal.close();wire=null;refresh()
+ }
+}
+
 async function refresh(){
  if(!base||busy||reading||person<0)return;
  reading=true;const t=epoch;
  try{await loadData(t);if(t===epoch&&ready){ready=false;const id=getPref(pendingKey());if(id&&guests().some(g=>g.id===id)&&!modal.open)afterSend(id)}}
  catch{if(t===epoch)setSync('Retry sync',true)}finally{reading=false}
 }
-async function save(changes,global=false){
- await write(changes,global?'':eventId);
- Object.assign(global?book:records,changes);
- wire=null;render();setSync('Synced')
-}
+
 async function run(fn){
  if(busy||!success)return;busy=true;const ticket=++epoch;
  if($('err'))$('err').textContent='';
@@ -395,17 +584,18 @@ async function run(fn){
  document.querySelectorAll('dialog button').forEach(b=>b.disabled=true);
  setSync('Syncing…');
  try{await loadData(ticket);return await fn()}
- catch(e){setSync('Retry sync',true);const t='Couldn’t confirm the change. Check the shared list and try again.';if(modal.open)$('err').textContent=t;else notify(t)}
+ catch(e){if(e.user)setSync('Synced');else setSync('Retry sync',true);const t=e.user?e.message:'Couldn’t confirm the change. Check the shared list and try again.';if(modal.open)$('err').textContent=t;else notify(t)}
  finally{busy=false;$('app').inert=false;$('identity').inert=false;document.querySelectorAll('dialog button:disabled').forEach(b=>b.disabled=false)}
 }
 const guestIds=()=>names.map((_,i)=>String(i)).concat(Object.keys(book).filter(k=>k.startsWith('nx')).sort().map(k=>k.slice(1)));
 function guest(id){
- const data=book['n'+id]||{},name=data.name||names[Number(id)],phone=data.phone||'';
+ const data=book['n'+id]||{},name=data.name||names[Number(id)],phone=/^[1-9]\d{6,14}$/.test(data.phone||'')?data.phone:'';
  const s=records['s'+id]||{},l=records['l'+id],lock=!s.sent&&l?.until>Date.now()?l:null;
  const deleted=!!book['d'+id],initial=eventId?(records.roster||[]).includes(id):!data.origin;
  const included=!deleted&&(records['i'+id]??(initial||data.origin===eventId));
  const owner=records['a'+id]??records.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:'');
- return {id,name,phone,...s,rsvp:Count.read(records['r'+id]),lock,other:lock&&(lock.device!==device||lock.by!==who),owner,deleted,included}
+ const frozen=records.archived;
+ return {id,name:frozen?.labels?.[id]||name,phone,members:data.members||'',tags:data.tags||'',arrived:records['u'+id],due:records['w'+id],...s,rsvp:Count.read(records['r'+id]),lock,other:lock&&(lock.device!==device||lock.by!==who),owner,deleted:frozen?false:deleted,included:frozen?frozen.included.includes(id):included}
 }
 const everyone=()=>guestIds().map(guest);
 const guests=()=>everyone().filter(g=>g.included);
@@ -490,7 +680,7 @@ const guestCount=g=>{
 };
 const headsIcon='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6.5 5 0 0 1 13 0v2M16 4a3.5 3.5 0 0 1 0 7M18 14c3 1 4 2 4 6"/></svg>';
 const countButton=g=>'<button data-action="count" class="rsvp '+(g.rsvp.yes?'positive':'')+'" aria-label="Attendance for '+esc(g.name)+' · '+guestCount(g)+'">'+headsIcon+guestCount(g)+'</button>';
-const rule=(g,k)=>k==='all'||(k==='follow'&&g.sent&&(g.rsvp.state==='Unknown'||g.rsvp.maybe))||(k==='unknown'&&g.rsvp.state==='Unknown')||(k==='yes'&&g.rsvp.yes)||(k==='maybe'&&g.rsvp.maybe)||(k==='no'&&g.rsvp.state==='Declined');
+const rule=(g,k)=>k==='all'||(k==='due'&&rule(g,'follow')&&(!g.due||g.due<=today()))||(k==='follow'&&g.sent&&(g.rsvp.state==='Unknown'||g.rsvp.maybe))||(k==='unknown'&&g.rsvp.state==='Unknown')||(k==='yes'&&g.rsvp.yes)||(k==='maybe'&&g.rsvp.maybe)||(k==='no'&&g.rsvp.state==='Declined');
 function changeView(food){
  foodMode=food;foodFilter='all';member='';bySender=false;resetView();render()
 }
@@ -517,7 +707,7 @@ function showFood(active){
  $('groupBy').onchange=e=>{bySender=e.target.value==='sender';member='';render()};
  $('mealSettings').onclick=mealSettings;
  const area=active.filter(matchesMember);
- $('foodFilters').innerHTML=(member?'<button id="clearMember" class="chip">'+esc(member)+icon('close')+'</button>':'')+'<select aria-label="Attendance filter" id="foodStatus">'+[['all','All guests'],['follow','Follow up'],['unknown','No count'],['yes','Confirmed'],['maybe','Possible'],['no','Declined']].map(([v,label])=>'<option value="'+v+'" '+(foodFilter===v?'selected':'')+'>'+label+' ('+area.filter(g=>rule(g,v)).length+')</option>').join('')+'</select>';
+ $('foodFilters').innerHTML=(member?'<button id="clearMember" class="chip">'+esc(member)+icon('close')+'</button>':'')+'<select aria-label="Attendance filter" id="foodStatus">'+[['all','All guests'],['follow','Follow up'],['due','Due now'],['unknown','No count'],['yes','Confirmed'],['maybe','Possible'],['no','Declined']].map(([v,label])=>'<option value="'+v+'" '+(foodFilter===v?'selected':'')+'>'+label+' ('+area.filter(g=>rule(g,v)).length+')</option>').join('')+'</select>';
  if(member)$('clearMember').onclick=()=>{member='';render()};
  $('foodStatus').onchange=e=>{foodFilter=e.target.value;render()}
 }
@@ -529,10 +719,14 @@ function matchesMember(g){
 }
 $('foodSummary').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;member='';foodFilter=foodFilter===b.dataset.filter?'all':b.dataset.filter;$('find').value='';render();$('foodFilters').scrollIntoView({block:'start'})};
 $('teamCounts').onclick=e=>{const b=e.target.closest('[data-member]');if(!b)return;member=member===b.dataset.member?'':b.dataset.member;foodFilter='all';$('find').value='';render()};
+function buttonForVisit(g){
+ const btn=(k,label)=>'<button class="outline" data-id="'+g.id+'" data-action="'+k+'">'+label+'</button>';
+ return btn('arrived',g.arrived==null?'Actual attendance':'Attended · '+g.arrived)+(rule(g,'follow')?btn('due',g.due?'Follow up · '+esc(g.due):'Set reminder'):'')
+}
 function foodRow(g){
  const label=g.sent?'Invited by '+(g.by||'family'):'Not invited yet';
  const sub='Assigned to '+(g.owner||'nobody')+' · '+label;
- return '<div class="foodRow" data-id="'+g.id+'"><div><strong>'+esc(g.name)+'</strong><small>'+esc(sub)+'</small></div>'+countButton(g)+'</div>'
+ return '<div class="foodRow" data-id="'+g.id+'"><div><strong>'+esc(g.name)+'</strong><small>'+esc(sub)+'</small></div>'+countButton(g)+'</div><div class="foodExtra">'+buttonForVisit(g)+'</div>'
 }
 const numberBox=(id,label,v,max=10000)=>'<label class="field">'+label+'<input type="number" inputmode="numeric" min="0" max="'+max+'" step="1" id="'+id+'" placeholder="0" value="'+esc(v)+'"></label>';
 function readNumber(id){
@@ -542,7 +736,7 @@ function readNumber(id){
 }
 function attendance(id,justInvited=false){
  const g=guest(id),r=g.rsvp,previous=JSON.stringify(records['r'+id]);
- const follow='Namaste! 🙏 We’re planning the food for '+eventTitle()+'. Could you please let us know how many people from your family will join us, including yourself? Thank you!\n\n'+who;
+ const follow=language==='te'?'నమస్కారం! 🙏 భోజన ఏర్పాట్ల కోసం మీతో సహా మీ కుటుంబం నుంచి ఎంతమంది వస్తున్నారో దయచేసి తెలియజేయండి. ధన్యవాదాలు!\n\n'+telugu.names[person]:'Namaste! 🙏 We’re planning the food for '+eventTitle()+'. Could you please let us know how many people from your family will join us, including yourself? Thank you!\n\n'+who;
  const prompt=justInvited&&g.sent;
  const earlier=prompt&&r.state==='Estimated';
  const intro=prompt?
@@ -579,7 +773,7 @@ function attendance(id,justInvited=false){
   run(async()=>{
    const now=guest(id);
    if(!now.included||now.at!==g.at||now.name!==g.name||previous!==JSON.stringify(records['r'+id])){modal.close();notify('Guest or count changed. Review before saving.');return}
-   await save({['r'+id]:value});modal.close();notify(g.name+' · '+guestCount(guest(id)))
+   await save({['r'+id]:value,...(!value[1]&&(value[0]||value[2])?{['w'+id]:null}:{})});modal.close();notify(g.name+' · '+guestCount(guest(id)))
   })
  }
  $('saveCount').onclick=()=>{
@@ -618,7 +812,7 @@ function choose(){
  if(busy)return;
  ++epoch;person=-1;who='';$('app').hidden=$('identity').hidden=true;
  $('choose').hidden=false;$('total').hidden=true;$('progress').hidden=true;
- $('eventName').textContent='Who are you?';$('kicker').textContent='Family invitations';
+ $('eventName').textContent=uiTe?'మీరు ఎవరు?':'Who are you?';$('kicker').textContent='Family invitations';
  $('people').innerHTML=family.map(([name,role],i)=>'<button data-person="'+i+'">'+initials(i)+'<span>'+esc(name)+'<small>'+esc(role)+'</small></span></button>').join('');
  window.scrollTo(0,0)
 }
@@ -630,7 +824,7 @@ $('people').onclick=e=>{
  openEvent(requested)
 }
 $('me').onclick=choose;
-function resetView(){scope='';mode='active';filter='All';$('find').value=''}
+function resetView(){tagFilter='';scope='';mode='active';filter='All';$('find').value=''}
 function openEvent(id){
  modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;language=getPref(languagePref())==='te'?'te':'en';epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
  link=rootLink+(id?'.'+id:'');history.replaceState(null,'',link);
@@ -648,7 +842,7 @@ function render(){
  if(!success||person<0)return;
  $('app').classList.remove('loading');
  const all=everyone(),active=all.filter(g=>g.included),mine=active.filter(g=>g.owner===who),skipped=all.filter(g=>!g.included&&!g.deleted),deleted=all.filter(g=>g.deleted);
- showFood(active);
+ showFood(active);extraUI(active);
  const personal=active.filter(g=>g.sent&&g.by===who).length,unassigned=active.filter(g=>!g.owner&&!g.sent).length;
  $('eventName').textContent=eventTitle();$('kicker').textContent='Family invitations';$('total').textContent=tally(active)+' invited  ·  '+(active.length-tally(active))+' pending';
  $('meters').innerHTML=meter('My assignments',mine,personal+' sent by me',who)+meter('Whole family',active,unassigned+' unassigned','');
@@ -661,11 +855,11 @@ function render(){
  $('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(mode==='active'&&k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[mode==='active'?subset.length:active.length,mode==='active'?subset.length-count:active.length-tally(active),mode==='active'?count:tally(active)][i]+'</span></button>').join('');
  const query=$('find').value.trim().toLowerCase();
  if(foodMode){
-  const filtered=active.filter(g=>matchesMember(g)&&rule(g,foodFilter)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
+  const filtered=active.filter(g=>matchesMember(g)&&rule(g,foodFilter)&&matchGuest(g,query));
   $('list').innerHTML=filtered.map(foodRow).join('')||'<div class="empty">No matching entries. Choose another filter.</div>';
   return
  }
- const shown=subset.filter(g=>(mode!=='active'||filter==='All'||(filter==='Invited')===!!g.sent)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
+ const shown=subset.filter(g=>(mode!=='active'||filter==='All'||(filter==='Invited')===!!g.sent)&&matchGuest(g,query));
  const note=mode==='bin'?'Deleted across all functions. Restore to recover previous selections.':mode==='skipped'?'Outside this function’s guest list. Include anyone you want to invite.':'';
  $('list').innerHTML=(note?'<div class="note">'+note+'</div>':'')+(shown.map(row).join('')||'<div class="empty">'+(query?'No matching guests.':mode!=='active'?'No guests here.':scope===who&&!mine.length?'No assignments yet. Choose Whole family to assign guests.':filter==='Pending'?'No pending invitations.':'No guests in this view.')+'</div>')
 }
@@ -676,7 +870,7 @@ function row(g){
  const assignee=g.included?'<select class="assign '+(g.owner?'hasOwner':'')+'" aria-label="Assign '+esc(g.name)+'">'+options(g.owner)+'</select>':'';
  const state=g.included?'<div class="state '+(g.sent?'done':g.lock?'active':'')+'"><span>'+(g.sent?'Invited':g.lock?'In progress':'Pending')+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>':'';
  const actions=g.deleted?action('restore','Restore'):!g.included?action('include','Include here'):g.sent?countButton(g)+action('undo',icon('undo')+'Undo invite'):g.other?action('check','Check status'):action('wa',icon('wa')+'WhatsApp','wa')+action('mark',icon('check')+'Mark invited');
- return '<div class="row '+(!g.included?'inactive':'')+'" data-id="'+g.id+'"><button class="who" data-action="details" title="Guest details"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button>'+state+assignee+'<div class="actions">'+actions+'</div><button class="more" data-action="details" aria-label="Manage '+esc(g.name)+'">•••</button></div>'
+ return '<div class="row '+(!g.included?'inactive':'')+'" data-id="'+g.id+'"><button class="who" data-action="details" title="Guest details"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.tags||g.members?'<small>'+esc([g.tags,g.members].filter(Boolean).join(' · '))+'</small>':'')+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button>'+state+assignee+'<div class="actions">'+actions+'</div><button class="more" data-action="details" aria-label="Manage '+esc(g.name)+'">•••</button></div>'
 }
 $('meters').onclick=e=>{const b=e.target.closest('button');if(b){resetView();scope=b.dataset.scope;render()}};
 $('scope').onchange=e=>{mode='active';scope=e.target.value;filter='All';render()};
@@ -693,7 +887,7 @@ $('list').onchange=e=>{
 $('list').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  const id=b.closest('[data-id]').dataset.id,a=b.dataset.action;
- if(a==='count')attendance(id);else if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else if(a==='restore'||a==='include')membership(id,a);else start(id)
+ if(records.archived){notify('Reopen this function to edit.');return}if(a==='arrived'||a==='due')trackVisit(id,a);else if(a==='count')attendance(id);else if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else if(a==='restore'||a==='include')membership(id,a);else start(id)
 };
 // Guest names and phone numbers belong to the shared directory.
 // Inclusion, assignments, messages and sent status belong to one function.
@@ -712,17 +906,18 @@ function membership(id,act){
 function details(id){
  const g=id?guest(id):{name:'',phone:''};
  if(g.deleted){show(g.name,'<p>Removed from the family guest book. Restore to recover this guest’s previous functions and invitation history.</p>'+button('restore','Restore guest'));$('restore').onclick=()=>membership(id,'restore');return}
- show(id?'Guest details':'Add guest','<label class="field">Name<input id="name" maxlength="70" value="'+esc(g.name)+'"></label><label class="field">WhatsApp number (optional)<input type="tel" id="phone" maxlength="24" placeholder="+91" value="'+(g.phone?'+'+g.phone:'')+'"></label><p>'+(id?'Name and number changes apply to all functions.':'Included in '+esc(eventTitle())+'. You can add this guest to other functions from Skipped.')+' Leave the number blank to choose a chat.</p>'+button('save',id?'Save changes':'Add guest')+(id?'<hr>'+button('skip',g.included?'Skip this function':'Include in this function','wide outline')+button('remove','Delete from guest book','wide ghost'):''));
+ show(id?'Guest details':'Add guest','<label class="field">Name<input id="name" maxlength="70" value="'+esc(g.name)+'"></label><label class="field">WhatsApp number (optional)<input type="tel" id="phone" maxlength="24" placeholder="+91" value="'+(g.phone?'+'+g.phone:'')+'"></label>'+guestFields(g)+'<p>'+(id?'Name and number changes apply to all functions.':'Included in '+esc(eventTitle())+'. You can add this guest to other functions from Skipped.')+' Leave the number blank to choose a chat.</p>'+button('save',id?'Save changes':'Add guest')+(id?'<hr>'+button('skip',g.included?'Skip this function':'Include in this function','wide outline')+button('remove','Delete from guest book','wide ghost'):''));
  if(id){$('skip').onclick=()=>membership(id,g.included?'skip':'include');$('remove').onclick=()=>membership(id,'delete')}
  $('save').onclick=()=>{
-  const name=$('name').value.trim(),raw=$('phone').value.trim(),phone=raw.replace(/[ ()+-]/g,'');
-  if(!name||raw&&!/^[1-9]\d{6,14}$/.test(phone)){$('err').textContent='Enter a name and a valid number with country code, or leave the number blank.';return}
+  const item={name:$('name').value.trim(),phone:cleanPhone($('phone').value.trim()),members:$('household').value.trim(),tags:$('tags').value.trim()};
+  if(!item.name||item.phone===null){$('err').textContent='Enter a name and valid number, or leave it blank.';return}
   run(async()=>{
-   if(id&&(guest(id).deleted||guest(id).name!==g.name||guest(id).phone!==g.phone)){$('err').textContent='Guest changed. Reopen to see the latest details.';return}
-   const existing=everyone().find(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase());
-   if(existing){$('err').textContent=existing.deleted?'Already in Deleted. Restore this guest there.':existing.included?'That name is already included. Add a distinguishing detail.':'Already in the guest book. Find them under Skipped and choose Include here.';return}
-   const gid=id||'x'+Date.now().toString(36)+crypto.randomUUID().slice(0,6);
-   await save({['n'+gid]:{...(id?book['n'+id]:{origin:eventId}),name,phone:phone.length===10&&!raw.startsWith('+')?'91'+phone:phone}},true);
+   const now=id?guest(id):null;
+   if(id&&(now.deleted||['name','phone','tags','members'].some(k=>now[k]!==g[k])))throw problem('Guest changed. Reopen to see current details.');
+   const warning=duplicate(everyone().filter(x=>x.id!==id),item);
+   if(warning)throw problem(warning);
+   const gid=id||newId();
+   await save({['n'+gid]:{...(id?book['n'+id]:{origin:eventId}),...item}},true);
    modal.close();if(!id){resetView();member='';foodFilter='all'}render();notify(id?'Guest updated':'Guest added')
   })
  }
@@ -733,7 +928,7 @@ $('add').onclick=()=>details();
 const testPhones=new Map();
 const testRecipients=()=>family.map((_,index)=>index).filter(index=>index!==person);
 const testContext=()=>JSON.stringify([eventId,eventTitle(),person,who,msg()]);
-const reviewSlot=()=>'reviewed-'+eventId+'-'+person+(language==='te'?'-te':'');
+const reviewSlot=()=>namespace+'reviewed-'+eventId+'-'+person+(language==='te'?'-te':'');
 async function reviewId(context){
  const digest=await crypto.subtle.digest('SHA-256',enc.encode(context));
  return btoa(String.fromCharCode(...new Uint8Array(digest)))
@@ -820,7 +1015,7 @@ function editMessage(returnTo){
 };
 $('events').onclick=()=>{
  if(!success)return;
- show('Functions','<p>Each function has its own guest selection, assignments, messages and progress.</p>'+entries().map(id=>'<button class="wide eventItem '+(eventId===id?'outline':'')+'" data-event="'+id+'">'+esc(titleOf(id))+(id===eventId?icon('check'):'')+'</button>').join('')+'<hr>'+button('create','New function'));
+ show('Functions','<p>Each function has its own guest selection, assignments, messages and progress.</p>'+entries().map(id=>'<button class="wide eventItem '+(eventId===id?'outline':'')+'" data-event="'+id+'">'+esc(titleOf(id))+((id===eventId?records.archived:cached(id)?.archived)?' · Archived':'')+(id===eventId?icon('check'):'')+'</button>').join('')+'<hr>'+button('create','New function'));
  modal.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>openEvent(b.dataset.event));
  $('create').onclick=createEvent
 };
@@ -834,37 +1029,42 @@ function createEvent(){
   run(async()=>{
    if(entries().some(k=>titleOf(k).toLowerCase()===title.toLowerCase())){$('err').textContent='A function with that name already exists.';return}
    const id=Date.now().toString(36)+crypto.randomUUID().slice(0,8);
-   const selected=everyone().filter(g=>!g.deleted&&(source==='all'||source==='copy'&&g.included));
+   const selected=everyone().filter(g=>!book['d'+g.id]&&(source==='all'||source==='copy'&&g.included));
    const team=carry?Object.fromEntries(selected.filter(g=>g.owner&&g.included).map(g=>[g.id,g.owner])):{};
-   await write({template,templatete,roster:selected.map(g=>g.id),team},id,'POST');
-   await save({['e'+id]:{title}},true);
+   onlineOnly();await write({template,templatete,roster:selected.map(g=>g.id),team},id,'POST');
+   await save({['e'+id]:{title}},true,true);
    return id
   }).then(id=>{if(id)openEvent(id)})
  }
 }
 $('newEvent').onclick=createEvent;
 // Portable, human-readable snapshot for moving to another tool later.
-$('backup').onclick=()=>{
- show('Back up guest book','<p>Save all functions, invitations, assignments, attendance, plate plans, guest names and numbers in one readable JSON file. Keep the file private. This tracker does not automatically import backups.</p>'+button('download','Download all functions'));
- $('download').onclick=()=>run(async()=>{
-  const directory=everyone().map(({id,name,phone,deleted})=>({id,name,phone,deleted}));
+$('backup').onclick=backupMenu;
+function downloadBackup(){return run(async()=>{
+  const directory=everyone().map(({id,phone,members,tags})=>({id,name:book['n'+id]?.name||names[Number(id)],phone,members,tags,deleted:!!book['d'+id]}));
   const functions=[];
   for(const eid of entries()){
-   const data=eid===eventId?records:eid?await unpack(await api('GET',null,eventUrl(eid)),eid):book;
+   let data=eid===eventId?records:book;
+   if(eid&&eid!==eventId){
+    const raw=offline?cached(eid):await api('GET',null,eventUrl(eid));
+    if(!raw)throw problem('Open every function online before making an offline backup.');
+    data=await unpack(withQueue(raw,await outbox(eid)),eid)
+   }
    const people=directory.map(({id,name,deleted})=>{
     const origin=book['n'+id]?.origin;
     const initial=eid?(data.roster||[]).includes(id):!origin;
     const s=data['s'+id]||{};
-    return {id,name,attendance:Count.read(data['r'+id]),included:!deleted&&(data['i'+id]??(initial||origin===eid)),assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
+    const selected=data['i'+id]??(initial||origin===eid);
+    return {id,name,selected,arrived:data['u'+id],due:data['w'+id],attendance:Count.read(data['r'+id]),included:data.archived?data.archived.included.includes(id):!deleted&&selected,assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
    });
-   functions.push({title:titleOf(eid),mealPlan:Count.plan(Count.totals(people.map(g=>({...g,sent:g.invited,rsvp:g.attendance}))),data.meal),messages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('en',i,data,eid)])),teluguMessages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('te',i,data,eid)])),people})
+   functions.push({archived:data.archived,title:titleOf(eid),mealPlan:Count.plan(Count.totals(people.map(g=>({...g,sent:g.invited,rsvp:g.attendance}))),data.meal),messages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('en',i,data,eid)])),teluguMessages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('te',i,data,eid)])),people})
   }
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),directory,functions},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,saved:new Date().toISOString(),directory,functions},null,2)],{type:'application/json'}));
   a.download='Aahvanam-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);modal.close()
  })
 };
 $('share').onclick=()=>{
-show('Share guest list','<p>Only share this link with people helping you send invitations. Anyone with it can see and edit the guest list.</p><label class="field">Family link<input readonly id="url" value="'+esc(link)+'"></label>'+button('copy','Copy family link')+'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('Help us send our family invitations. Please keep this family list private.\n'+link)+'">'+icon('wa')+'Share list via WhatsApp</a>');
+show('Share guest list','<p>Only share this link with people helping you send invitations. '+(rootLink.includes('#p-')?'Send the passphrase separately.':'Anyone with this link can see and edit the list. Use Tools to protect new links.')+'</p><label class="field">Family link<input readonly id="url" value="'+esc(link)+'"></label>'+button('copy','Copy family link')+'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('Help us send our family invitations. Please keep this family list private.\n'+link)+'">'+icon('wa')+'Share list via WhatsApp</a>');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);modal.close();notify('Family link copied')}catch{$('url').select();$('err').textContent='Select and copy the family link above.'}}
 }
 function confirmStatus(id,undo){
@@ -876,7 +1076,7 @@ function changeStatus(id,undo,at,was){
 run(async()=>{
 const g=guest(id);
 if((undo&&JSON.stringify(was)!==JSON.stringify(g.rsvp))||!g.included||g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
-await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),...(undo?{['r'+id]:[0,0,0]}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
+await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),...(undo?{['r'+id]:[0,0,0],['w'+id]:null}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
 setPref(pendingKey(),'');
 if(!undo){attendance(id,true);return}
 modal.close();notify(g.name+' moved to pending')
@@ -899,15 +1099,16 @@ function compose(id){
  chooseDraft(draftLang);
  $('launch').onclick=e=>{
   const latest=guest(id);
+  if(offline||conflict||!navigator.onLine){e.preventDefault();$('err').textContent='Reconnect before opening WhatsApp.';return}
   if(!$('draft').value.trim()){e.preventDefault();$('err').textContent='Enter a message.';return}
-  if(!latest.included||!latest.lock||latest.phone!==g.phone||latest.other||latest.sent||textFor(latest,draftLang)!==originals[draftLang]){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
+  if(records.archived||!latest.included||!latest.lock||latest.phone!==g.phone||latest.other||latest.sent||textFor(latest,draftLang)!==originals[draftLang]){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
   setPref(pendingKey(),id);setTimeout(()=>afterSend(id),100)
  };
  $('cancel').onclick=()=>release(id);modal.querySelector('.close').onclick=()=>release(id)
 }
 function afterSend(id){
 const g=guest(id);
-if(!g.included||g.sent||g.other){setPref(pendingKey(),'');modal.close();return}
+if(records.archived||!g.included||g.sent||g.other){setPref(pendingKey(),'');modal.close();return}
 show('Did you send it?','<p>Mark <b>'+esc(g.name)+'</b> as invited only if you sent the message.</p>'+button('yes',icon('check')+'Mark invited')+button('no','Not sent','wide ghost'));
 $('yes').onclick=()=>changeStatus(id,false,g.at);$('no').onclick=()=>release(id)
 }
@@ -921,7 +1122,7 @@ let g=guest(id);
 if(!g.included){modal.close();notify('Guest no longer included');return}
 if(g.sent){modal.close();notify('Already invited');return}
 if(g.other){show('Invitation in progress','<p>'+esc(g.lock.by||'Another helper')+' is inviting '+esc(g.name)+'. The hold ends in '+Math.max(1,Math.ceil((g.lock.until-Date.now())/60000))+' minutes.</p>');return}
-const lock={device,by:who,until:Date.now()+300000};
+onlineOnly();const lock={device,by:who,until:Date.now()+300000};
 await save({['l'+id]:lock});
 await loadData(epoch);g=guest(id);
 if(!g.included||g.sent||g.other||!g.lock){modal.close();notify('Someone else is handling this guest.');return}
@@ -929,34 +1130,359 @@ compose(id)
 })
 }
 $('export').onclick=()=>{
-const lines=guests().map(g=>[g.name,g.owner||'Unassigned',g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'',g.rsvp.state,g.rsvp.state==='Unknown'?'':g.rsvp.yes,g.rsvp.state==='Unknown'?'':g.rsvp.maybe]);
-const csv=[['Guest','Assigned to','Status','Invited by','Time','Attendance','Confirmed people','Possible additional people'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+const lines=guests().map(g=>[g.name,g.owner||'Unassigned',g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'',g.rsvp.state,g.rsvp.state==='Unknown'?'':g.rsvp.yes,g.rsvp.state==='Unknown'?'':g.rsvp.maybe,g.tags,g.members,g.arrived??'',g.due||'']);
+const csv=[['Guest','Assigned to','Status','Invited by','Time','Attendance','Confirmed people','Possible additional people','Tags','Household members','Actual attendance','Follow up'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=eventTitle()+'-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
-$('sync').onclick=()=>refresh();
-$('sync').onclick=()=>refresh();
-async function boot(value){
+$('sync').onclick=()=>resolveOffline();
+const canonical=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'');
+const tagsOf=s=>(s||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+const cleanPhone=raw=>{
+ if(!raw)return '';
+ let p=raw.replace(/[ ()-]/g,'');
+ if(!/^\+?[1-9]\d{6,14}$/.test(p))return null;
+ return p.length===10?'91'+p:p.replace(/^\+/,'')
+};
+const newId=()=> 'x'+crypto.randomUUID().replaceAll('-','').slice(0,18);
+function duplicate(list,item){
+ const keys=[item.name,...tagsOf(item.members)].map(canonical);
+ if(keys.some(k=>!k)||new Set(keys).size!==keys.length)return 'Use distinct names for the contact and each household member.';
+ const found=list.find(g=>(item.phone&&g.phone===item.phone)||[g.name,...tagsOf(g.members)].some(v=>keys.includes(canonical(v))));
+ return found?'Already listed with '+found.name+(found.deleted?' in Deleted':found.included===false?' in Skipped':'')+'. Check the household or add a distinguishing detail for a different person.':''
+}
+function guestFields(g){
+ return '<label class="field">Other household members<input id="household" maxlength="400" placeholder="Names separated by commas" value="'+esc(g.members)+'"></label><label class="field">Tags<input id="tags" maxlength="180" placeholder="Relatives, Bengaluru" value="'+esc(g.tags)+'"></label><small>One invitation and count per household. Include everyone only once.</small>'
+}
+let tagFilter='',checkedDay='';
+function matchGuest(g,q){return (!tagFilter||tagsOf(g.tags).includes(tagFilter))&&[g.name,g.phone,g.members,g.tags].join(' ').toLowerCase().includes(q)}
+function importGuests(){
+ show('Import households','<p>One contact per line. Use tabs or commas between name, phone, tags and other household members. Use semicolons within a field. Paste up to 100 rows at a time.</p><label class="field">Paste names or spreadsheet rows<textarea id="pasteList" placeholder="Name, phone, tags, members"></textarea></label><input id="sheet" type="file" accept=".csv,.txt,.tsv"><div id="checkRows"></div>'+button('importRows','Preview import'));
+ const input=$('pasteList');
+ $('sheet').onchange=async()=>{const file=$('sheet').files[0];if(!file)return;if(file.size>150000){$('err').textContent='Choose a smaller file.';return}input.value=await file.text();preview()};
+ function parse(){
+  const seen=everyone(),valid=[],skipped=[];
+  const rows=input.value.trim().split(/\r?\n/).filter(s=>s.trim());
+  if(rows.length>101)throw problem('Please split into batches of 100.');
+  for(const [n,line] of rows.entries()){
+   const cols=line.split(line.includes('\t')?/\t/:/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.trim().replace(/^"(.*)"$/,'$1').replaceAll('""','"').trim());
+   if(!n&&/^(name|guest)$/i.test(cols[0]))continue;
+   const [name,raw='',tags='',members='']=cols,phone=cleanPhone(raw),item={name,phone,tags,members,origin:eventId};
+   const reason=cols.length>4||!name||name.length>70||phone===null||tags.length>180||members.length>400||valid.length>=100?'Check the columns, name and phone.':duplicate(seen,item);
+   if(reason)skipped.push('Row '+(n+1)+' · '+name+' · '+reason);
+   else{valid.push(item);seen.push(item)}
+  }
+  return {valid,skipped}
+ }
+ function preview(){
+  try{
+   const result=parse(),{valid,skipped}=result;
+   $('err').textContent='';
+   $('checkRows').innerHTML='<p><b>'+valid.length+' new · '+skipped.length+' skipped</b></p><div class="scrollList">'+valid.map(x=>'<p>'+esc(x.name)+' · '+esc(x.phone||'No number')+' '+esc(x.tags)+'</p>').join('')+skipped.map(x=>'<p class="error">'+esc(x)+'</p>').join('')+'</div>'+(valid.length?button('confirmImport','Add '+valid.length+' to '+esc(eventTitle())):'');
+   if(valid.length)$('confirmImport').onclick=()=>run(async()=>{
+    onlineOnly();
+    if(!equal(result,parse())){preview();$('err').textContent='List changed. Review again.';return}
+    await save(Object.fromEntries(valid.map(x=>['n'+newId(),x])),true);
+    modal.close();changeView(false);notify(valid.length+' households added')
+   })
+  }catch(e){$('err').textContent=e.message}
+ }
+ input.oninput=()=>{$('checkRows').innerHTML=''};
+ $('importRows').onclick=preview
+}
+const indiaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'});
+const today=()=>indiaDay.format(new Date());
+function extraUI(active){
+ checkedDay=today();
+ const tags=[...new Set(everyone().flatMap(g=>tagsOf(g.tags)))].sort();
+ if(!tags.includes(tagFilter))tagFilter='';
+ $('tagFilter').hidden=!tags.length;
+ $('tagFilter').innerHTML='<option value="">All tags</option>'+tags.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+ $('tagFilter').value=tagFilter;
+ const follows=active.filter(g=>rule(g,'follow')),due=follows.filter(g=>!g.due||g.due<=today());
+ $('reminders').hidden=!follows.length||foodMode||!!records.archived;
+ $('reminders').textContent='Follow up · '+due.length+' due now'+(due.length<follows.length?' · '+(follows.length-due.length)+' later':'');
+ $('archiveStrip').hidden=!records.archived;
+ $('app').classList.toggle('frozen',!!records.archived);
+ if(records.archived)$('archiveInfo').textContent='Archived · '+date(records.archived.at)+' · '+records.archived.planned+' planned · '+records.archived.arrived+' recorded arrivals';
+ if(foodMode){
+  const recorded=active.filter(g=>Number.isInteger(g.arrived));
+  $('foodSummary').insertAdjacentHTML('beforeend','<div class="arrivalBar"><b>Actual attendance · '+recorded.reduce((a,g)=>a+g.arrived,0)+'</b><small>'+recorded.length+' of '+active.length+' households recorded</small></div>')
+ }
+}
+$('tagFilter').onchange=e=>{tagFilter=e.target.value;render()};
+$('reminders').onclick=()=>{
+ changeView(true);foodFilter=guests().some(g=>rule(g,'due'))?'due':'follow';render();$('foodFilters').scrollIntoView({block:'start'})
+};
+function trackVisit(id,kind){
+ const g=guest(id),visit=kind==='arrived',k=(visit?'u':'w')+id,old=records[k];
+ show(visit?'Actual attendance':'Follow up','<p>'+esc(g.name)+' · '+esc(eventTitle())+'</p>'+(visit?numberBox('actual','How many actually attended?',g.arrived??'')+'<p>Enter 0 for a no-show. Your original plate estimate stays unchanged.</p>':'<label class="field">Remind me in the app on<input type="date" id="dueDate" value="'+esc(g.due||today())+'"></label><p>The reminder appears in this function on the selected day, India time. Confirming attendance or declining clears it.</p>')+button('saveVisit',visit?'Save attendance':'Set reminder')+(old!=null?button('clearVisit',visit?'Clear attendance':'Show as due now','wide ghost'):''));
+ const submit=value=>run(async()=>{
+  if((!visit&&!rule(guest(id),'follow'))||!guest(id).included||records[k]!==old||guest(id).name!==g.name){$('err').textContent='Guest changed. Reopen this entry.';return}
+  await save({[k]:value});modal.close();notify('Updated '+g.name)
+ });
+ $('saveVisit').onclick=()=>{
+  const value=visit?readNumber('actual'):$('dueDate').value;
+  if(visit?value===null||!$('actual').value:!value){$('err').textContent=visit?'Enter a whole number from 0 to 10,000.':'Choose a date.';return}
+  submit(value)
+ };
+ if($('clearVisit'))$('clearVisit').onclick=()=>submit(null)
+}
+function archive(){
+ const old=records.archived;
+ show(old?'Reopen function?':'Archive function?', '<p>'+esc(eventTitle())+(old?' will be editable again.':' will be read-only. This saves today’s attendance and plate totals for comparison. You can reopen later.')+'</p>'+button('doArchive',old?'Reopen function':'Archive function'));
+ $('doArchive').onclick=()=>run(async()=>{
+  onlineOnly();if(!equal(old,records.archived))throw problem('Status changed. Check the function.');
+  const rows=guests(),plan=Count.plan(Count.totals(rows),records.meal);
+  if(!old&&rows.some(g=>g.lock))throw problem('Finish any in-progress invitations before archiving.');
+  await save({archived:old?null:{at:Date.now(),planned:plan.plates,arrived:rows.reduce((n,g)=>n+(g.arrived||0),0),included:rows.map(g=>g.id),labels:Object.fromEntries(rows.map(g=>[g.id,g.name]))}},false,true);
+  modal.close();changeView(false)
+ })
+}
+$('reopen').onclick=archive;
+function changeLabel(k,v){
+ const fieldName=k==='meal'?'Plate plan':({a:'Assignment',r:'Headcount',i:'Included',s:'Invitation',n:'Household',d:'Deleted',u:'Attended',w:'Reminder',m:'Message'})[k[0]]||'Value';
+ let detail='Default';
+ if(v!=null){
+  if(k==='meal')detail=v.hosts+' others, '+v.percent+'% of possible, '+v.buffer+'% extra';
+  else if(k[0]==='r')detail=v[2]?'Not coming':v[0]+' confirmed · '+v[1]+' possible';
+  else if(k[0]==='s')detail=v.sent?'Invited by '+v.by:'Pending';
+  else if(k[0]==='n')detail=[v.name,v.phone,v.members,v.tags].filter(Boolean).join(' · ');
+  else detail=typeof v==='boolean'?(v?'Yes':'No'):String(v)||'Unassigned'
+ }
+ return fieldName+' · '+detail
+}
+const describe=values=>Object.entries(values).map(([k,v])=>changeLabel(k,v)).join('\n');
+function activity(){
+ const logs=[...historyRows(records).map(([,v])=>[v,false]),...(eventId?historyRows(book).map(([,v])=>[v,true]):[])].sort((a,b)=>b[0].at-a[0].at);
+ show('Recent changes','<p>Recent edits to this function and the shared guest book. Changes made before this upgrade won’t appear.</p>'+logs.map(([v],i)=>'<div class="entry"><div>'+esc(v.title)+'<small>'+esc(v.by)+' · '+esc(date(v.at))+'</small></div>'+(v.prev&&!records.archived?'<button class="outline" data-revert="'+i+'">Review</button>':'')+'</div>').join('')+(logs.length?'':'<p>No recent edits.</p>'));
+ for(const b of modal.querySelectorAll('[data-revert]'))b.onclick=()=>{
+  const [v,global]=logs[+b.dataset.revert];
+  show('Undo this change?', '<p>'+esc(v.title)+' · '+esc(v.by)+'</p><p>Previous values</p><pre>'+esc(describe(v.prev))+'</pre><p>New values</p><pre>'+esc(describe(v.next))+'</pre>'+button('undoEdit','Undo change')+button('back','Back','wide ghost'));
+  $('back').onclick=activity;
+  $('undoEdit').onclick=()=>run(async()=>{
+   onlineOnly();
+   const data=global?book:records,reverse={};
+   if(Object.entries(v.check||{}).some(([k,value])=>!equal(data[k]??null,value)))throw problem('The headcount changed later. Use Undo invite on the guest instead.');
+   for(const [k,value] of Object.entries(v.next)){
+    if(!equal(data[k]??null,value))throw problem('A newer edit exists. Review the latest details instead.');
+    if(k.startsWith('nx')&&v.prev[k]===null){
+     if(data['d'+k.slice(1)])throw problem('Already deleted. Check the guest book.');
+     reverse['d'+k.slice(1)]=true
+    }
+    else reverse[k]=v.prev[k]
+   }
+   await save(reverse,global);modal.close();notify('Change undone')
+  })
+ }
+}
+function manage(){
+ show('Family tools','<p>'+esc(eventTitle())+'</p>'+
+  [['bulk','Import households'],['past','Recent changes'],['safety','Backup & restore'],['protect','Protect sharing link'],['archive',records.archived?'Reopen function':'Archive function'],['switchUI',uiTe?'English interface':'తెలుగు ఇంటర్‌ఫేస్']].map(([id,title])=>button(id,title,'wide outline toolBtn')).join('')+
+  '<small>Only share the family link with trusted helpers.</small>');
+ $('bulk').hidden=!!records.archived;$('bulk').onclick=importGuests;$('past').onclick=activity;$('safety').onclick=backupMenu;$('protect').onclick=protectLink;$('archive').onclick=archive;$('switchUI').onclick=switchUI
+}
+$('tools').onclick=manage;
+const url64=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+const roomFor=async code=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
+const importSecret=code=>crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
+async function passKey(pass,salt){
+ const input=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},input,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function wrapLink(code,pass){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},await passKey(pass,salt),enc.encode(code));
+ return 'p-'+url64(new Uint8Array([...salt,...iv,...new Uint8Array(payload)]))
+}
+async function unwrapLink(token,pass){
+ const raw=bytes(token.slice(2));
+ return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},await passKey(pass,raw.slice(0,16)),raw.slice(28)))
+}
+function unlockLink(token,id){
+ $('gate').hidden=false;
+ $('gate').innerHTML='<h2>Unlock family list</h2><form id="unlock"><label class="field">Family passphrase<input id="pass" required type="password" autocomplete="current-password"></label><button class="primary">Unlock</button><p id="gateError" class="error" role="alert"></p></form>';
+ $('unlock').onsubmit=async e=>{
+  e.preventDefault();
+  try{const raw=await unwrapLink(token,$('pass').value);$('pass').value='';await boot(raw+(id?'.'+id:''),token)}
+  catch{$('gateError').textContent='Unable to unlock. Check your passphrase and link.'}
+ }
+}
+function protectLink(){
+ show('Protect sharing link','<p>New links from this page will ask for a family passphrase. Existing links still work. Share the passphrase separately and keep a backup.</p><label class="field">Passphrase · 12 characters or more<input type="password" id="pw1" autocomplete="new-password" maxlength="256"></label><label class="field">Repeat passphrase<input type="password" id="pw2" autocomplete="new-password" maxlength="256"></label>'+button('lockLink','Create protected link'));
+ $('lockLink').onclick=async()=>{
+  const p=$('pw1').value;
+  if(p.trim().length<12||p!==$('pw2').value){$('err').textContent='Use at least 12 characters and enter the same passphrase twice.';return}
+  const token=await wrapLink(secret,p);
+  if(!modal.open||!$('pw1'))return;
+  rootLink=location.origin+location.pathname+'#'+token;
+  link=rootLink+(eventId?'.'+eventId:'');history.replaceState(null,'',link);$('share').click()
+ }
+}
+function backupMenu(){
+ show('Backup & restore','<p>Save the family directory, every function, templates, counts and attendance as readable JSON. Keep this private. Store a copy separately from this device.</p>'+(success?button('download','Download all functions'):'')+button('restoreFile','Restore from JSON','wide outline toolBtn')+'<p>Restoring creates a separate family list. No current entries are replaced.</p>');
+ if($('download'))$('download').onclick=downloadBackup;
+ $('restoreFile').onclick=restoreMenu
+}
+const must=ok=>{if(!ok)throw problem('Invalid backup. Choose an unmodified Aahvanam JSON file.')};
+const validCount=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000;
+function unpackBackup(file){
+ const {directory,functions}=file;
+ must(Array.isArray(directory)&&directory.length&&directory.length<=10000&&Array.isArray(functions)&&functions.length&&functions.length<=250);
+ const root={},seedNames=[],ids=new Set(),events=[],titles=new Set();
+ const members=family.map(f=>f[0]);
+ for(const g of directory){
+  must(typeof g.id==='string'&&/^(?:0|[1-9]\d{0,3}|x[a-z0-9]{1,48})$/.test(g.id)&&!ids.has(g.id));
+  must(typeof g.name==='string'&&g.name.trim()&&g.name.length<=70&&typeof g.phone==='string'&&/^(?:[1-9]\d{6,14})?$/.test(g.phone)&&typeof g.deleted==='boolean');
+  for(const k of ['tags','members'])must(g[k]==null||typeof g[k]==='string'&&g[k].length<=400);
+  ids.add(g.id);if(g.id[0]!=='x')seedNames[+g.id]=g.name;
+  root['n'+g.id]={name:g.name,phone:g.phone,tags:g.tags||'',members:g.members||'',origin:''};
+  if(g.deleted)root['d'+g.id]=true
+ }
+ must(!Array.from(seedNames).includes(undefined));
+ for(const [idx,f] of functions.entries()){
+  must(typeof f.title==='string'&&f.title.trim()&&f.title.length<=55&&!titles.has(f.title)&&f.people?.length===ids.size);
+  titles.add(f.title);
+  const eid=idx?'b'+idx:'',data=idx?{roster:[],team:{}}:root,seen=new Set(),map=f.mealPlan;
+  if(idx)root['e'+eid]={title:f.title};
+  must(map&&validCount(map.hosts)&&validCount(map.percent)&&validCount(map.buffer)&&map.percent<=100&&map.buffer<=100);
+  data.meal={hosts:map.hosts,percent:map.percent,buffer:map.buffer};
+  for(const [i,n] of members.entries()){
+   const en=f.messages?.[n],te=f.teluguMessages?.[n];
+   must(typeof en==='string'&&en.length&&en.length<=4000&&(!te||typeof te==='string'&&te.length<=4000));
+   data['m'+i]=en;if(te)data['mt'+i]=te
+  }
+  for(const p of f.people){
+   const id=p.id,r=p.attendance;
+   must(ids.has(id)&&!seen.has(id)&&typeof p.invited==='boolean'&&typeof p.included==='boolean'&&r&&validCount(r.yes)&&validCount(r.maybe));
+   seen.add(id);
+   const included=p.selected??p.included;
+   must(typeof included==='boolean');
+   if(idx&&included)data.roster.push(id);
+   if(!idx&&!included)data['i'+id]=false;
+   if(p.assignedTo){must(members.includes(p.assignedTo));data['a'+id]=p.assignedTo}
+   if(p.invited){must(typeof p.by==='string'&&p.by.length<100&&Number.isFinite(Date.parse(p.time)));data['s'+id]={sent:true,by:p.by,at:Date.parse(p.time)}}
+   if(r.yes||r.maybe||r.state==='Declined')data['r'+id]=[r.yes,r.maybe,r.state==='Declined'?1:0];
+   if(p.arrived!=null){must(validCount(p.arrived));data['u'+id]=p.arrived}
+   if(p.due){must(typeof p.due==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.due));data['w'+id]=p.due}
+  }
+  if(f.archived){
+   const a=f.archived;
+   must(Array.isArray(a.included)&&a.included.every(k=>ids.has(k)&&typeof a.labels?.[k]==='string')&&[a.at,a.planned,a.arrived].every(x=>Number.isSafeInteger(x)&&x>=0));
+   data.archived={at:a.at,planned:a.planned,arrived:a.arrived,included:a.included,labels:Object.fromEntries(a.included.map(k=>[k,a.labels[k]]))}
+  }
+  events.push([eid,data])
+ }
+ root.setup={names:seedNames,family,presets,telugu};
+ return events
+}
+async function recover(events){
+ const code=url64(crypto.getRandomValues(new Uint8Array(32))),k=await importSecret(code);
+ const prefix='https://mantledb.sh/v2/aah-'+await roomFor(code)+'/';
+ for(const [id,data] of events.slice().reverse()){
+  const url=prefix+(id?'event-'+id:'book'),chunks=[],p=await pack(data,id,k);
+  let chunk={},size=0;
+  for(const [f,v] of Object.entries(p)){
+   if(size>40000){chunks.push(chunk);chunk={};size=0}
+   chunk[f]=v;size+=v.length
+  }
+  chunks.push(chunk);
+  for(const [i,part] of chunks.entries())await sendPatch(id,part,i?'PATCH':'POST',url);
+  const result=await api('GET',null,url);
+  if(!result||result.starts!==1||Object.keys(p).some(f=>result[f]!==p[f]))throw problem('The new copy could not be verified. Your original list is unchanged.')
+ }
+ return location.origin+location.pathname+'#r-'+code
+}
+function restoreMenu(){
+ show('Restore a separate copy','<p>Choose a family backup. Only continue if this is your own trusted file. Restoring uses a new encrypted list and a new link. Your old list stays separate.</p><label class="field">Backup JSON<input type="file" id="fileBackup" accept=".json,application/json"></label><div id="previewRestore"></div>');
+ $('fileBackup').onchange=async e=>{
+  const file=e.target.files[0];$('previewRestore').innerHTML='';$('err').textContent='';if(!file)return;
+  try{
+   must(file.size<15000000);
+   const raw=JSON.parse(await file.text()),events=unpackBackup(raw);
+   $('previewRestore').innerHTML='<p>'+raw.directory.length+' households · '+events.length+' functions</p><p>'+raw.functions.map(f=>esc(f.title)).join(' · ')+'</p>'+button('recover','Restore as a new list');
+   $('recover').onclick=async()=>{
+    busy=true;modal.querySelectorAll('button,input').forEach(x=>x.disabled=true);$('recover').textContent='Restoring…';
+    try{
+     const url=await recover(events);
+     show('Copy verified','<p>Save the new family link before closing. Share it only with the people managing this copy.</p><input id="restoredLink" readonly value="'+esc(url)+'"><a class="primary wide" href="'+esc(url)+'">Open recovered list</a>')
+    }catch(err){$('err').textContent=err.user?err.message:'Restore failed. Check the connection and try again.';$('recover').textContent='Retry restore'}
+    finally{busy=false;modal.querySelectorAll('button,input').forEach(x=>x.disabled=false)}
+   }
+  }catch{$('err').textContent='Invalid backup. Choose an unmodified Aahvanam file.'}
+ }
+}
+// Translate interface text, never invitation drafts, user labels or stored values.
+let uiTe=getPref('ui')==='te';
+const labels={
+ 'Who are you?':'మీరు ఎవరు?','Family invitations':'కుటుంబ ఆహ్వానాలు','Choose your name to see your guests and invitation message.':'మీ అతిథులు, ఆహ్వాన సందేశం చూడటానికి మీ పేరు ఎంచుకోండి.',
+ 'Groom':'పెళ్లికొడుకు','Brother · Thammudu':'తమ్ముడు','Mother · Amma':'అమ్మ','Father · Nanna':'నాన్న',
+ 'Share list':'లింక్ పంపండి','Functions':'వేడుకలు','＋ New function':'＋ కొత్త వేడుక','Tools':'సాధనాలు','Invitations':'ఆహ్వానాలు','Food & plates':'భోజనాలు','My assignments':'నా జాబితా','Whole family':'అందరి జాబితా','Edit':'సవరించు','Test invitation':'పరీక్షించండి','Search guests':'అతిథులను వెతకండి','Add guest':'పేరు చేర్చు','All':'అందరూ','Pending':'మిగిలినవి','Invited':'పిలిచారు','All family members':'కుటుంబ సభ్యులందరూ','Unassigned':'కేటాయించలేదు','Assign to…':'ఎవరు పిలుస్తారు?','Mark invited':'పిలిచాను','Mark invited?':'పిలిచారా?','Undo invite':'వెనక్కి తీసుకోండి','Undo invitation?':'ఆహ్వానాన్ని రద్దు చేయాలా?','Move to pending':'మిగిలిన జాబితాకు మార్చు','Cancel':'రద్దు','Guest details':'అతిథి వివరాలు','Name':'పేరు','WhatsApp number (optional)':'వాట్సాప్ నంబర్ (ఐచ్ఛికం)','Other household members':'ఇతర కుటుంబ సభ్యులు','Tags':'వర్గాలు','Save changes':'భద్రపరచు','Skip this function':'ఈసారి వద్దు','Include in this function':'ఈసారి చేర్చు','Delete from guest book':'జాబితా నుంచి తొలగించు','Restore':'తిరిగి చేర్చు','Include here':'చేర్చు','Back':'వెనక్కి','Synced':'నవీకరించబడింది','Syncing…':'నవీకరిస్తున్నాం…','Backup':'బ్యాకప్','Export CSV':'CSV తీసుకోండి',
+ 'How many are coming?':'ఎంతమంది వస్తున్నారు?','Quick pick · confirmed people':'వస్తామని చెప్పినవారు','Confirmed':'ఖచ్చితంగా','Additional possible':'అదనంగా రావచ్చు','Save count':'సంఖ్యను భద్రపరచు','Not coming':'రావడం లేదు','Not sure yet · follow up later':'ఇంకా తెలియదు · తర్వాత అడగాలి','Keep estimate · follow up later':'అంచనా ఉంచు · తర్వాత అడగాలి','Clear count':'సంఖ్య తొలగించు','Ask on WhatsApp':'వాట్సాప్‌లో అడగండి','Tap a number or type a count. Only add possible guests who aren’t already confirmed.':'సంఖ్య ఎంచుకోండి లేదా నమోదు చేయండి. సందేహంగా ఉన్నవారిని మాత్రమే అదనంగా లెక్కించండి.','Add count':'సంఖ్య చేర్చు','Estimate':'అంచనా','Food':'భోజనం','Plan plates':'భోజనాల అంచనా','Whole function':'మొత్తం వేడుక','Possible':'రావచ్చు','No count':'తెలియదు','Declined':'రారు','people':'మంది','entries':'ఆహ్వానాలు','Family breakdown':'కుటుంబ సభ్యుల వారీగా','Assigned to':'బాధ్యత','Invited by':'పిలిచినవారు','Family member':'సభ్యులు','Yes':'వస్తారు','Follow up':'మళ్లీ అడగాలి','All guests':'అందరూ','Due now':'ఇప్పుడు అడగాలి','Actual attendance':'వచ్చినవారు','How many actually attended?':'ఎంతమంది వచ్చారు?','Save attendance':'భద్రపరచు','Set reminder':'గుర్తు చేయండి','Remind me in the app on':'గుర్తు చేయాల్సిన తేదీ','Open WhatsApp':'వాట్సాప్ తెరవండి','Did you send it?':'పంపారా?','Not sent':'పంపలేదు','Message for this guest only':'ఈ అతిథికి మాత్రమే సందేశం','Release guest':'వెనక్కి','Message preview':'సందేశం','Looks good · back to guests':'సరే · జాబితాకు వెళ్ళు','WhatsApp message':'వాట్సాప్ సందేశం','Save my message':'భద్రపరచు','Save and test again':'భద్రపరిచి పరీక్షించండి','Load original invitation':'మొదటి ఆహ్వానం','New function':'కొత్త వేడుక','Function name':'వేడుక పేరు','Create function':'వేడుక చేర్చు','Family tools':'కుటుంబ సాధనాలు','Import households':'పేర్లు చేర్చు','Recent changes':'ఇటీవలి మార్పులు','Backup & restore':'బ్యాకప్, పునరుద్ధరణ','Protect sharing link':'లింక్ రక్షణ','Archive function':'వేడుక ముగించు','Reopen function':'తిరిగి తెరువు','All tags':'అన్ని వర్గాలు','Download all functions':'అన్ని వేడుకల బ్యాకప్','Restore from JSON':'JSON నుంచి పునరుద్ధరించు','Share guest list':'జాబితా పంపండి','Copy family link':'లింక్ కాపీ చేయండి','Share list via WhatsApp':'వాట్సాప్‌లో లింక్ పంపండి'
+};
+function translate(s){
+ if(Object.hasOwn(labels,s))return labels[s];
+ return s.replace(/^(Skipped|Deleted) (\d+)$/,(_,v,n)=>(v==='Skipped'?'వద్దు ':'తొలగింపు ')+n)
+ .replace(/^(\d+) invited\s*·\s*(\d+) pending$/,'$1 పిలిచారు · $2 మిగిలారు')
+ .replace(/^(\d+) sent by me$/,'నేను పిలిచినవి $1').replace(/^(\d+) unassigned$/,'కేటాయించనివి $1')
+ .replace(/^(.+)’s message$/,'$1 · సందేశం').replace(/^Follow up · (\d+) due now(.*)$/,'మళ్లీ అడగాలి · ఇప్పుడు $1$2').replace(/ · (\d+) later$/,' · తర్వాత $1')
+ .replace(/^(\d+) plates?$/,'$1 భోజనాలు').replace(/^(\d+) confirmed · up to (\d+) people in total$/,'$1 ఖచ్చితంగా · మొత్తం $2 వరకు')
+ .replace(/^(\d+) confirmed$/,'$1 వస్తారు').replace(/^(\d+) possible$/,'$1 రావచ్చు')
+ .replace(/^(.+) · Invited$/,'$1 · పిలిచారు').replace(/^Include (.+) in the total\.$/,'$1 గారిని కూడా లెక్కించండి.')
+ .replace(/^Invite (.+)$/,'$1 · ఆహ్వానం').replace(/^Confirm you have invited$/,'మీరు పిలిచారని నిర్ధారించండి').replace(/^\. Everyone will see the updated status\.$/,' · అందరికీ ఈ మార్పు కనిపిస్తుంది.')
+ .replace(/^Mark$/,'పంపితేనే').replace(/^as invited only if you sent the message\.$/,'గారికి ఆహ్వానం పంపినట్లు నమోదు చేయండి.')
+ .replace(/^(.*) \((\d+)\)$/,(_,v,n)=>(Object.hasOwn(labels,v)?labels[v]:v)+' ('+n+')')
+}
+function localize(node){
+ if(!uiTe)return;
+ if(node.nodeType===3){
+  const el=node.parentElement;if(!el||el.closest('input,textarea,script,style,pre,#sample,#testText,#eventName,.who,.foodRow strong,#messageTitle b,#me,#people span:not(small) > span,.eventItem,[data-member],select option:not([value]),[data-recipient],.entry div'))return;
+  const t=node.data.trim(),v=translate(t);if(v!==t)node.data=node.data.replace(t,()=>v);return
+ }
+ if(node.nodeType!==1||node.matches('script,style,textarea'))return;
+ for(const child of node.childNodes)localize(child)
+}
+function switchUI(){setPref('ui',uiTe?'en':'te');location.reload()}
+$('ui').onclick=switchUI;
+$('ui').textContent=uiTe?'English':'తెలుగు';
+if(uiTe){
+ document.documentElement.lang='te';$('find').placeholder=labels['Search guests'];localize(document.body);
+ new MutationObserver(items=>{for(const it of items){for(const n of it.addedNodes)localize(n)}}).observe(document.body,{subtree:true,childList:true})
+}
+
+async function boot(value,wrapped=''){
  if(key&&base)return;
  try{
-  const [code,id='']=value.trim().split('#').pop().replace(/^list=/,'').split('.');
-  if(!/^[a-zA-Z0-9_-]{43}$/.test(code)||!/^[a-z0-9]{0,28}$/.test(id))throw Error();
-  key=await crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
-  names=await openBox('seed',seed);
-  const settings=await openBox('family',settingsBox);
-  telugu=await openBox('telugu',teBox);
-  family=settings.family;presets=settings.messages.map(m=>m.replace('{when}',settings.when));
-  const room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
-  base='https://mantledb.sh/v2/aah-'+room+'/book';
-  rootLink=location.origin+location.pathname+'#'+code;
+  const [token,id='']=value.trim().split('#').pop().replace(/^list=/,'').split('.');
+  if(!/^[a-z0-9]{0,28}$/.test(id))throw Error();
+  if(/^p-[a-zA-Z0-9_-]{110,125}$/.test(token))return unlockLink(token,id);
+  const restored=token.startsWith('r-')&&token.length===45,code=restored?token.slice(2):token;
+  if(!/^[a-zA-Z0-9_-]{43}$/.test(code))throw Error();
+  key=await importSecret(code);
+  namespace=await roomFor(code);
+  base='https://mantledb.sh/v2/aah-'+namespace+'/book';
+  if(restored){
+   const raw=cached('')||await api();
+   const settings=await openBox('setup',raw.setup);
+   names=settings.names;family=settings.family;presets=settings.presets;telugu=settings.telugu
+  }else{
+   names=await openBox('seed',seed);
+   const settings=await openBox('family',settingsBox);
+   telugu=await openBox('telugu',teBox);
+   family=settings.family;presets=settings.messages.map(m=>m.replace('{when}',settings.when))
+  }
+  secret=token;
+  rootLink=location.origin+location.pathname+'#'+(wrapped||token);
+
   requested=id;history.replaceState(null,'',rootLink+(id?'.'+id:''));
   device=getPref('device')||crypto.randomUUID();setPref('device',device);
   $('gate').hidden=true;choose();
   setInterval(()=>{if(!document.hidden&&!busy&&person>=0){if(Date.now()-lastCheck>14000)refresh();if(Object.values(records).some(x=>x?.until&&x.until<=Date.now()&&x.until>Date.now()-5500))render()}},5000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-  window.addEventListener('online',refresh)
- }catch{$('gateError').textContent='This link didn’t unlock the list. Paste the full family link.'}
+  window.addEventListener('online',refresh);window.addEventListener('offline',refresh)
+ }catch{key=null;base='';$('gateError').textContent='This link didn’t unlock the list. Paste the full family link.'}
 }
 $('enter').onsubmit=e=>{e.preventDefault();boot($('code').value)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{noCache=true});
 if(location.hash)boot(location.hash);
 window.addEventListener('hashchange',()=>location.reload());
 </script></body></html>
