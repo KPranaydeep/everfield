@@ -240,7 +240,7 @@ function syncOptions(){
  }
 }
 $('#sync').onclick=syncOptions;
-if(location.hash==='#sync')syncOptions();
+if(location.hash==='#sync')queueMicrotask(syncOptions);
 window.addEventListener('hashchange',()=>{if(location.hash==='#sync')syncOptions()});
 
 show(false);
