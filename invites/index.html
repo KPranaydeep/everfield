@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mantledb.sh; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Aahvanam · Engagement invitations</title>
+<title>Aahvanam · Family invitations</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#392922;--wine:#862f43;--line:#e9dfd6;--muted:#776961;--green:#116b4f;--paper:#fffcf8;--serif:Georgia,'Times New Roman',serif}
 body{color:var(--ink);margin:0;background:var(--paper);font:16px/1.45 system-ui,-apple-system,sans-serif}
@@ -106,18 +106,82 @@ main{padding-top:18px}.summary{padding:13px 11px;gap:10px;border-radius:13px}.le
 dialog,.panel{padding:24px 19px}dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 @media(max-width:365px){.identity button{padding:7px}.tabs button,.actions>*{font-size:.8rem;gap:4px}.tabs button{padding:6px}.letter{display:none}.art{width:31%}.brand{font-size:1.16rem}}
+.wrap{width:min(94%,1060px)}
+.hero{padding:23px 0}.hero h1{font-size:clamp(2.1rem,4.1vw,3rem);margin:7px auto;max-width:58%;overflow-wrap:anywhere}
+.art{max-width:30%}#choose{width:min(92%,620px);padding:44px 0;text-align:center}
+#people,#meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#people button{background:white;border-color:var(--line);box-shadow:0 3px 14px #7e2b2408;justify-content:flex-start;text-align:left;padding:24px 18px;gap:16px;font-size:1.04rem;border-radius:16px}
+#people button:hover,.meter:hover{border-color:#a35059;background:#fff7f2}
+#people .avatar{width:54px;height:54px;font-size:1.2rem}
+.p1{background:#e1efe6;color:#256047}.p2{background:#f9eacb;color:#87531c}.p3{background:#efe9f9;color:#654394}
+#me .avatar{width:32px;height:32px;font-size:.9rem}#me{padding:5px}
+#eventBar,.options{display:flex;align-items:center;gap:8px}
+main.wrap{padding-top:8px}#eventBar{justify-content:space-between;margin-bottom:7px}
+#meters{margin-bottom:16px}
+.meter{display:grid;grid-template-columns:1fr auto;gap:5px 10px;background:white;border:1px solid var(--line);text-align:left;padding:16px 20px;border-radius:16px}
+.meter[aria-pressed=true]{border-color:#b67980;background:#fff7f6}
+.meter strong{font:600 1.45rem var(--serif);color:var(--wine)}.meter em{font:400 1rem system-ui;color:#715447}
+.meter progress,.meter small{grid-column:1/-1;width:100%;margin:3px 0 0}.meter progress{height:7px}
+#meters .meter:first-child progress::-webkit-progress-value{background:var(--green)}
+.controls{margin:18px 0 9px}.options{margin:8px 0 13px;flex-wrap:wrap}
+.options button{font-size:.88rem;color:var(--muted);padding:6px 10px}
+.options [aria-pressed=true]{background:#f7e7e7;color:var(--wine)}
+select{font:500 .91rem system-ui;appearance:none;color:var(--ink);border:1px solid #dfd5cd;border-radius:10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23735a50' stroke-width='1.7'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") right 9px center/17px no-repeat;padding:8px 28px 8px 11px;min-height:42px;cursor:pointer;min-width:0}
+#scope{margin-right:auto}.field select{display:block;margin-top:6px;width:100%;font-size:1rem}.tick{display:flex;gap:10px;align-items:center}.tick input{width:20px;height:20px;accent-color:var(--wine)}
+hr{margin:15px 0;border:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 150px 178px 310px 35px;gap:12px;padding:14px 16px}
+.who,.state,.actions,.assign,.more{grid-row:1}.who{grid-column:1;gap:10px}.who>span+span{min-width:0}
+.state{grid-column:2;padding:0;margin:0;width:auto}.assign{grid-column:3;color:#715f55;background-color:#fffcf9}
+.hasOwner{color:var(--wine);border-color:#e4cbca;background-color:#fff5f3}
+.actions{grid-column:4;justify-content:flex-end}.more{grid-column:5;padding:0;color:#8c6e5d;letter-spacing:2px}
+.note{padding:16px;color:#695347;font-size:.93rem;background:#fff5e7}
+.eventItem{margin-bottom:5px;overflow-wrap:anywhere}
+@media(max-width:1010px){
+.row{grid-template-columns:1fr 178px 310px 34px;gap:4px 11px}
+.state{grid-column:1;grid-row:2;padding-left:52px;text-align:left;margin:-3px 0 0;max-width:100%}
+.assign,.actions,.more{grid-row:1/3}.assign{grid-column:2}.actions{grid-column:3}.more{grid-column:4}
+}
+@media(max-width:795px){
+.row{grid-template-columns:1fr minmax(150px,32%) 38px;gap:8px}
+.who{grid-row:1;grid-column:1}.state{grid-row:1;grid-column:2;text-align:right;padding:0}.more{grid-column:3;grid-row:1}
+.assign{grid-column:1;grid-row:2;width:100%}.actions{grid-column:2/4;grid-row:2}
+.row:not(.inactive) .actions{grid-column:1/4;grid-row:3}.row:not(.inactive) .assign{grid-column:1/4}
+.actions>*{flex:1;min-width:0}.inactive .actions{grid-column:1/4;grid-row:2}
+#people{gap:10px}#people button{padding:18px 12px;gap:10px}
+}
+@media(max-width:650px){
+.wrap{width:92%}.hero{padding:18px 0}.hero h1{max-width:80%;font-size:2rem}.art{width:29%}
+#choose{padding:24px 0}#people{grid-template-columns:1fr;text-align:left}#people button{padding:13px 18px;gap:16px}#people .avatar{width:46px;height:46px}
+#me{padding:3px}.identity{gap:9px}
+#meters{gap:9px;margin-bottom:12px}.meter{display:flex;flex-direction:column;align-items:flex-start;padding:12px;gap:3px;font-size:.87rem}.meter small{font-size:.8rem}
+#eventBar{margin-bottom:3px}.options{justify-content:space-between;gap:3px}.options button{font-size:.81rem;padding:5px}.options #scope{font-size:.85rem;max-width:48%;padding-left:7px}
+.row{padding:12px;gap:9px 4px;grid-template-columns:minmax(0,1fr) auto 34px}.state{max-width:113px}.inactive .who{grid-column:1/3}
+.assign{min-height:42px;font-size:.93rem}#messageTitle{font-size:.89rem}.summary{gap:7px}
+#people small{font-size:.88rem}
+}
+.identity #me .avatar{display:grid}
+#me{gap:6px}#me:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg);margin:0 3px 3px 1px}
+#backup{font-size:.85rem}
+#meters button{cursor:pointer}
+@media(max-width:650px){.bar{gap:2px}.bar button{padding:6px 4px}.identity{gap:4px}.identity #me{gap:3px}.inactive .who{grid-column:1/3}}
+@media(max-width:370px){.identity #me:after{display:none}.identity button{font-size:.8rem}.identity #share{gap:4px;padding:6px}.brand{letter-spacing:-1px}}
+#app.loading>:not(#alert,#list,.bar),#app.loading #export,#app.loading #backup{display:none}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
-<div class="hero"><div id="decoration" aria-hidden="true"></div><div class="kicker">Engagement</div><h1>Guest list</h1>
+<div class="hero"><div id="decoration" aria-hidden="true"></div><div class="kicker" id="kicker">Family invitations</div><h1 id="eventName">Guest book</h1>
 <div id="total">Invitation tracker</div><progress id="progress" value="0" max="35" hidden></progress></div>
 <div class="panel" id="gate"><h2>Open the guest list</h2><p>Use the full link from your family, or paste the link or access code below.</p><form id="enter"><input type="password" aria-label="Family link or access code" autocomplete="off" id="code" placeholder="Family link or access code" required><div class="error" role="alert" id="gateError"></div><button class="primary">Open list</button></form></div>
+<section id="choose" hidden class="wrap"><div id="people"></div><p>Choose your name to see your guests and invitation message.</p></section>
 <main class="wrap" id="app" hidden>
 <div id="alert" hidden></div>
-<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title">Invitation message</div><div id="sample"></div></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button></section>
+<div id="eventBar"><button id="events" class="ghost">Functions</button><button id="newEvent" class="ghost">＋ New function</button></div>
+<section id="meters" aria-label="Invitation progress"></section>
+<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title" id="messageTitle">Invitation message</div><div id="sample"></div></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button></section>
 <div class="controls"><div class="search"><input type="search" id="find" aria-label="Search guests" placeholder="Search guests"></div><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button class="primary" id="add"></button></div>
+<div class="options"><select id="scope" aria-label="Filter by assigned family member"></select><button id="excluded">Skipped</button><button id="bin">Deleted</button></div>
 <section id="list" aria-label="Guests"></section>
-<div class="bar"><button id="sync" title="Refresh shared status"></button><button id="export" class="ghost">Download list</button></div>
+<div class="bar"><button id="sync" title="Refresh shared status"></button><button id="backup" class="ghost">Backup</button><button id="export" class="ghost">Export CSV</button></div>
 </main>
 <dialog id="modal" aria-labelledby="heading"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -143,6 +207,7 @@ $('decoration').innerHTML=['','right'].map(cls=>'<svg class="art '+cls+'" viewBo
 art();
 $('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
 const seed='RIJbYWazr4/1MJFcaJuLZjqv/3R3/6HqId7AibNtjno27jSGyfTTyol9QT7opaQaxkdQGWr3ouk08f4VExzzyhXFqoXihoUdizmqvV8Vb8n/nCU9iYygZN+VjyKbpF0xBxeKhK5v/GrupkRec4f3NMEQAMaE03P0cgcCCW1kGYPB5PirNXzomXfph5aQF5ZWRnFVjJ2kgzX0vCMoWkjBVIHkMPaVbOOG7Tz6gXOrCITFdzFIbaI0VkfCuJ3MfWT9U3bWksNc0FKPwXu+tQn+qsaipXhjY98ylolttxwEMoeosdeIOW/fUe2zt5JJkqcUwu/5AnxHylr2x7nvGw3E02UY0Rd6ofUvhxdoyeSXlPlQXpGlam66i69LWW3wi539M8cndwknxeMZokMnRsHTr8KbV2He3jHqNor1w8MRoyTBww7kobscUAajb89nXJvZOwczbfJ23W9C6btt5yeijGXLk0oD3QfTJlZnlGsWBsXgCsGAWjl6pYCAuQKWumXmUq9Y3FcBwGoiNHxsjcRppwwGbaDNx1uEyKnXL6VOMOqILA==';
+const settingsBox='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';
 const original='Dear {name},\n\nWe’re delighted to invite you and your family to our engagement ceremony. We would love to celebrate this special day with you and receive your blessings. 💐\n\nWith love,\nOur family';
 let key,base,link,names=[],records={},wire={},filter='All',device='',who='',busy=false,reading=false,epoch=0,notifyTimer,success=false,lastCheck=0;
 const modal=$('modal');
@@ -164,80 +229,14 @@ if(!success&&failed){$('list').innerHTML='<div class="empty">Tap the notice abov
 $('alert').textContent='Couldn’t sync. The list may be out of date. Check your connection and tap here to retry.'
 }
 $('alert').onclick=()=>refresh();
-async function api(method='GET',obj){
+async function api(method='GET',obj,url=base){
 const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
 try{
-const r=await fetch(base,{method,signal:ctrl.signal,cache:'no-store',referrerPolicy:'no-referrer',...(obj?{headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})});
+const r=await fetch(url,{method,signal:ctrl.signal,cache:'no-store',referrerPolicy:'no-referrer',...(obj?{headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})});
 if(r.status===404&&method==='GET')return null;
 if(!r.ok)throw Error('Sync failed ('+r.status+'). Please retry.');
 return await r.json()
 }finally{clearTimeout(timer)}
-}
-async function loadData(ticket){
-let data=await api();
-if(ticket!==epoch)return;
-if(!data){
-if(success||getPref('seen-'+base))throw Error('Shared data unavailable.');
-// Only create an empty container. Never send the guest list in plaintext.
-await api('POST',{starts:1});
-data=await api();
-}
-if(!data||typeof data.starts!=='number')throw Error('Shared data unavailable.');
-const next={};
-await Promise.all(Object.keys(data).filter(k=>/^(msg|[nsl][a-z0-9]+)$/.test(k)&&k!=='starts').map(async k=>{
-next[k]=wire[k]===data[k]?records[k]:await openBox(k,data[k])
-}));
-if(ticket!==epoch)return;
-const changed=JSON.stringify(wire)!==JSON.stringify(data);
-wire=data;records=next;success=true;lastCheck=Date.now();setPref('seen-'+base,'1');
-if(changed)render();setSync('Synced')
-}
-async function refresh(){
-if(!base||busy||reading)return;reading=true;const t=epoch;
-try{await loadData(t)}catch{if(t===epoch)setSync('Retry sync',true)}finally{reading=false}
-}
-async function save(changes){
-const patch={};
-for(const [k,v] of Object.entries(changes))patch[k]=await seal(k,v);
-const result=await api('PATCH',patch);
-if(!result.success)throw Error('Change not confirmed.');
-Object.assign(records,changes);Object.assign(wire,patch);
-render();setSync('Synced')
-}
-async function run(fn){
-if(busy)return;busy=true;const ticket=++epoch;
-if($('err'))$('err').textContent='';
-document.querySelectorAll('dialog button:not(.close),#list button').forEach(b=>b.disabled=true);
-setSync('Syncing…');
-try{await loadData(ticket);await fn()}
-catch(e){setSync('Retry sync',true);const t='Couldn’t confirm the change. Check the shared list before trying again.';if(modal.open)$('err').textContent=t;else notify(t)}
-finally{busy=false;document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false)}
-}
-const msg=()=>records.msg||original;
-const textFor=g=>msg().replaceAll('{name}',()=>g.name);
-const status=id=>records['s'+id]||{};
-function guest(id){
-const name=(records['n'+id]||{}).name||names[Number(id)],phone=(records['n'+id]||{}).phone||'';
-const s=status(id),l=records['l'+id],lock=!s.sent&&l?.until>Date.now()?l:null;
-return {id,name,phone,...s,lock,other:lock&&lock.device!==device}
-}
-const guests=()=>names.map((_,i)=>guest(String(i))).concat(Object.keys(records).filter(k=>k.startsWith('nx')).sort().map(k=>guest(k.slice(1))));
-const date=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-function render(){
-const all=guests(),count=all.filter(g=>g.sent).length;
-$('me').innerHTML=icon('user')+'<span>'+esc(who||'Your name')+'</span>';
-$('total').innerHTML='<b>'+count+' of '+all.length+' invited</b> &nbsp; · &nbsp; '+(all.length-count)+' pending';
-$('progress').hidden=false;$('progress').max=all.length;$('progress').value=count;
-$('sample').textContent=msg().replace(/\s+/g,' ');
-$('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[all.length,all.length-count,count][i]+'</span></button>').join('');
-const query=$('find').value.trim().toLowerCase();
-const shown=all.filter(g=>(filter==='All'||(filter==='Invited')===!!g.sent)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
-$('list').innerHTML=shown.map(g=>{
-const letters=g.name.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
-const sub=g.sent?esc(g.by?g.by+' · ':'')+esc(date(g.at)):g.lock?esc(g.other?g.lock.by||'Another helper':'You'):'';
-return '<div class="row" data-id="'+g.id+'"><button class="who" data-action="details" title="Edit guest"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button><div class="state '+(g.sent?'done':g.lock?'active':'')+'"><span>'+(g.sent?'Invited':g.lock?'In progress':'Pending')+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div><div class="actions">'+
-(g.sent?'<button data-action="undo" class="mark">'+icon('undo')+'Undo invite</button>':g.other?'<button data-action="check" class="mark">Check status</button>':'<button data-action="wa" class="wa">'+icon('wa')+'WhatsApp</button><button class="mark" data-action="mark">'+icon('check')+'Mark invited</button>')+'</div></div>'
-}).join('')||'<div class="empty">'+(query?'No matching guests.':filter==='Pending'?'Everyone has been invited.':'No invitations marked yet.')+'</div>';
 }
 function show(title,content){
 $('toast').hidden=true;
@@ -245,40 +244,246 @@ modal.innerHTML='<button class="close" aria-label="Close">'+icon('close')+'</but
 modal.querySelector('.close').onclick=()=>{if(!busy)modal.close()};if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 const button=(id,label,cls='primary')=>'<button id="'+id+'" class="'+cls+'">'+label+'</button>';
-function profile(){
-show('Your name','<p>Family members will see who is sending each invitation. This name stays selected on this device.</p><label class="field">Display name<input id="person" maxlength="24" placeholder="Your name" value="'+esc(who)+'"></label>'+button('save','Save name'));
-$('save').onclick=()=>{who=$('person').value.trim();setPref('name',who);render();modal.close()}
+// The original book keeps the directory and the first event. Each later
+// function has an independent record. Existing status and lock keys stay valid.
+let book={},family=[],presets=[],person=-1,rootLink='',eventId='',scope='',mode='active',requested='',ready=false;
+const eventTitle=()=>book['e'+eventId]?.title||(eventId?'Function':'Engagement');
+const eventUrl=id=>base.slice(0,-4)+'event-'+id;
+const pendingKey=()=>'sending-'+eventId+'-'+person;
+const field=(id,k)=>id?id+'/'+k:k;
+const entries=()=>['',...Object.keys(book).filter(k=>/^e[a-z0-9]+$/.test(k)).sort().map(k=>k.slice(1))];
+const titleOf=id=>book['e'+id]?.title||(id?'Function':'Engagement');
+async function unpack(raw,id){
+ if(!raw||raw.starts!==1)throw Error('Missing shared list');
+ const out={};
+ await Promise.all(Object.keys(raw).filter(k=>k!=='starts'&&/^[a-z0-9]+$/.test(k)).map(async k=>{
+   out[k]=await openBox(field(id,k),raw[k])
+ }));
+ return out
 }
-$('me').onclick=profile;
-$('share').onclick=()=>{
-show('Share guest list','<p>Only share this link with people helping you send invitations. Anyone with it can see and edit the guest list.</p><label class="field">Family link<input readonly id="url" value="'+esc(link)+'"></label>'+button('copy','Copy family link')+'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('Help us send our engagement invitations. Please keep this family list private.\n'+link)+'">'+icon('wa')+'Share list via WhatsApp</a>');
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);modal.close();notify('Family link copied')}catch{$('url').select();$('err').textContent='Select and copy the family link above.'}}
+async function write(changes,id,method='PATCH'){
+ const encrypted=method==='POST'?{starts:1}:{};
+ for(const [k,v] of Object.entries(changes))encrypted[k]=k[0]==='l'&&v.until===0?null:await seal(field(id,k),v);
+ const response=await api(method,encrypted,id?eventUrl(id):base);
+ if(!response.success)throw Error('Write not confirmed')
 }
-$('edit').onclick=()=>{
-let before=msg();
-show('Invitation message','<p>Editing this changes the message for everyone. Use <b>{name}</b> for the guest’s name. Include your date, time and venue or an invitation link.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="8">'+esc(before)+'</textarea></label>'+button('save','Save message'));
-$('save').onclick=()=>{const value=$('message').value.trim();if(!value){$('err').textContent='Enter your message.';return}
-run(async()=>{if(before!==msg()){before=msg();$('err').textContent='Someone edited this message. Close to review it, or save again to replace it.';return}
-await save({msg:value});modal.close();notify('Invitation updated for everyone')})}
+async function loadData(ticket){
+ const [root,part]=await Promise.all([api(),eventId?api('GET',null,eventUrl(eventId)):null]);
+ if(ticket!==epoch)return;
+ const signature=JSON.stringify([root,part]);
+ if(success&&signature===wire){lastCheck=Date.now();setSync('Synced');return}
+ const latest=await unpack(root,'');
+ if(eventId&&!latest['e'+eventId])throw Error('Unknown function');
+ const local=eventId?await unpack(part,eventId):latest;
+ if(ticket!==epoch)return;
+ wire=signature;book=latest;records=local;success=true;lastCheck=Date.now();
+ render();setSync('Synced')
+}
+async function refresh(){
+ if(!base||busy||reading||person<0)return;
+ reading=true;const t=epoch;
+ try{await loadData(t);if(t===epoch&&ready){ready=false;const id=getPref(pendingKey());if(id&&guests().some(g=>g.id===id)&&!modal.open)afterSend(id)}}
+ catch{if(t===epoch)setSync('Retry sync',true)}finally{reading=false}
+}
+async function save(changes,global=false){
+ await write(changes,global?'':eventId);
+ Object.assign(global?book:records,changes);
+ wire=null;render();setSync('Synced')
+}
+async function run(fn){
+ if(busy||!success)return;busy=true;const ticket=++epoch;
+ if($('err'))$('err').textContent='';
+ $('app').inert=true;$('identity').inert=true;
+ document.querySelectorAll('dialog button').forEach(b=>b.disabled=true);
+ setSync('Syncing…');
+ try{await loadData(ticket);return await fn()}
+ catch(e){setSync('Retry sync',true);const t='Couldn’t confirm the change. Check the shared list and try again.';if(modal.open)$('err').textContent=t;else notify(t)}
+ finally{busy=false;$('app').inert=false;$('identity').inert=false;document.querySelectorAll('dialog button:disabled').forEach(b=>b.disabled=false)}
+}
+const guestIds=()=>names.map((_,i)=>String(i)).concat(Object.keys(book).filter(k=>k.startsWith('nx')).sort().map(k=>k.slice(1)));
+function guest(id){
+ const data=book['n'+id]||{},name=data.name||names[Number(id)],phone=data.phone||'';
+ const s=records['s'+id]||{},l=records['l'+id],lock=!s.sent&&l?.until>Date.now()?l:null;
+ const deleted=!!book['d'+id],initial=eventId?(records.roster||[]).includes(id):!data.origin;
+ const included=!deleted&&(records['i'+id]??(initial||data.origin===eventId));
+ const owner=records['a'+id]??records.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:'');
+ return {id,name,phone,...s,lock,other:lock&&(lock.device!==device||lock.by!==who),owner,deleted,included}
+}
+const everyone=()=>guestIds().map(guest);
+const guests=()=>everyone().filter(g=>g.included);
+const date=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const msg=()=>records['m'+person]||(eventId?(records.template||'Namaste {name}! 🙏\n\nPlease join us for '+eventTitle()+'.\n\nWith love,\n{sender}'):presets[person]);
+const textFor=g=>msg().replace(/\{(name|sender|function)\}/g,(_,k)=>({name:g.name,sender:who,function:eventTitle()})[k]);
+const initials=i=>'<span class="avatar p'+i+'">'+esc(family[i][2])+'</span>';
+const options=(chosen,all=false)=>(all?'<option value="">All family members</option>':'')+family.map(([name])=>'<option '+(chosen===name?'selected':'')+' value="'+esc(name)+'">'+esc(name)+'</option>').join('')+'<option value="'+(all?'none':'')+'" '+(chosen===(all?'none':'')?'selected':'')+'>'+(all?'Unassigned':'Assign to…')+'</option>';
+function choose(){
+ if(busy)return;
+ ++epoch;person=-1;who='';$('app').hidden=$('identity').hidden=true;
+ $('choose').hidden=false;$('total').hidden=true;$('progress').hidden=true;
+ $('eventName').textContent='Who are you?';$('kicker').textContent='Family invitations';
+ $('people').innerHTML=family.map(([name,role],i)=>'<button data-person="'+i+'">'+initials(i)+'<span>'+esc(name)+'<small>'+esc(role)+'</small></span></button>').join('');
+ window.scrollTo(0,0)
+}
+$('people').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ person=Number(b.dataset.person);who=family[person][0];$('choose').hidden=true;
+ $('app').hidden=$('identity').hidden=false;$('me').innerHTML=initials(person)+'<span>'+esc(who)+'</span>';
+ $('me').setAttribute('aria-label',who+' · Switch person');$('me').title='Switch person';
+ openEvent(requested)
+}
+$('me').onclick=choose;
+function resetView(){scope='';mode='active';filter='All';$('find').value=''}
+function openEvent(id){
+ modal.close();$('app').classList.add('loading');eventId=requested=id;epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
+ link=rootLink+(id?'.'+id:'');history.replaceState(null,'',link);
+ $('eventName').textContent=titleOf(id);$('total').hidden=false;$('total').textContent='Checking shared status…';
+ $('meters').innerHTML='';$('sample').textContent='';$('tabs').innerHTML='';$('scope').innerHTML='';
+ $('list').innerHTML='<div class="empty">Loading guests…</div>';setSync('Connecting…');
+ window.scrollTo(0,0);refresh()
+}
+const tally=list=>list.filter(g=>g.sent).length;
+function meter(label,list,sub,value){
+ const n=tally(list);
+ return '<button class="meter" data-scope="'+esc(value)+'" aria-pressed="'+(mode==='active'&&scope===value)+'"><span>'+esc(label)+'</span><strong>'+n+' <em>/ '+list.length+'</em></strong><progress aria-label="'+esc(label)+' invited" max="'+(list.length||1)+'" value="'+n+'"></progress><small>'+esc(sub)+'</small></button>'
+}
+function render(){
+ if(!success||person<0)return;
+ $('app').classList.remove('loading');
+ const all=everyone(),active=all.filter(g=>g.included),mine=active.filter(g=>g.owner===who),skipped=all.filter(g=>!g.included&&!g.deleted),deleted=all.filter(g=>g.deleted);
+ const personal=active.filter(g=>g.sent&&g.by===who).length,unassigned=active.filter(g=>!g.owner&&!g.sent).length;
+ $('eventName').textContent=eventTitle();$('kicker').textContent='Family invitations';$('total').textContent=tally(active)+' invited  ·  '+(active.length-tally(active))+' pending';
+ $('meters').innerHTML=meter('My assignments',mine,personal+' sent by me',who)+meter('Whole family',active,unassigned+' unassigned','');
+ $('messageTitle').textContent=who+'’s message';$('sample').textContent=msg().replace(/\s+/g,' ');
+ $('scope').innerHTML=options(scope,true);$('scope').value=scope;
+ $('excluded').textContent='Skipped '+skipped.length;$('bin').textContent='Deleted '+deleted.length;
+ $('excluded').setAttribute('aria-pressed',mode==='skipped');$('bin').setAttribute('aria-pressed',mode==='bin');
+ const subset=mode==='bin'?deleted:mode==='skipped'?skipped:active.filter(g=>!scope||(scope==='none'?!g.owner:scope===g.owner));
+ const count=tally(subset);
+ $('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(mode==='active'&&k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[mode==='active'?subset.length:active.length,mode==='active'?subset.length-count:active.length-tally(active),mode==='active'?count:tally(active)][i]+'</span></button>').join('');
+ const query=$('find').value.trim().toLowerCase();
+ const shown=subset.filter(g=>(mode!=='active'||filter==='All'||(filter==='Invited')===!!g.sent)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
+ const note=mode==='bin'?'Deleted across all functions. Restore to recover previous selections.':mode==='skipped'?'Outside this function’s guest list. Include anyone you want to invite.':'';
+ $('list').innerHTML=(note?'<div class="note">'+note+'</div>':'')+(shown.map(row).join('')||'<div class="empty">'+(query?'No matching guests.':mode!=='active'?'No guests here.':scope===who&&!mine.length?'No assignments yet. Choose Whole family to assign guests.':filter==='Pending'?'No pending invitations.':'No guests in this view.')+'</div>')
+}
+function row(g){
+ const letters=g.name.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
+ const sub=g.sent?esc(g.by?g.by+' · ':'')+esc(date(g.at)):g.lock?esc(g.other?g.lock.by||'Another helper':'You'):'';
+ const action=(a,label,cls='mark')=>'<button class="'+cls+'" data-action="'+a+'">'+label+'</button>';
+ const assignee=g.included?'<select class="assign '+(g.owner?'hasOwner':'')+'" aria-label="Assign '+esc(g.name)+'">'+options(g.owner)+'</select>':'';
+ const state=g.included?'<div class="state '+(g.sent?'done':g.lock?'active':'')+'"><span>'+(g.sent?'Invited':g.lock?'In progress':'Pending')+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>':'';
+ const actions=g.deleted?action('restore','Restore'):!g.included?action('include','Include here'):g.sent?action('undo',icon('undo')+'Undo invite'):g.other?action('check','Check status'):action('wa',icon('wa')+'WhatsApp','wa')+action('mark',icon('check')+'Mark invited');
+ return '<div class="row '+(!g.included?'inactive':'')+'" data-id="'+g.id+'"><button class="who" data-action="details" title="Guest details"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button>'+state+assignee+'<div class="actions">'+actions+'</div><button class="more" data-action="details" aria-label="Manage '+esc(g.name)+'">•••</button></div>'
+}
+$('meters').onclick=e=>{const b=e.target.closest('button');if(b){resetView();scope=b.dataset.scope;render()}};
+$('scope').onchange=e=>{mode='active';scope=e.target.value;filter='All';render()};
+$('find').oninput=render;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){if(mode!=='active')resetView();filter=b.dataset.filter;render()}};
+for(const [id,next] of [['excluded','skipped'],['bin','bin']])$(id).onclick=()=>{const same=mode===next;resetView();if(!same)mode=next;render()};
+$('list').onchange=e=>{
+ if(!e.target.matches('.assign'))return;
+ const id=e.target.closest('.row').dataset.id,before=guest(id).owner,value=e.target.value;
+ e.target.value=before;
+ run(async()=>{const g=guest(id);if(!g.included||g.owner!==before){notify('Assignment changed. Please review it.');render();return}
+ await save({['a'+id]:value});notify(value?g.name+' assigned to '+value:g.name+' is unassigned')})
+};
+$('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b||busy)return;
+ const id=b.closest('.row').dataset.id,a=b.dataset.action;
+ if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else if(a==='restore'||a==='include')membership(id,a);else start(id)
+};
+// Guest names and phone numbers belong to the shared directory.
+// Inclusion, assignments, messages and sent status belong to one function.
+function membership(id,act){
+ const g=guest(id),global=act==='delete'||act==='restore',adding=act==='restore'||act==='include';
+ const update=()=>run(async()=>{
+  const now=guest(id);
+  if(now.deleted!==g.deleted||now.included!==g.included||now.name!==g.name||now.at!==g.at||(!adding&&now.lock)){modal.close();notify('Guest changed or in progress. Check before continuing.');return}
+  await save(global?{['d'+id]:!adding}:{['i'+id]:adding},global);
+  modal.close();notify(g.name+({skip:' skipped for this function',include:' included here',delete:' moved to Deleted',restore:' restored to guest book'})[act])
+ });
+ if(adding)return update();
+ show(act==='skip'?'Skip this function?':'Delete from guest book?', '<p>'+esc(g.name)+(global?' will be removed from every function. Restore from Deleted to bring back their history.':' will be excluded from '+esc(eventTitle())+' and its totals. Their invitation history and other functions stay unchanged.')+'</p>'+button('confirm',global?'Delete across functions':'Skip this function')+button('back','Cancel','wide ghost'));
+ $('back').onclick=()=>modal.close();$('confirm').onclick=update
 }
 function details(id){
-const g=id?guest(id):{name:'',phone:''};
-show(id?'Edit guest':'Add guest','<label class="field">Name<input id="name" maxlength="70" value="'+esc(g.name)+'"></label><label class="field">WhatsApp number (optional)<input type="tel" id="phone" maxlength="24" placeholder="+91" value="'+(g.phone?'+'+g.phone:'')+'"></label><p>Leave blank to choose the person or group in WhatsApp. Added numbers are visible to all helpers.</p>'+button('save',id?'Save changes':'Add guest'));
-$('save').onclick=()=>{
-const name=$('name').value.trim(),raw=$('phone').value.trim(),phone=raw.replace(/[ ()+-]/g,'');
-if(!name||raw&&!/^[1-9]\d{6,14}$/.test(phone)){$('err').textContent='Enter a name and, if adding a number, include the country code.';return}
-run(async()=>{
-if(id&&(guest(id).name!==g.name||guest(id).phone!==g.phone)){$('err').textContent='This guest changed. Reopen to see the latest details.';return}
-if(guests().some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){$('err').textContent='That name is already on the list. Add a distinguishing detail.';return}
-const gid=id||'x'+Date.now().toString(36)+crypto.randomUUID().slice(0,6);
-await save({['n'+gid]:{name,phone:phone.length===10&&!raw.startsWith('+')?'91'+phone:phone}});
-modal.close();$('find').value=name;filter='All';render();notify(id?'Guest updated':'Guest added')
-})
-}
+ const g=id?guest(id):{name:'',phone:''};
+ if(g.deleted){show(g.name,'<p>Removed from the family guest book. Restore to recover this guest’s previous functions and invitation history.</p>'+button('restore','Restore guest'));$('restore').onclick=()=>membership(id,'restore');return}
+ show(id?'Guest details':'Add guest','<label class="field">Name<input id="name" maxlength="70" value="'+esc(g.name)+'"></label><label class="field">WhatsApp number (optional)<input type="tel" id="phone" maxlength="24" placeholder="+91" value="'+(g.phone?'+'+g.phone:'')+'"></label><p>'+(id?'Name and number changes apply to all functions.':'Included in '+esc(eventTitle())+'. You can add this guest to other functions from Skipped.')+' Leave the number blank to choose a chat.</p>'+button('save',id?'Save changes':'Add guest')+(id?'<hr>'+button('skip',g.included?'Skip this function':'Include in this function','wide outline')+button('remove','Delete from guest book','wide ghost'):''));
+ if(id){$('skip').onclick=()=>membership(id,g.included?'skip':'include');$('remove').onclick=()=>membership(id,'delete')}
+ $('save').onclick=()=>{
+  const name=$('name').value.trim(),raw=$('phone').value.trim(),phone=raw.replace(/[ ()+-]/g,'');
+  if(!name||raw&&!/^[1-9]\d{6,14}$/.test(phone)){$('err').textContent='Enter a name and a valid number with country code, or leave the number blank.';return}
+  run(async()=>{
+   if(id&&(guest(id).deleted||guest(id).name!==g.name||guest(id).phone!==g.phone)){$('err').textContent='Guest changed. Reopen to see the latest details.';return}
+   const existing=everyone().find(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase());
+   if(existing){$('err').textContent=existing.deleted?'Already in Deleted. Restore this guest there.':existing.included?'That name is already included. Add a distinguishing detail.':'Already in the guest book. Find them under Skipped and choose Include here.';return}
+   const gid=id||'x'+Date.now().toString(36)+crypto.randomUUID().slice(0,6);
+   await save({['n'+gid]:{...(id?book['n'+id]:{origin:eventId}),name,phone:phone.length===10&&!raw.startsWith('+')?'91'+phone:phone}},true);
+   modal.close();if(!id)resetView();render();notify(id?'Guest updated':'Guest added')
+  })
+ }
 }
 $('add').onclick=()=>details();
-$('find').oninput=render;
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.filter;render()}};
+$('edit').onclick=()=>{
+ let before=msg();
+ show('Edit message','<p>For <b>'+esc(who)+'</b> · '+esc(eventTitle())+'. Other senders keep their own messages. Use {name} for a guest, {sender} for yourself or {function} for the occasion.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="10">'+esc(before)+'</textarea></label>'+button('save','Save my message')+(!eventId?button('preset','Load original invitation','wide ghost'):'')+(!eventId&&records.msg?button('legacy','Load previous shared message','wide ghost'):''));
+ if($('legacy'))$('legacy').onclick=()=>$('message').value=records.msg;
+ if($('preset'))$('preset').onclick=()=>$('message').value=presets[person];
+ $('save').onclick=()=>{
+  const value=$('message').value.trim();if(!value){$('err').textContent='Enter your message.';return}
+  run(async()=>{if(before!==msg()){before=msg();$('err').textContent='This message changed elsewhere. Close to review or save again to replace it.';return}
+  await save({['m'+person]:value});modal.close();notify('Message updated for '+who)})
+ }
+};
+$('events').onclick=()=>{
+ if(!success)return;
+ show('Functions','<p>Each function has its own guest selection, assignments, messages and progress.</p>'+entries().map(id=>'<button class="wide eventItem '+(eventId===id?'outline':'')+'" data-event="'+id+'">'+esc(titleOf(id))+(id===eventId?icon('check'):'')+'</button>').join('')+'<hr>'+button('create','New function'));
+ modal.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>openEvent(b.dataset.event));
+ $('create').onclick=createEvent
+};
+function createEvent(){
+ if(!success)return;
+ show('New function','<label class="field">Function name<input id="occasion" maxlength="55" placeholder="Wedding, reception, birthday…"></label><label class="field">Start with<select id="source"><option value="all">All guests in the guest book</option><option value="copy">Guests from '+esc(eventTitle())+'</option><option value="none">No guests · choose individually</option></select></label><label class="tick"><input type="checkbox" id="carry">Copy assignments from '+esc(eventTitle())+'</label><label class="field">Starting message for all four senders<textarea id="template" maxlength="2400">Namaste {name}! 🙏\n\nPlease join us for {function}. We would love to celebrate with you!\n\nWith love,\n{sender}</textarea></label><p>Each sender can edit their own copy. Everyone starts as pending.</p>'+button('make','Create function'));
+ $('source').onchange=()=>{$('carry').disabled=$('source').value==='none'};
+ $('make').onclick=()=>{
+  const title=$('occasion').value.trim(),template=$('template').value.trim(),source=$('source').value,carry=$('carry').checked;
+  if(!title||!template){$('err').textContent='Enter a function name and a message.';return}
+  run(async()=>{
+   if(entries().some(k=>titleOf(k).toLowerCase()===title.toLowerCase())){$('err').textContent='A function with that name already exists.';return}
+   const id=Date.now().toString(36)+crypto.randomUUID().slice(0,8);
+   const selected=everyone().filter(g=>!g.deleted&&(source==='all'||source==='copy'&&g.included));
+   const team=carry?Object.fromEntries(selected.filter(g=>g.owner&&g.included).map(g=>[g.id,g.owner])):{};
+   await write({template,roster:selected.map(g=>g.id),team},id,'POST');
+   await save({['e'+id]:{title}},true);
+   return id
+  }).then(id=>{if(id)openEvent(id)})
+ }
+}
+$('newEvent').onclick=createEvent;
+// Portable, human-readable snapshot for moving to another tool later.
+$('backup').onclick=()=>{
+ show('Back up guest book','<p>Save all functions, invitations, assignments, guest names and numbers in one readable JSON file. Keep the file private. This tracker does not automatically import backups.</p>'+button('download','Download all functions'));
+ $('download').onclick=()=>run(async()=>{
+  const directory=everyone().map(({id,name,phone,deleted})=>({id,name,phone,deleted}));
+  const functions=[];
+  for(const eid of entries()){
+   const data=eid===eventId?records:eid?await unpack(await api('GET',null,eventUrl(eid)),eid):book;
+   const people=directory.map(({id,name,deleted})=>{
+    const origin=book['n'+id]?.origin;
+    const initial=eid?(data.roster||[]).includes(id):!origin;
+    const s=data['s'+id]||{};
+    return {id,name,included:!deleted&&(data['i'+id]??(initial||origin===eid)),assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
+   });
+   functions.push({title:titleOf(eid),messages:Object.fromEntries(family.map(([name],i)=>[name,data['m'+i]||(eid?data.template:presets[i])])),people})
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),directory,functions},null,2)],{type:'application/json'}));
+  a.download='Aahvanam-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);modal.close()
+ })
+};
+$('share').onclick=()=>{
+show('Share guest list','<p>Only share this link with people helping you send invitations. Anyone with it can see and edit the guest list.</p><label class="field">Family link<input readonly id="url" value="'+esc(link)+'"></label>'+button('copy','Copy family link')+'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('Help us send our family invitations. Please keep this family list private.\n'+link)+'">'+icon('wa')+'Share list via WhatsApp</a>');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);modal.close();notify('Family link copied')}catch{$('url').select();$('err').textContent='Select and copy the family link above.'}}
+}
 function confirmStatus(id,undo){
 const g=guest(id);
 show(undo?'Undo invitation?':'Mark invited?', '<p>'+(undo?'Move <b>'+esc(g.name)+'</b> back to Pending? This won’t unsend a WhatsApp message.':'Confirm you have invited <b>'+esc(g.name)+'</b>. Everyone will see the updated status.')+'</p>'+button('yes',undo?'Move to pending':'Mark invited')+button('no','Cancel','wide ghost'));
@@ -287,73 +492,74 @@ $('no').onclick=()=>modal.close();$('yes').onclick=()=>changeStatus(id,undo,g.at
 function changeStatus(id,undo,at){
 run(async()=>{
 const g=guest(id);
-if(g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
-await save({['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
-setPref('sending','');modal.close();notify(g.name+(undo?' moved to pending':' marked as invited'))
+if(!g.included||g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
+await save({...(!undo&&!g.owner?{['a'+id]:who}:{}),['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
+setPref(pendingKey(),'');modal.close();notify(g.name+(undo?' moved to pending':' marked as invited'))
 })
 }
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 function compose(id){
-const g=guest(id);
-show('Invite '+g.name,'<p>'+(g.phone?'WhatsApp will open for +'+esc(g.phone)+'.':'Choose <b>'+esc(g.name)+'</b> in WhatsApp, then send the message.')+' Return here to mark it invited.</p><div class="preview">'+esc(textFor(g))+'</div><a id="launch" class="wa" rel="noopener noreferrer" target="_blank" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(textFor(g))+'">'+icon('wa')+'Open WhatsApp</a>'+button('cancel','Release guest','wide ghost'));
-$('launch').onclick=e=>{
-if(!guest(id).lock||guest(id).phone!==g.phone||guest(id).other||guest(id).sent||textFor(guest(id))!==textFor(g)){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
-setPref('sending',id);setTimeout(()=>afterSend(id),100)
-};
-$('cancel').onclick=()=>release(id);modal.querySelector('.close').onclick=()=>release(id)
+ const g=guest(id),before=textFor(g);
+ show('Invite '+g.name,'<p>Sending as <b>'+esc(who)+'</b>.'+(g.owner&&g.owner!==who?' Assigned to '+esc(g.owner)+'.':'')+(g.phone?' WhatsApp will open for +'+esc(g.phone)+'.':' Choose <b>'+esc(g.name)+'</b> in WhatsApp.')+' Return here after sending.</p><label class="field">Message for this guest only<textarea rows="9" maxlength="4200" id="draft">'+esc(before)+'</textarea></label><a id="launch" class="wa" rel="noopener noreferrer" target="_blank">'+icon('wa')+'Open WhatsApp</a>'+button('cancel','Release guest','wide ghost'));
+ const update=()=>{$('launch').href='https://wa.me/'+g.phone+'?text='+encodeURIComponent($('draft').value.trim())};
+ $('draft').oninput=update;update();
+ $('launch').onclick=e=>{
+  const latest=guest(id);
+  if(!$('draft').value.trim()){e.preventDefault();$('err').textContent='Enter a message.';return}
+  if(!latest.included||!latest.lock||latest.phone!==g.phone||latest.other||latest.sent||textFor(latest)!==before){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
+  setPref(pendingKey(),id);setTimeout(()=>afterSend(id),100)
+ };
+ $('cancel').onclick=()=>release(id);modal.querySelector('.close').onclick=()=>release(id)
 }
 function afterSend(id){
 const g=guest(id);
-if(g.sent||g.other){setPref('sending','');modal.close();return}
+if(!g.included||g.sent||g.other){setPref(pendingKey(),'');modal.close();return}
 show('Did you send it?','<p>Mark <b>'+esc(g.name)+'</b> as invited only if you sent the message.</p>'+button('yes',icon('check')+'Mark invited')+button('no','Not sent','wide ghost'));
 $('yes').onclick=()=>changeStatus(id,false,g.at);$('no').onclick=()=>release(id)
 }
 function release(id){
-run(async()=>{const g=guest(id);if(g.lock&&!g.other)await save({['l'+id]:{until:0}});setPref('sending','');modal.close()})
+run(async()=>{const g=guest(id);if(g.lock&&!g.other)await save({['l'+id]:{until:0}});setPref(pendingKey(),'');modal.close()})
 }
 function start(id){
 show('Checking guest','<p>Checking the latest invitation status…</p>');
 run(async()=>{
 let g=guest(id);
+if(!g.included){modal.close();notify('Guest no longer included');return}
 if(g.sent){modal.close();notify('Already invited');return}
 if(g.other){show('Invitation in progress','<p>'+esc(g.lock.by||'Another helper')+' is inviting '+esc(g.name)+'. The hold ends in '+Math.max(1,Math.ceil((g.lock.until-Date.now())/60000))+' minutes.</p>');return}
 const lock={device,by:who,until:Date.now()+300000};
 await save({['l'+id]:lock});
 await loadData(epoch);g=guest(id);
-if(g.sent||g.other||!g.lock){modal.close();notify('Someone else is handling this guest.');return}
+if(!g.included||g.sent||g.other||!g.lock){modal.close();notify('Someone else is handling this guest.');return}
 compose(id)
 })
 }
-$('list').onclick=e=>{
-const b=e.target.closest('button');if(!b||busy)return;
-const id=b.closest('.row').dataset.id,a=b.dataset.action;
-if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else start(id)
-}
 $('export').onclick=()=>{
-const lines=guests().map(g=>[g.name,g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'']);
-const csv=[['Guest','Status','Invited by','Time'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Engagement-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+const lines=guests().map(g=>[g.name,g.owner||'Unassigned',g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'']);
+const csv=[['Guest','Assigned to','Status','Invited by','Time'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=eventTitle()+'-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 $('sync').onclick=()=>refresh();
+$('sync').onclick=()=>refresh();
 async function boot(value){
-if(key&&base)return;
-try{
-const code=value.trim().split('#').pop().replace(/^list=/,'');
-if(!/^[a-zA-Z0-9_-]{43}$/.test(code))throw Error();
-key=await crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
-names=await openBox('seed',seed);
-const room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
-base='https://mantledb.sh/v2/aah-'+room+'/book';
-link=location.origin+location.pathname+'#'+code;
-history.replaceState(null,'','#'+code);
-device=getPref('device')||crypto.randomUUID();setPref('device',device);who=getPref('name');
-$('gate').hidden=true;$('app').hidden=$('identity').hidden=false;render();$('progress').hidden=true;$('total').textContent='Checking shared status…';$('list').innerHTML='<div class="empty">Loading guests…</div>';setSync('Connecting…');
-await refresh();
-const pending=getPref('sending');if(pending&&guests().some(g=>g.id===pending))afterSend(pending);
-setInterval(()=>{if(!document.hidden&&!busy){if(Date.now()-lastCheck>14000)refresh();if(Object.values(records).some(x=>x.until&&x.until<=Date.now()&&x.until>Date.now()-5500))render()}},5000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-window.addEventListener('online',refresh)
-}catch{$('gateError').textContent='This link didn’t unlock the list. Paste the full family link.'}
+ if(key&&base)return;
+ try{
+  const [code,id='']=value.trim().split('#').pop().replace(/^list=/,'').split('.');
+  if(!/^[a-zA-Z0-9_-]{43}$/.test(code)||!/^[a-z0-9]{0,28}$/.test(id))throw Error();
+  key=await crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
+  names=await openBox('seed',seed);
+  const settings=await openBox('family',settingsBox);
+  family=settings.family;presets=settings.messages.map(m=>m.replace('{when}',settings.when));
+  const room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
+  base='https://mantledb.sh/v2/aah-'+room+'/book';
+  rootLink=location.origin+location.pathname+'#'+code;
+  requested=id;history.replaceState(null,'',rootLink+(id?'.'+id:''));
+  device=getPref('device')||crypto.randomUUID();setPref('device',device);
+  $('gate').hidden=true;choose();
+  setInterval(()=>{if(!document.hidden&&!busy&&person>=0){if(Date.now()-lastCheck>14000)refresh();if(Object.values(records).some(x=>x?.until&&x.until<=Date.now()&&x.until>Date.now()-5500))render()}},5000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  window.addEventListener('online',refresh)
+ }catch{$('gateError').textContent='This link didn’t unlock the list. Paste the full family link.'}
 }
 $('enter').onsubmit=e=>{e.preventDefault();boot($('code').value)};
 if(location.hash)boot(location.hash);
