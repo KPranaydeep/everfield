@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5df">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>2027 · A year to remember</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e34'/%3E%3Ccircle cx='16' cy='14' r='8' fill='%23ffbc62'/%3E%3Cpath d='M3 16Q14 16 29 22M3 22Q13 25 27 26' fill='%23163e34' stroke='%23fff4de' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{--ink:#173e35;--deep:#154a3e;--muted:#56685e;--pale:#faf9f3;--line:#d8dbd0;--rust:#a64c22;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:100%/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--pale)}
+body,h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{display:inline-flex;gap:9px;align-items:center;justify-content:center;cursor:pointer;background:none;border:0;padding:10px 12px;border-radius:12px;font-weight:550;font-size:.94rem;min-height:44px;transition:background .15s,transform .15s}button:disabled{opacity:.48;cursor:default}button:hover:enabled{background:#174b3a0b}button:active:enabled{transform:translateY(1px)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d47b44;outline-offset:3px}svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+header{position:relative;height:clamp(232px,33vh,370px);overflow:hidden;background:linear-gradient(#fff2d6,#ffce87);isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+nav{width:89%;max-width:1440px;margin:auto;display:flex;align-items:center;gap:12px;padding-top:clamp(14px,2.8vh,30px)}
+.brand{display:flex;gap:10px;align-items:center;font:600 1.8rem/1 var(--serif);letter-spacing:-.06em;margin-right:auto}.brand svg{width:37px;height:37px;stroke-width:1.6}
+nav button{border-radius:40px;background:#fff9ed75;border:1px solid #2f4c3e3d;min-height:42px;padding:8px 19px}nav button:hover:enabled{background:#fff8e6}nav .circle{height:42px;width:42px;padding:0;font:1.4rem var(--serif)}
+h1{position:absolute;left:max(9%,(100% - 1290px)/2);top:44%;transform:translateY(-50%);font:normal clamp(2rem,5.3vw,5.9rem)/1.05 var(--serif);letter-spacing:-.055em}h1 i{font-weight:400;letter-spacing:-.06em}
+main{width:min(720px,89%);margin:auto;padding:clamp(28px,5vh,55px) 0 35px} .line,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}.row{justify-content:flex-start;flex-wrap:wrap}.small,.status,.count,small{font-size:.875rem;color:var(--muted)}.caps{font:bold .77rem/1.45 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}.layer{display:flex;align-items:center;gap:13px;font-size:.96rem;font-weight:550}.layer .caps{border-right:1px solid #bac3b9;padding-right:13px}.count{font-variant-numeric:tabular-nums}.steps{display:flex;gap:6px;margin:5px 0 clamp(15px,2.6vh,32px)}.steps button{padding:0;min-height:24px;border-radius:3px;flex:1}.steps button:before{content:"";display:block;width:100%;height:4px;background:#dcded4;border-radius:9px}.steps button.done:before{background:#408573}.steps button.active:before{background:#d7783f}.steps button:hover:before{background:var(--deep)}h2{font:normal clamp(2.05rem,3.2vw,2.95rem)/1.12 var(--serif);letter-spacing:-.039em;text-wrap:pretty}h2:focus{outline:none}h3{font:normal 1.55rem/1.2 var(--serif);letter-spacing:-.025em}.lead{margin:13px 0 23px;line-height:1.6;color:#4e6258;font-size:1.055rem;text-wrap:pretty}
+.write{background:#fffefa;border:1px solid #cdd3c7;box-shadow:0 2px 5px #19352605;border-radius:17px;overflow:hidden;transition:border-color .2s}.write:focus-within,textarea:focus{border-color:#50806d;box-shadow:0 0 0 3px #275a4012;outline:none}textarea{width:100%;min-height:120px;resize:vertical;display:block;background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:15px;font-size:1.08rem;line-height:1.55}.write textarea{padding:20px 22px 4px;border:none;background:none;box-shadow:none;min-height:clamp(105px,15vh,176px);resize:none;max-height:44vh;border-radius:0}textarea::placeholder{color:#7d857e}.tools{padding:0 14px 6px 10px;flex-wrap:wrap;gap:0}.tools button{font-size:.89rem;font-weight:500;gap:7px}.tools svg,.status svg{width:17px;height:17px}.tools button[aria-pressed=true]{color:var(--rust);background:#ffefd9}.actions{margin-top:22px;gap:7px}.primary:disabled{opacity:1;background:#657f75}.steps button:hover:before{background:var(--deep)}.actions .right{margin-left:auto;display:flex;gap:14px}.primary, .outline{min-height:49px;padding:11px 28px;border-radius:40px;font-size:1rem}.primary,.primary:hover:enabled{background:var(--deep);color:white}.primary:hover:enabled{background:#0a382f}.outline{border:1px solid #b6c1b7}.status{display:flex;align-items:center;gap:6px}.quiet{font-size:.92rem;color:var(--muted);font-weight:500}.hint,.note{border-left:3px solid #da8853;background:#fff1d9;padding:14px 17px;border-radius:3px 12px 12px 3px;margin:15px 0;color:#5c482c}.hint:empty{display:none}.note{white-space:pre-wrap;overflow-wrap:anywhere}.return{display:block;margin:0 0 18px;padding:0 5px}.list{margin:12px 0 22px}.item{display:block;text-align:left;width:100%;border-radius:0;border-bottom:1px solid var(--line);padding:17px 0;font-size:1rem;overflow-wrap:anywhere}.item small{display:block;margin-bottom:5px;font-weight:400}.item p,.excerpt{font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:#496057}.item span{float:right;color:var(--rust);font-size:.89rem}.item label{display:flex;gap:9px;align-items:center;margin-top:12px;font-size:.92rem;cursor:pointer}.item input{width:19px;height:19px;accent-color:var(--deep)}.item button{min-height:32px;padding:0 10px}.item h3{font-size:1.3rem}.list .item:first-child{border-top:1px solid var(--line)}.full{width:100%}dialog{background:var(--pale);border:1px solid var(--line);border-radius:22px;color:inherit;width:min(560px,94%);padding:23px 27px 30px;max-height:88dvh;overscroll-behavior:contain}dialog::backdrop{background:#0a2e29aa;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}dialog h2{font-size:2rem}dialog .close{padding:8px}dialog p{margin:14px 0}dialog textarea{margin:15px 0}dialog .row{margin:14px 0}.divider{border-top:1px solid var(--line);margin:22px 0}.danger{color:#993918}.error{color:#97341e;font-weight:bold}summary{cursor:pointer;font-weight:600;padding:10px 0}.export{min-height:190px;font-size:1rem}.nowrap{white-space:nowrap}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:10px 18px;width:max-content;max-width:90%;z-index:5}#toast:empty,[hidden]{display:none!important}.foot{margin:20px auto 0;text-align:center;font-size:.875rem;color:var(--muted)}.foot button{font-size:inherit;padding:0 5px;text-decoration:underline;text-underline-offset:3px}.plan{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:20px 0}
+@media(max-width:730px){header{height:clamp(210px,29svh,285px)}h1{font-size:clamp(2rem,7.9vw,3rem);top:43%;left:6%}h1 i{display:block}nav{gap:8px;padding-top:13px}.brand{font-size:1.55rem;gap:6px}.brand svg{width:31px;height:31px}nav button{min-height:39px;font-size:.88rem;padding:7px 13px;gap:7px}nav .circle{height:39px;width:39px}main{padding-top:25px;width:89.5%}.layer{gap:8px;font-size:.89rem}.layer .caps{padding-right:8px;font-size:.72rem;white-space:nowrap}.count{font-size:.8rem;white-space:nowrap}.steps{margin:3px 0 16px;gap:4px}h2{font-size:clamp(1.94rem,7vw,2.45rem)}.lead{font-size:1rem;margin:12px 0 18px}.write textarea{padding:14px 16px 4px;font-size:1.04rem;min-height:118px}.tools{padding:0 6px 3px}.tools button{padding:6px 9px;font-size:.85rem}.actions{flex-wrap:wrap;margin-top:17px;gap:3px}.actions .right{gap:3px}.actions .primary{padding:10px 20px}.actions .quiet{padding:8px}.status{font-size:.8rem}.foot{margin-top:10px}dialog{padding:17px 18px 23px}.row{gap:7px}.row .primary,.row .outline{font-size:.92rem;padding:10px 18px}}
+@media(max-width:385px){.actions .status{flex-basis:100%;margin-bottom:7px}.layer{font-size:.8rem}.tools button{font-size:.81rem;padding:5px}.actions .primary{padding:8px 17px}main{width:91%}nav{width:91%}}
+</style>
+</head>
+<body>
+<header>
+<canvas id="mountains" aria-hidden="true"></canvas>
+<nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><button id="journal"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>My journal</button><button id="help" class="circle" aria-label="How it works">?</button></nav>
+<h1>A year to <i>remember</i></h1>
+</header>
+<main id="app"></main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
+<noscript>Enable JavaScript to write in your journal.</noscript>
+<script>
+'use strict';
+function landscape(){
+ const canvas=document.getElementById('mountains'),w=canvas.clientWidth,h=canvas.clientHeight,D=Math.min(2,window.devicePixelRatio||1)*1.2;
+ if(canvas.width===Math.floor(w*D)&&canvas.height===Math.floor(h*D))return;
+ canvas.width=w*D;canvas.height=h*D;
+ const c=canvas.getContext('2d');c.scale(D,D);
+ let seed=3173;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),pi=Math.PI;
+ const mobile=w<731,sx=w*(mobile?.66:.69),sy=h*(mobile?.53:.47),r=Math.min(w*.067,h*.168),offset=mobile?.09:0;
+ function grad(y,to,colors){const g=c.createLinearGradient(0,y,0,to);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+ function box(x,y,a,b,f){c.fillStyle=f;c.fillRect(x,y,a,b)}
+ function shape(d,f,s,l){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke(p)}}
+ function circle(x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,2*pi);c.fill()}
+ box(0,0,w,h,grad(0,h,['#f8e9cf','#ffeac5','#ffd69a','#f9ae68','#e5894f']));
+ let light=c.createRadialGradient(sx,sy,0,sx,sy,w*.36);light.addColorStop(0,'#ffefbdbb');light.addColorStop(1,'#ffdb9100');box(0,0,w,h,light);
+ for(let i=0;i<32;i++){
+ const x=rnd()*w,y=(.2+rnd()*.52)*h,a=(.03+rnd()*.17)*w,b=h*rnd()*.035;
+ if(x<w*.49&&y<h*.6)continue;
+ c.save();c.translate(x,y);c.scale(a,b);shape('M-1 0Q-.8 -.18 -.5 -.18Q-.35 -.58 -.16 -.36Q.15 -1.1 .4 -.33Q.55 -.4 .73 -.1L1 0Q0 .19 -1 0','#fff7dd4d');c.restore()}
+ circle(sx,sy,r,'#fff9d9');
+ for(let i=0;i<7;i++){let x=sx+(rnd()-.55)*r*4;box(x,sy+r*(.35+rnd()*.71),r*2,1+rnd()*1.5,'#ffda9a88')}
+ const profiles=[
+ [.56,.62,.58,.64,.68,.54,.61,.51,.57,.64,.48,.56,.45,.40,.49],
+ [.51,.59,.64,.69,.73,.66,.69,.61,.67,.71,.63,.58,.55,.5,.42],
+ [.61,.65,.67,.73,.78,.8,.74,.71,.77,.75,.7,.62,.65,.58,.55],
+ [.62,.7,.75,.81,.83,.88,.85,.82,.87,.8,.78,.72,.68,.65,.58],
+ [.7,.77,.8,.85,.91,.96,1.01,1.04,1,.96,.89,.79,.77,.72,.63],
+ [.79,.85,.91,.95,.99,1.05,1.15,1.1,1.04,.98,.88,.79,.78,.72,.67]];
+ const colors=['#ebb77c','#d69965','#a88460','#63796a','#325e54','#143f37'];
+ function ridge(j,x){
+ const a=profiles[j],u=Math.min(13.999,Math.max(0,x/w*14)),k=Math.floor(u),t=u-k;
+ let y=a[k]+(a[k+1]-a[k])*(.8*t+.1-.1*Math.cos(t*pi));
+ y+=offset*(x/w<.5?1:Math.max(.1,1-(x/w-.5)*3));
+ for(let z=0;z<6;z++)y+=Math.sin(x/w*31*Math.pow(2.24,z)+j*7+z)*(.016*Math.pow(.62,z));
+ return h*y}
+ function pine(x,y,a,f){c.save();c.translate(x,y);c.scale(a*.21,a);box(-.055,-.94,.11,1,f);c.beginPath();c.moveTo(0,-1);
+ for(let i=1;i<=14;i++){let v=i/16,b=v*(.75+rnd()*.55);c.lineTo(b,v-1);c.lineTo(b*.45,v-1.04)}
+ c.lineTo(0,-.18);for(let i=14;i>=1;i--){let v=i/16,b=v*(.65+rnd()*.65);c.lineTo(-b,v-1);c.lineTo(-b*.45,v-1.09)}
+ c.fillStyle=f;c.fill();c.restore()}
+ for(let j=0;j<6;j++){
+ let f=colors[j];c.fillStyle=grad(.55*h,h,[f,['#f6cc90','#f0b678','#ddb680','#8c9479','#547967','#10362e'][j]]);c.beginPath();c.moveTo(0,h);
+ for(let x=0;x<=w+1;x++)c.lineTo(x,ridge(j,x)+rnd()*1.3);
+ c.lineTo(w,h);c.fill();
+ if(j===2){
+ c.save();c.scale(w,h);shape('M.335 .78 Q.45 .78 .557 .787 Q.684 .797 .55 .826 Q.496 .837 .525 .852 Q.544 .86 .638 .884 Q.685 .911 .522 .972 L.49 1 L.23 1 Q.348 .946 .54 .909 Q.62 .897 .493 .866 Q.44 .839 .547 .817 Q.65 .791 .335 .78','#ffdc9b');c.restore()}
+ if(j>2)for(let x=0;x<w;x+=.8+rnd()*2){let y=ridge(j,x);if(j===5&&x>w*.71&&x<w*.86)continue;pine(x,y+2,(.008+rnd()**3*.016)*(j-1)*h,f)}
+ }
+ const fg='#10352e';
+ for(let i=0;i<55;i++){let right=i%2,x=right?w-rnd()*w*.125:rnd()*w*.135,y=ridge(5,x)+h*.04;pine(x,y,h*(.05+rnd()*.27)*(1-Math.min(x,w-x)/(w*.18)),fg)}
+ for(let i=0;i<12;i++){let x=w*(.93+rnd()*.08);pine(x,ridge(5,x)+20,h*(.1+rnd()*.34),fg)}
+ const hx=w*(mobile?.825:.795),hy=ridge(5,hx)-1,F=Math.min(h*.00325,w*.00162);
+ c.save();c.translate(hx,hy);c.scale(F,F);
+ shape('M-70 11L-36 2 -24 1 -15 -1 10 -2 18 1 36 0 67 12 85 22 -30 30Z','#143a30');
+ shape('M-9 -34L-8 -20 -11 -4 -16 -2 -15 0 -6 0 -2 -17 1 -25 5 -16 10 -2 6 -1 6 1 15 1 12 -16 9 -35Z','#1a3029');
+ shape('M-4 -59Q-13 -57 -13 -51L-17 -34 -15 -29 -12 -31 -8 -45 -9 -31Q0 -28 11 -32L9 -53 5 -58Z','#c75526','#62351d',1);
+ shape('M-6 -54Q-15 -49 -14 -35L-12 -39 -10 -48 -4 -50Z','#ffae50');
+ shape('M0 -54Q13 -61 15 -49L17 -37Q16 -30 4 -32Q-1 -33 0 -54Z','#263d32');
+ shape('M2 -44L14 -45 14 -36 3 -36Z','#405344');
+ shape('M-5 -57L-6 -60 -9 -62 -8 -68Q-4 -76 2 -70Q6 -68 1 -59L3 -56Z','#1f342c');
+ shape('M-13 -67L-7 -69Q-5 -76 2 -71L4 -66Z','#22372d');
+ shape('M-16 -33L-22 0',null,'#162d26',1.6);c.restore();
+ for(let i=0;i<330;i++){let x=rnd()*w,y=ridge(5,x)+rnd()*26;shape('M'+x+' '+y+'q-1 -5 '+(-6+rnd()*10)+' '+(-rnd()*12),null,'#173c31',.9)}
+ for(let [a,b,s] of [[-.119,-.045,8],[-.093,-.12,10],[-.066,-.073,6],[-.048,-.157,5],[.105,-.12,7]]){
+ c.save();c.translate(sx+a*w,sy+b*h);c.rotate(a*2.5);let z=s*(mobile?.6:1);c.scale(z,z);shape('M-1 -.45Q-.5 -.58 0 -.05Q.5 -.6 1 -.45Q.4 -.3 0 .2Q-.3 -.22 -1 -.45','#39473b');c.restore()}
+ const img=c.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<img.data.length;i+=4){let n=(rnd()-.5)*13;for(let j=i;j<i+3;j++)img.data[j]+=n}c.putImageData(img,0,0)
+}
+landscape();new ResizeObserver(landscape).observe(document.querySelector('header'));
+</script>
+<script>
+'use strict';
+const first={layer:1,title:'What matters',reflection:'',questions:[
+['Which moment from 2026 would you live twice?', 'Take me there. Where were you, who was there, and what made you want to stay a little longer?', 'Try scrolling through an ordinary month in your photos. What small detail brings the feeling back? What part of it could happen again?'],
+['What looked like a win but left you feeling flat?', 'Think of something you worked hard for. How did you feel the next morning, once the excitement had worn off?', 'If nothing comes to mind, try the reverse. What seemed insignificant at the time but still makes you smile?'],
+['Who would you love to have more ordinary time with?', 'Picture a shared breakfast, a long phone call or a walk after dinner. What would you do together often enough for it to become yours?', 'You can use initials. Whose life is changing in a way that makes time together especially precious this year?'],
+['What would you still do if nobody could see the result?', 'Imagine a ride with no camera, a run with no tracker, or an evening building something you’ll never publish. Where does your attention go?', 'Maybe the best part is sharing it with someone. Whose reaction matters to you, and why?'],
+['When is building the tool the best part?', 'Think of an evening spent improving a film picker and one spent watching a film. Or planning a trip and taking it. Which part gave you more energy?', 'What have you kept refining when you secretly wanted to get out and do it? If you had three free hours this Sunday, which would you choose?'],
+['What would make an ordinary Tuesday feel like a good life?', 'Walk me through a working day in 2027, from waking up to falling asleep. Keep the commute, meals, people and tired parts in the picture.', 'Which half hour would you most want to protect? What does work need to give you, and where does it need to end?'],
+['What would make a great year cost too much?', 'Think about sleep, money, your body, family responsibilities or peace of mind. Name a limit you want me to respect when we make your plan.', 'What warning sign would tell you we had crossed that line? A rough boundary is enough. Leave financial details out.'],
+['What have you been saving for “someday”?', 'Is there a conversation, a place, a creative risk or a way of being that gets postponed even when you have time?', 'If the answer is rest or something you haven’t told anyone, it counts. What makes it hard to give yourself permission?'],
+['Which scene from 2027 would you want to keep for life?', 'Imagine yourself many years from now. You get to replay one minute of this year. What can you hear, and who or what is in front of you?', 'Compare that scene with what would make you proud in January 2028. If they pull in different directions, where do you want to lean?'],
+['What will you make room for in the first week of January?', 'Imagine looking back in January 2028. What small step would you be glad you took? When could it happen, and what will you leave undone to make space?', 'If you’re torn, pick a reversible experiment. How will you know the next day whether it deserves another week?']
+]};
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),key='everfield:remember:2027:v1';
+const esc=t=>String(t??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const icons={close:'M6 6l12 12M18 6L6 18',bulb:'M9 18h6M10 21h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7Z',lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',check:'M4 13l5 5L20 6',copy:'M8 8h13v13H8ZM15 5V3H3v12h2',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'};
+const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
+const pad=n=>String(n).padStart(2,'0'),empty=l=>({...l,answers:l.questions.map(()=>''),hidden:l.questions.map(()=>false),pos:0,review:false});
+const fresh=()=>({version:'remember-1',layers:[empty(first)],at:0});
+let state=fresh(),stored=true,corrupt=false,known=null;
+const current=()=>state.layers[state.at],filled=l=>l.answers.filter(a=>a.trim()).length;
+const str=(x,n)=>typeof x==='string'&&x.length<=n,has=(s,n)=>str(s,n)&&s.trim().length>0;
+function clean(x,n){
+ if(!x||x.layer!==n||!has(x.title,60)||!str(x.reflection||'',6000))throw Error('Check the layer number, title and reflection.');
+ const plan=x.plan||'',qs=x.questions||[];
+ if(!Array.isArray(qs)||qs.length>16||(!qs.length&&!has(plan,20000))||(qs.length&&plan)||qs.some(q=>!Array.isArray(q)||q.length!==3||!has(q[0],400)||!str(q[1],1000)||!str(q[2],1000)))throw Error('Use a list of questions with three text fields each, or a final plan.');
+ return {layer:n,title:x.title,reflection:x.reflection||'',questions:qs,plan}
+}
+function parseBackup(x){
+ if(!x||x.version!=='remember-1'||!Array.isArray(x.layers)||!Number.isInteger(x.at)||!x.layers[x.at])throw Error('This is not a 2027 journal backup.');
+ return {version:x.version,at:x.at,layers:x.layers.map((v,i)=>{
+ const l=clean(v,i+1),n=l.questions.length;
+ if(!Array.isArray(v.answers)||v.answers.length!==n||!v.answers.every(a=>str(a,12000))||!Array.isArray(v.hidden)||v.hidden.length!==n||!v.hidden.every(a=>typeof a==='boolean')||!Number.isInteger(v.pos)||v.pos<0||v.pos>=Math.max(1,n))throw Error('Incomplete answers in backup.');
+ return {...l,answers:v.answers,hidden:v.hidden,pos:v.pos,review:!!v.review}})}
+}
+try{known=localStorage.getItem(key);if(known)state=parseBackup(JSON.parse(known));else{localStorage.setItem(key,JSON.stringify(state));known=JSON.stringify(state)}}catch{stored=false;corrupt=!!known}
+function save(){
+ try{if(corrupt||localStorage.getItem(key)!==known)throw Error();const s=JSON.stringify(state);localStorage.setItem(key,s);known=s;stored=true}catch{stored=false}
+ const el=$('#saved');if(el)el.innerHTML=statusText();
+}
+function statusText(){return stored?icon('check')+'Saved in this browser':'<strong class="error">Unsaved · back up now</strong>'}
+function tell(msg){clearTimeout(tell.id);$('#toast').textContent=msg;tell.id=setTimeout(()=>$('#toast').textContent='',3500)}
+function dialog(title,body){
+ modal.innerHTML='<div class="line"><h2 id="dialogTitle">'+esc(title)+'</h2><button class="close" aria-label="Close">'+icon('close')+'</button></div>'+body;
+ $('.close').onclick=()=>modal.close();if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+modal.onclick=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}};
+function goto(i){current().pos=i;current().review=false;show()}
+function review(){current().review=true;show()}
+function show(move=true){
+ if(modal.open)modal.close();
+ const l=current(),i=l.pos,q=l.questions[i],n=l.questions.length;
+ if(move)save();
+ if(l.plan){app.innerHTML='<div class="caps">2027 · Your plan</div><h2 tabindex="-1">'+esc(l.title)+'</h2><p class="note">'+esc(l.reflection)+'</p><div class="plan">'+esc(l.plan)+'</div><button class="primary" id="planDownload">Save plan</button>';$('#planDownload').onclick=()=>download(l.title+'\n\n'+l.reflection+'\n\n'+l.plan,'My-2027-plan.txt')}
+ else if(l.review)showReview(l);
+ else{
+ app.innerHTML='<div class="line"><div class="layer"><span class="caps">Layer '+pad(l.layer)+'</span>'+esc(l.title)+'</div><div class="count">'+(i+1)+' of '+n+'</div></div>'+
+ '<div class="steps" aria-label="Questions">'+l.questions.map((a,k)=>'<button aria-label="Question '+(k+1)+(l.answers[k].trim()?', answered':'')+'" class="'+(i===k?'active':l.answers[k].trim()?'done':'')+'" '+(i===k?'aria-current="step"':'')+'></button>').join('')+'</div>'+
+ (l.reflection?'<details '+(i===0?'open':'')+'><summary>Your coach’s reflection</summary><div class="note">'+esc(l.reflection)+'</div></details>':'')+
+ '<h2 id="prompt" tabindex="-1">'+esc(q[0])+'</h2><p id="guide" class="lead">'+esc(q[1])+'</p>'+
+ '<div class="write"><textarea id="answer" rows="4" aria-labelledby="prompt" aria-describedby="guide" maxlength="12000" placeholder="Write whatever comes to mind…" autocomplete="off" spellcheck="false"></textarea>'+
+ '<div class="tools"><button id="nudge" aria-expanded="false" '+(!q[2]?'hidden':'')+'>'+icon('bulb')+'Help me think</button><button id="private" aria-pressed="'+l.hidden[i]+'">'+icon('lock')+'<span>'+(l.hidden[i]?'Kept out of copy':'Keep for myself')+'</span></button></div></div><div id="hint" class="hint" role="status"></div>'+
+ '<div class="line actions">'+(i?'<button class="quiet" id="prev">Back</button>':'<span class="status" id="saved">'+statusText()+'</span>')+'<div class="right"><button class="quiet" id="skip">Skip</button><button class="primary" id="next">'+(i===n-1?'Review layer':'Continue')+'</button></div></div>'+
+ (i?'<div class="line"><span class="status" id="saved">'+statusText()+'</span><button id="review" class="quiet">Review answers</button></div>':'');
+ const area=$('#answer');area.value=l.answers[i];
+ function size(){area.style.height='auto';area.style.height=(area.scrollHeight+1)+'px';$('#skip').hidden=!!area.value.trim();$('#next').disabled=!area.value.trim()&&i!==n-1}
+ size();area.oninput=()=>{l.answers[i]=area.value;size();save()};
+ $('#nudge').onclick=e=>{const btn=e.currentTarget,open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));$('#hint').textContent=open?'':q[2]};
+ $('#private').onclick=e=>{l.hidden[i]=!l.hidden[i];save();e.currentTarget.setAttribute('aria-pressed',String(l.hidden[i]));$('#private span').textContent=l.hidden[i]?'Kept out of copy':'Keep for myself';tell(l.hidden[i]?'Excluded from your coach copy. Still saved here.':'Included when you make a coach copy.')};
+ document.querySelectorAll('.steps button').forEach((b,k)=>b.onclick=()=>goto(k));
+ if(i){$('#prev').onclick=()=>goto(i-1);$('#review').onclick=review}
+ $('#skip').onclick=$('#next').onclick=()=>i===n-1?review():goto(i+1);
+ area.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')$('#next').click()};
+ }
+ if(move){window.scrollTo(0,0);$('main h2').focus({preventScroll:true})}
+}
+function showReview(l){
+ const next=state.layers[l.layer];
+ app.innerHTML='<div class="caps">Layer '+pad(l.layer)+' · '+filled(l)+' of '+l.questions.length+' answered</div><h2 tabindex="-1">What do you want to share?</h2><p class="lead">Choose the answers you want your coach to read. Nothing is sent automatically. You can come back to anything you skipped.</p>'+
+ '<div class="row"><button class="primary" id="preview">Preview coach copy</button><button class="outline" id="add">'+(next?'Open '+esc(next.title):'Import next layer')+'</button></div>'+
+ '<div class="list">'+l.questions.map((q,i)=>'<section class="item"><div class="line"><small>Question '+pad(i+1)+'</small><button data-edit="'+i+'">Edit</button></div><h3>'+esc(q[0])+'</h3><p>'+(l.answers[i].trim()?esc(l.answers[i]):'Skipped')+'</p>'+(l.answers[i].trim()?'<label><input type="checkbox" data-i="'+i+'" '+(!l.hidden[i]?'checked':'')+'>Include in coach copy</label>':'')+'</section>').join('')+'</div><div class="line"><button id="back">Back</button><button id="preview2" class="primary">Preview coach copy</button></div>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>goto(+b.dataset.edit));
+ document.querySelectorAll('[data-i]').forEach(b=>b.onchange=()=>{l.hidden[+b.dataset.i]=!b.checked;save()});
+ $('#back').onclick=()=>goto(l.pos);$('#preview').onclick=$('#preview2').onclick=()=>brief(l);$('#add').onclick=()=>next?openLayer(l.layer):importBox();
+}
+function brief(l){
+ const selected=l.questions.flatMap((q,i)=>l.answers[i].trim()&&!l.hidden[i]?[q[0]+'\n'+l.answers[i].trim()]:[]);
+ if(!selected.length){tell('Include at least one answer to make a coach copy.');return}
+ const packet='My 2027 coaching journal · Layer '+l.layer+' · '+l.title+'\n\n'+selected.join('\n\n')+'\n\nCoach, treat my shared answers as reflections. Connect them to our earlier layers. Tell me what you noticed and what you might have misunderstood. Ask only 3–6 fresh questions whose answers could change my choices. Include a real-life experiment, respect constraints, and let me correct your reading. When my priorities, trade-offs, relationships, limits and first actions are clear and another layer would not change the plan, give me a practical 2027 plan including a normal week, a difficult week and a review date. Return a downloadable JSON file for My journal → Import next layer. Use exactly {"layer":'+(l.layer+1)+',"title":"Short title","reflection":"Your reading","questions":[["Question","Context","Optional nudge"]]} or replace questions with "plan":"Plain text plan" at the end. Keep this private. Do not commit my answers or tailored layers to GitHub.';
+ dialog('Your coach copy','<p>Copy this text into our ChatGPT conversation. I’ll read it there and give you a file to import here. You can remove details below before copying.</p><textarea aria-label="Text to share" class="export" spellcheck="false"></textarea><div class="row"><button id="copy" class="primary">'+icon('copy')+'Copy for ChatGPT</button><button class="outline" id="txt">Save as text</button></div><p class="small" id="copied" role="status">Only the text shown above is included. Copies and downloaded files are plain text.</p>');
+ const area=$('.export');area.value=packet;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(area.value);$('#copied').textContent='Copied. Paste it into this chat, then import the reply through My journal.'}catch{area.focus();area.select();$('#copied').textContent='Text selected. Use your device’s Copy command.'}};$('#txt').onclick=()=>download(area.value,'2027-Layer-'+l.layer+'.txt')
+}
+function download(s,name){const url=URL.createObjectURL(new Blob([s],{type:name.endsWith('.json')?'application/json':'text/plain;charset=utf-8'})),a=document.createElement('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function openLayer(i){state.at=i;show()}
+function journal(){
+ dialog('My journal','<p class="small">'+(stored?'Saved in this browser only. Anyone with access to this browser profile may read it. Clearing site data erases it.':'Unable to save here. Download a backup before leaving or reloading.')+'</p><div class="list">'+state.layers.map((l,i)=>'<button class="item" data-layer="'+i+'"><span>'+(l.plan?'View plan':filled(l)+' / '+l.questions.length)+'</span><small>Layer '+pad(i+1)+'</small>'+esc(l.title)+'</button>').join('')+'</div><div class="row">'+(!current().plan?'<button id="see" class="primary">Review answers</button>':'')+'<button class="outline" id="import">Import next layer</button></div><div class="divider"></div><h3>Data &amp; backups</h3><p class="small">A backup includes all your layers and private answers as plain text. Keep it somewhere safe.</p><div class="row"><button class="outline" id="backup">Save backup</button><button id="restore">Restore backup</button></div><button class="danger" id="clear">Erase this journal</button>');
+ document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>openLayer(+b.dataset.layer));
+ if($('#see'))$('#see').onclick=review;$('#import').onclick=()=>importBox();$('#backup').onclick=()=>download(JSON.stringify(state,null,2),'2027-private-backup.json');$('#restore').onclick=()=>importBox(true);$('#clear').onclick=()=>{dialog('Erase this journal?','<p>All 2027 layers and answers in this browser will be removed. Your downloads and chat messages will stay where they are.</p><div class="row"><button class="outline" id="cancel">Cancel</button><button id="erase" class="danger">Erase all layers</button></div>');$('#cancel').onclick=journal;$('#erase').onclick=()=>{try{localStorage.removeItem(key);known=null;corrupt=false;state=fresh();show()}catch{tell('Storage is unavailable.')}}}
+}
+function importBox(restore=false){
+ const n=state.layers.length+1;
+ dialog(restore?'Restore a backup':'Import layer '+n,'<p>'+(restore?'Select your 2027 private backup. You’ll be asked before replacing the current journal.':'Choose the JSON reply from your coach or paste it below. Your earlier answers stay intact.')+'</p><input type="file" class="full" accept=".json,application/json,text/plain" aria-label="Choose JSON file"><textarea spellcheck="false" aria-label="Paste JSON" placeholder="Or paste JSON here"></textarea><p role="alert" id="err" class="error"></p><button id="read" class="primary">Preview</button><details><summary>What format works?</summary><p class="small" id="example"></p></details>');
+ $('#example').textContent=restore?'Use the file from My journal → Save backup.':'Example: '+JSON.stringify({layer:n,title:'Time together',reflection:'A question to test together.',questions:[['Who gets your next free evening?','Pick one evening this week.','What could you move?']]})+' — a final reply can replace questions with a plan string.';
+ const input=$('dialog input'),area=$('dialog textarea');
+ input.onchange=async()=>{try{if(!input.files.length)return;if(input.files[0].size>8000000)throw Error();area.value=await input.files[0].text();$('#err').textContent=''}catch{$('#err').textContent='Could not read this file. Choose a JSON file under 8 MB.'}};
+ $('#read').onclick=()=>{try{
+ const v=JSON.parse(area.value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')),data=restore?parseBackup(v):clean(v,n);
+ dialog(restore?'Replace this journal?':data.title,'<p>'+(restore?'Restore '+data.layers.length+' layer(s) and replace the journal in this browser?':esc(data.reflection))+'</p>'+(restore?'':'<p class="small">'+(data.plan?'Your 2027 plan':data.questions.length+(data.questions.length===1?' question':' questions'))+'</p>')+'<div class="row"><button class="primary" id="accept">'+(restore?'Replace journal':'Add to journal')+'</button><button id="cancel">Cancel</button></div>');
+ $('#cancel').onclick=journal;$('#accept').onclick=()=>{if(restore){state=data;corrupt=false;try{known=localStorage.getItem(key)}catch{}}else{state.layers.push(empty(data));state.at=n-1}show();if(!stored)tell('Storage unavailable. Save a backup before leaving.')};
+ }catch(e){$('#err').textContent=e instanceof SyntaxError?'That is not valid JSON. Paste the complete reply or choose the JSON file.':e.message}}
+}
+$('#journal').onclick=journal;$('#help').onclick=()=>dialog('How this works','<p>Start with one memory. A sentence is enough. Write in any language, skip a question or tap a progress mark to jump back.</p><h3>One layer at a time</h3><p>Allow about 15–25 minutes for these ten questions. Four layers is a starting estimate. Stop once another answer is unlikely to change your choices.</p><p>Choose <b>Review answers</b>, then <b>Preview coach copy</b>. Paste the text into your ChatGPT conversation. Bring the JSON reply back to <b>My journal → Import next layer</b>.</p><h3>What stays here</h3><p>GitHub hosts this public page. The journal stores answers locally in this browser without encryption. Anyone using this browser profile may see them. No answers are uploaded automatically.</p><p><b>Keep for myself</b> leaves an answer out of the coach copy. Backups include everything. Save one before clearing browser data or changing devices.</p>');
+window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&e.newValue!==known){stored=false;corrupt=true;dialog('Journal changed elsewhere','<p>To avoid overwriting another tab, saving has paused. Back up this version through My journal, then reload the page.</p>')}});
+show(false);
+if(!stored)dialog('Saving is paused','<p>This browser could not open the local journal. Use My journal to save a backup before you leave. If you have an earlier backup, restore it there.</p>');
+</script>
+</body></html>
