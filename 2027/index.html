@@ -27,12 +27,15 @@ main{width:min(720px,89%);margin:auto;padding:clamp(28px,5vh,55px) 0 35px} .line
 .qr{display:block;width:min(100%,310px);height:auto;position:static;z-index:auto;margin:0 auto;image-rendering:pixelated;border-radius:8px}.unlock{display:block;width:100%;background:white;border:1px solid #a8b8ae;padding:12px 4px;color:#153f39;font:600 clamp(1.04rem,4.5vw,1.45rem) monospace;letter-spacing:.055em;border-radius:9px;text-align:center;margin:7px auto 12px;text-transform:uppercase;user-select:all}fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 16px;min-width:0;overflow-wrap:anywhere}fieldset label{display:block;padding:8px;font-weight:bold;cursor:pointer}fieldset input{accent-color:var(--ink)}#sent{color:#426b5d}
 @media(max-width:395px){#sync,#journal{font-size:.8rem;padding:5px 8px}nav{gap:4px}.brand svg{width:22px}}
 .modes{margin-top:16px;display:flex;gap:3px;border:1px solid #cdd3c7;border-radius:16px;padding:3px}.modes button{flex:1;font-size:.92rem;line-height:1.2;padding:7px}.modes button[aria-pressed=true]{background:var(--deep);color:white}dialog h2,dialog li{overflow-wrap:anywhere}dialog li{margin:8px 0}dialog #err:empty{display:none}
-</style>
+#openPlan{font:600 .94rem/1.2 Arial,sans-serif;display:inline-flex;text-decoration:none;align-items:center;justify-content:center;min-height:42px;padding:7px 17px;background:#173e35;color:white;border-radius:30px;white-space:nowrap}
+@media(max-width:620px){#openPlan{font-size:.81rem;min-height:39px;padding:6px 10px}nav{gap:4px}#journal svg{display:none}}
+@media(max-width:410px){.brand svg{display:none}#journal,#sync,#openPlan{padding:6px;font-size:.77rem}.brand{font-size:1.12rem}}
+@media(max-width:335px){nav .brand{display:none}nav{justify-content:center}}</style>
 </head>
 <body>
 <header>
 <canvas id="mountains" aria-hidden="true"></canvas>
-<nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><button id="sync">Transfer</button><button id="journal"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>My journal</button><button id="help" class="circle" aria-label="How it works">?</button></nav>
+<nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><a id="openPlan" href="./plan.html">My plan</a><button id="sync">Transfer</button><button id="journal"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>My journal</button><button id="help" class="circle" aria-label="How it works">?</button></nav>
 <h1>A year to <i>remember</i></h1>
 </header>
 <main id="app"></main>
