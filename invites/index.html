@@ -239,6 +239,21 @@ dialog:has(#testChoices){width:min(94%,530px)}
  .testChoices{gap:5px}
  #testText{max-height:clamp(138px,25dvh,260px)}
 }
+.langPicker{display:flex;gap:3px;padding:3px;background:#f5eee8;border:1px solid var(--line);border-radius:12px}
+.langPicker button{flex:1;min-height:42px;padding:6px 12px;white-space:nowrap;color:#684d41;border-radius:8px}
+.langPicker button[aria-pressed=true]{background:var(--wine);color:white;box-shadow:0 1px 3px #61203420}
+.langPicker [lang=te]{font-size:1rem}
+dialog .langPicker{margin:12px 0}
+textarea[lang=te],#testText[lang=te],#sample[lang=te]{font-family:"Noto Sans Telugu","Kohinoor Telugu","Nirmala UI",sans-serif;line-height:1.8}
+textarea[lang=te],#testText[lang=te]{font-size:1.05rem}
+@media(max-width:800px){
+ .summary{flex-wrap:wrap;gap:8px}
+ #mainLanguage{flex:1 0 51%;min-width:0}
+ #mainLanguage button{padding-inline:5px}
+ .summary .grow{flex:1 0 calc(100% - 160px)}
+ #testInvite{width:auto;flex:1 0 auto;min-height:48px;padding-inline:8px}
+}
+@media(max-width:440px){#mainLanguage,#testInvite{flex-basis:100%}}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
@@ -282,6 +297,7 @@ $('decoration').innerHTML=['','right'].map(cls=>'<svg class="art '+cls+'" viewBo
 art();
 $('testInvite').innerHTML=icon('wa')+'Test invitation';$('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
 const seed='RIJbYWazr4/1MJFcaJuLZjqv/3R3/6HqId7AibNtjno27jSGyfTTyol9QT7opaQaxkdQGWr3ouk08f4VExzzyhXFqoXihoUdizmqvV8Vb8n/nCU9iYygZN+VjyKbpF0xBxeKhK5v/GrupkRec4f3NMEQAMaE03P0cgcCCW1kGYPB5PirNXzomXfph5aQF5ZWRnFVjJ2kgzX0vCMoWkjBVIHkMPaVbOOG7Tz6gXOrCITFdzFIbaI0VkfCuJ3MfWT9U3bWksNc0FKPwXu+tQn+qsaipXhjY98ylolttxwEMoeosdeIOW/fUe2zt5JJkqcUwu/5AnxHylr2x7nvGw3E02UY0Rd6ofUvhxdoyeSXlPlQXpGlam66i69LWW3wi539M8cndwknxeMZokMnRsHTr8KbV2He3jHqNor1w8MRoyTBww7kobscUAajb89nXJvZOwczbfJ23W9C6btt5yeijGXLk0oD3QfTJlZnlGsWBsXgCsGAWjl6pYCAuQKWumXmUq9Y3FcBwGoiNHxsjcRppwwGbaDNx1uEyKnXL6VOMOqILA==';
+const teBox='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';
 const settingsBox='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';
 const original='Dear {name},\n\nWe’re delighted to invite you and your family to our engagement ceremony. We would love to celebrate this special day with you and receive your blessings. 💐\n\nWith love,\nOur family';
 let key,base,link,names=[],records={},wire={},filter='All',device='',who='',busy=false,reading=false,epoch=0,notifyTimer,success=false,lastCheck=0;
@@ -387,8 +403,36 @@ function guest(id){
 const everyone=()=>guestIds().map(guest);
 const guests=()=>everyone().filter(g=>g.included);
 const date=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-const msg=()=>records['m'+person]||(eventId?(records.template||'Namaste {name}! 🙏\n\nPlease join us for '+eventTitle()+'.\n\nWith love,\n{sender}'):presets[person]);
-const textFor=g=>msg().replace(/\{(name|sender|function)\}/g,(_,k)=>({name:g.name,sender:who,function:eventTitle()})[k]);
+let language='en',telugu;
+const languagePref=()=>'language-'+eventId+'-'+person;
+const messageKey=(lang,i)=> (lang==='te'?'mt':'m')+i;
+const teDefault='నమస్కారం {name} గారు! 🙏\n\n*{function}* వేడుకకు మిమ్మల్ని, మీ కుటుంబ సభ్యులను సాదరంగా ఆహ్వానిస్తున్నాం. మీరంతా తప్పకుండా రావాలని కోరుకుంటున్నాం.\n\nప్రేమతో,\n{sender}';
+function templateFor(lang,i,data,id){
+ const saved=data[messageKey(lang,i)];
+ if(saved)return saved;
+ if(lang==='te')return id?(data.templatete||teDefault):telugu.messages[i];
+ return id?(data.template||'Namaste {name}! 🙏\n\nPlease join us for {function}.\n\nWith love,\n{sender}'):presets[i]
+}
+const msg=(lang=language)=>templateFor(lang,person,records,eventId);
+const textFor=(g,lang=language)=>msg(lang).replace(/\{(name|sender|function)\}/g,(_,k)=>({name:g.name,sender:lang==='te'?telugu.names[person]:who,function:eventTitle()})[k]);
+const langPicker=id=>'<div class="langPicker" role="group" aria-label="Message language" id="'+id+'"><button type="button" data-lang="en">English</button><button type="button" data-lang="te" lang="te">తెలుగు</button></div>';
+function bindLanguage(id,selected,chooseLanguage){
+ const group=$(id);
+ for(const b of group.querySelectorAll('button')){
+  b.setAttribute('aria-pressed',b.dataset.lang===selected);
+  b.onclick=()=>{if(!busy&&success&&b.dataset.lang!==selected)chooseLanguage(b.dataset.lang)}
+ }
+}
+function displayMessage(){
+ bindLanguage('mainLanguage',language,setLanguage);
+ $('messageTitle').textContent=who+'’s message';
+ $('sample').lang=language;$('sample').textContent=msg().replace(/\s+/g,' ');
+ showReviewStatus()
+}
+function setLanguage(lang){
+ language=lang;setPref(languagePref(),lang);displayMessage()
+}
+$('edit').insertAdjacentHTML('afterend',langPicker('mainLanguage'));
 // Counts are per invitation within one function. A missing response and
 // an explicit decline must stay distinct, including in exported data.
 const Count = {
@@ -562,7 +606,7 @@ $('people').onclick=e=>{
 $('me').onclick=choose;
 function resetView(){scope='';mode='active';filter='All';$('find').value=''}
 function openEvent(id){
- modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
+ modal.close();$('app').classList.add('loading');foodMode=false;foodFilter='all';bySender=false;member='';eventId=requested=id;language=getPref(languagePref())==='te'?'te':'en';epoch++;success=false;reading=false;wire=null;records={};ready=true;resetView();
  link=rootLink+(id?'.'+id:'');history.replaceState(null,'',link);
  $('eventName').textContent=titleOf(id);$('total').hidden=false;$('total').textContent='Checking shared status…';
  $('meters').innerHTML='';$('sample').textContent='';$('tabs').innerHTML='';$('scope').innerHTML='';
@@ -582,7 +626,7 @@ function render(){
  const personal=active.filter(g=>g.sent&&g.by===who).length,unassigned=active.filter(g=>!g.owner&&!g.sent).length;
  $('eventName').textContent=eventTitle();$('kicker').textContent='Family invitations';$('total').textContent=tally(active)+' invited  ·  '+(active.length-tally(active))+' pending';
  $('meters').innerHTML=meter('My assignments',mine,personal+' sent by me',who)+meter('Whole family',active,unassigned+' unassigned','');
- showReviewStatus();$('messageTitle').textContent=who+'’s message';$('sample').textContent=msg().replace(/\s+/g,' ');
+ displayMessage();
  $('scope').innerHTML=options(scope,true);$('scope').value=scope;
  $('excluded').textContent='Skipped '+skipped.length;$('bin').textContent='Deleted '+deleted.length;
  $('excluded').setAttribute('aria-pressed',mode==='skipped');$('bin').setAttribute('aria-pressed',mode==='bin');
@@ -663,7 +707,7 @@ $('add').onclick=()=>details();
 const testPhones=new Map();
 const testRecipients=()=>family.map((_,index)=>index).filter(index=>index!==person);
 const testContext=()=>JSON.stringify([eventId,eventTitle(),person,who,msg()]);
-const reviewSlot=()=>'reviewed-'+eventId+'-'+person;
+const reviewSlot=()=>'reviewed-'+eventId+'-'+person+(language==='te'?'-te':'');
 async function reviewId(context){
  const digest=await crypto.subtle.digest('SHA-256',enc.encode(context));
  return btoa(String.fromCharCode(...new Uint8Array(digest)))
@@ -671,7 +715,7 @@ async function reviewId(context){
 async function showReviewStatus(){
  const context=testContext(),slot=reviewSlot();
  $('reviewed').hidden=true;
- if(getPref(slot)&&getPref(slot)===await reviewId(context)&&context===testContext())$('reviewed').hidden=false;
+ if(getPref(slot)&&getPref(slot)===await reviewId(context)&&slot===reviewSlot()&&context===testContext())$('reviewed').hidden=false;
 }
 function previewFamily(initial){
  const recipients=testRecipients();
@@ -679,6 +723,7 @@ function previewFamily(initial){
  const version=testContext();
  show('Test invitation',
    '<p class="fromLine">From <b>'+esc(who)+'</b> · '+esc(eventTitle())+'</p>'+
+   langPicker('testLanguage')+
    '<div class="testChoices" id="testChoices" role="group" aria-label="Test recipient">'+recipients.map(i=>'<button data-recipient="'+i+'">'+initials(i)+'<span>'+esc(family[i][0])+'</span></button>').join('')+'</div>'+
    '<div class="testHeading"><strong>Message preview</strong><button class="ghost" id="testEdit">'+icon('edit')+'Edit</button></div>'+
    '<div id="testText" class="preview" tabindex="0" aria-label="WhatsApp message preview"></div>'+
@@ -686,6 +731,8 @@ function previewFamily(initial){
    '<p id="testHint"></p><a class="wa" id="testOpen" target="_blank" rel="noopener noreferrer">'+icon('wa')+'Open WhatsApp</a>'+
    '<small class="testNote">Tests leave guest status, attendance and plate counts unchanged.</small>'+
    button('testDone',icon('check')+'Looks good · back to guests','wide outline'));
+ bindLanguage('testLanguage',language,lang=>{setLanguage(lang);previewFamily(selected)});
+ $('testText').lang=language;
  const preview=$('testText'),phone=$('testPhone'),launch=$('testOpen');
  function current(){
   if(testContext()===version)return true;
@@ -734,14 +781,15 @@ $('testInvite').onclick=()=>{if(success&&!busy)previewFamily()};
 $('edit').onclick=()=>editMessage();
 function editMessage(returnTo){
  let before=msg();
- show('Edit message','<p>For <b>'+esc(who)+'</b> · '+esc(eventTitle())+'. Other senders keep their own messages. Use {name} for a guest, {sender} for yourself or {function} for the occasion.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="10">'+esc(before)+'</textarea></label>'+button('save','Save my message')+(!eventId?button('preset','Load original invitation','wide ghost'):'')+(!eventId&&records.msg?button('legacy','Load previous shared message','wide ghost'):''));
+ show(language==='te'?'Edit Telugu message':'Edit English message','<p>For <b>'+esc(who)+'</b> · '+esc(eventTitle())+'. Only this language changes for this sender. Use {name} for a guest, {sender} for yourself or {function} for the occasion.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="10">'+esc(before)+'</textarea></label>'+button('save','Save my message')+(!eventId?button('preset','Load original invitation','wide ghost'):'')+(language==='en'&&!eventId&&records.msg?button('legacy','Load previous shared message','wide ghost'):''));
  if(Number.isInteger(returnTo)){$('save').textContent='Save and test again';modal.querySelector('.close').onclick=()=>{if(!busy)previewFamily(returnTo)}}
+ $('message').lang=language;
  if($('legacy'))$('legacy').onclick=()=>$('message').value=records.msg;
- if($('preset'))$('preset').onclick=()=>$('message').value=presets[person];
+ if($('preset'))$('preset').onclick=()=>$('message').value=templateFor(language,person,{},'');
  $('save').onclick=()=>{
   const value=$('message').value.trim();if(!value){$('err').textContent='Enter your message.';return}
   run(async()=>{if(before!==msg()){before=msg();$('err').textContent='This message changed elsewhere. Close to review or save again to replace it.';return}
-  await save({['m'+person]:value});if(Number.isInteger(returnTo)){previewFamily(returnTo);return}modal.close();notify('Message updated for '+who)})
+  await save({[messageKey(language,person)]:value});if(Number.isInteger(returnTo)){previewFamily(returnTo);return}modal.close();notify('Message updated for '+who)})
  }
 };
 $('events').onclick=()=>{
@@ -752,17 +800,17 @@ $('events').onclick=()=>{
 };
 function createEvent(){
  if(!success)return;
- show('New function','<label class="field">Function name<input id="occasion" maxlength="55" placeholder="Wedding, reception, birthday…"></label><label class="field">Start with<select id="source"><option value="all">All guests in the guest book</option><option value="copy">Guests from '+esc(eventTitle())+'</option><option value="none">No guests · choose individually</option></select></label><label class="tick"><input type="checkbox" id="carry">Copy assignments from '+esc(eventTitle())+'</label><label class="field">Starting message for all four senders<textarea id="template" maxlength="2400">Namaste {name}! 🙏\n\nPlease join us for {function}. We would love to celebrate with you!\n\nWith love,\n{sender}</textarea></label><p>Each sender can edit their own copy. Everyone starts as pending.</p>'+button('make','Create function'));
+ show('New function','<label class="field">Function name<input id="occasion" maxlength="55" placeholder="Wedding, reception, birthday…"></label><label class="field">Start with<select id="source"><option value="all">All guests in the guest book</option><option value="copy">Guests from '+esc(eventTitle())+'</option><option value="none">No guests · choose individually</option></select></label><label class="tick"><input type="checkbox" id="carry">Copy assignments from '+esc(eventTitle())+'</label><label class="field">English message for all four senders<textarea id="template" maxlength="2400">Namaste {name}! 🙏\n\nPlease join us for {function}. We would love to celebrate with you!\n\nWith love,\n{sender}</textarea></label><label class="field">Telugu message for all four senders<textarea id="templateTe" lang="te" maxlength="2400">'+esc(teDefault)+'</textarea></label><p>Each sender can edit both versions separately. Everyone starts as pending.</p>'+button('make','Create function'));
  $('source').onchange=()=>{$('carry').disabled=$('source').value==='none'};
  $('make').onclick=()=>{
-  const title=$('occasion').value.trim(),template=$('template').value.trim(),source=$('source').value,carry=$('carry').checked;
+  const title=$('occasion').value.trim(),template=$('template').value.trim(),templatete=$('templateTe').value.trim()||teDefault,source=$('source').value,carry=$('carry').checked;
   if(!title||!template){$('err').textContent='Enter a function name and a message.';return}
   run(async()=>{
    if(entries().some(k=>titleOf(k).toLowerCase()===title.toLowerCase())){$('err').textContent='A function with that name already exists.';return}
    const id=Date.now().toString(36)+crypto.randomUUID().slice(0,8);
    const selected=everyone().filter(g=>!g.deleted&&(source==='all'||source==='copy'&&g.included));
    const team=carry?Object.fromEntries(selected.filter(g=>g.owner&&g.included).map(g=>[g.id,g.owner])):{};
-   await write({template,roster:selected.map(g=>g.id),team},id,'POST');
+   await write({template,templatete,roster:selected.map(g=>g.id),team},id,'POST');
    await save({['e'+id]:{title}},true);
    return id
   }).then(id=>{if(id)openEvent(id)})
@@ -783,7 +831,7 @@ $('backup').onclick=()=>{
     const s=data['s'+id]||{};
     return {id,name,attendance:Count.read(data['r'+id]),included:!deleted&&(data['i'+id]??(initial||origin===eid)),assignedTo:data['a'+id]??data.team?.[id]??(s.sent&&family.some(p=>p[0]===s.by)?s.by:''),invited:!!s.sent,by:s.sent?s.by:'',time:s.sent?new Date(s.at).toISOString():null}
    });
-   functions.push({title:titleOf(eid),mealPlan:Count.plan(Count.totals(people.map(g=>({...g,sent:g.invited,rsvp:g.attendance}))),data.meal),messages:Object.fromEntries(family.map(([name],i)=>[name,data['m'+i]||(eid?data.template:presets[i])])),people})
+   functions.push({title:titleOf(eid),mealPlan:Count.plan(Count.totals(people.map(g=>({...g,sent:g.invited,rsvp:g.attendance}))),data.meal),messages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('en',i,data,eid)])),teluguMessages:Object.fromEntries(family.map(([name],i)=>[name,templateFor('te',i,data,eid)])),people})
   }
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),directory,functions},null,2)],{type:'application/json'}));
   a.download='Aahvanam-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);modal.close()
@@ -808,14 +856,23 @@ setPref(pendingKey(),'');modal.close();notify(g.name+(undo?' moved to pending':'
 }
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 function compose(id){
- const g=guest(id),before=textFor(g);
- show('Invite '+g.name,'<p>Sending as <b>'+esc(who)+'</b>.'+(g.owner&&g.owner!==who?' Assigned to '+esc(g.owner)+'.':'')+(g.phone?' WhatsApp will open for +'+esc(g.phone)+'.':' Choose <b>'+esc(g.name)+'</b> in WhatsApp.')+' Return here after sending.</p><label class="field">Message for this guest only<textarea rows="9" maxlength="4200" id="draft">'+esc(before)+'</textarea></label><a id="launch" class="wa" rel="noopener noreferrer" target="_blank">'+icon('wa')+'Open WhatsApp</a>'+button('cancel','Release guest','wide ghost'));
+ const g=guest(id),drafts={},originals={};
+ let draftLang=language;
+ show('Invite '+g.name,'<p>Sending as <b>'+esc(who)+'</b>.'+(g.owner&&g.owner!==who?' Assigned to '+esc(g.owner)+'.':'')+(g.phone?' WhatsApp will open for +'+esc(g.phone)+'.':' Choose <b>'+esc(g.name)+'</b> in WhatsApp.')+' Return here after sending.</p>'+langPicker('guestLanguage')+'<label class="field">Message for this guest only<textarea rows="9" maxlength="4200" id="draft"></textarea></label><a id="launch" class="wa" rel="noopener noreferrer" target="_blank">'+icon('wa')+'Open WhatsApp</a>'+button('cancel','Release guest','wide ghost'));
  const update=()=>{$('launch').href='https://wa.me/'+g.phone+'?text='+encodeURIComponent($('draft').value.trim())};
- $('draft').oninput=update;update();
+ const draft=$('draft');
+ function chooseDraft(lang){
+  draftLang=lang;
+  if(!(lang in drafts))drafts[lang]=originals[lang]=textFor(g,lang);
+  draft.lang=lang;draft.value=drafts[lang];update();
+  bindLanguage('guestLanguage',lang,chooseDraft)
+ }
+ draft.oninput=()=>{drafts[draftLang]=draft.value;update()};
+ chooseDraft(draftLang);
  $('launch').onclick=e=>{
   const latest=guest(id);
   if(!$('draft').value.trim()){e.preventDefault();$('err').textContent='Enter a message.';return}
-  if(!latest.included||!latest.lock||latest.phone!==g.phone||latest.other||latest.sent||textFor(latest)!==before){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
+  if(!latest.included||!latest.lock||latest.phone!==g.phone||latest.other||latest.sent||textFor(latest,draftLang)!==originals[draftLang]){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
   setPref(pendingKey(),id);setTimeout(()=>afterSend(id),100)
  };
  $('cancel').onclick=()=>release(id);modal.querySelector('.close').onclick=()=>release(id)
@@ -858,6 +915,7 @@ async function boot(value){
   key=await crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
   names=await openBox('seed',seed);
   const settings=await openBox('family',settingsBox);
+  telugu=await openBox('telugu',teBox);
   family=settings.family;presets=settings.messages.map(m=>m.replace('{when}',settings.when));
   const room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
   base='https://mantledb.sh/v2/aah-'+room+'/book';
