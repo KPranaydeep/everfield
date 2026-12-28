@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf4">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mantledb.sh; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Aahvanam · Engagement invitations</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#392922;--wine:#862f43;--line:#e9dfd6;--muted:#776961;--green:#116b4f;--paper:#fffcf8;--serif:Georgia,'Times New Roman',serif}
+body{color:var(--ink);margin:0;background:var(--paper);font:16px/1.45 system-ui,-apple-system,sans-serif}
+button,input,textarea,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none;background:transparent;border:1px solid transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.9rem;font-weight:600;min-height:42px;padding:8px 15px;transition:background .15s,border-color .15s}
+button:hover,a:hover{background:#f8ede7}button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:3px solid #cf885d;outline-offset:2px}
+input,textarea{display:block;width:100%;background:white;border:1px solid #decec2;border-radius:10px;padding:12px}
+textarea{resize:vertical;min-height:165px}input::placeholder{color:#86786e}
+[hidden]{display:none!important}
+svg{flex:none;vertical-align:middle}.icon{width:19px;height:19px;display:inline-block;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.8}
+.wrap{width:min(94%,970px);margin:auto}
+header{background:#fffcf8;border-bottom:1px solid var(--line)}
+nav,.row,.bar,.summary,.controls,.quick,.who,.actions,.identity{display:flex;align-items:center;gap:12px}
+nav,.bar,.summary,.controls,.row{justify-content:space-between}
+nav{min-height:74px}
+.brand{color:var(--wine);font:600 1.65rem var(--serif);letter-spacing:-.8px;display:flex;align-items:center;gap:10px}
+.primary{background:var(--wine);color:white}.primary:hover{background:#6c2032}
+.outline{border-color:#dbcac1;background:white;color:var(--wine)}
+.ghost{color:var(--wine);padding-inline:9px}
+.hero{background:linear-gradient(100deg,#fce9d9,#fff5e9 45%,#fff5e9 55%,#fce9d9);position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #f1dfca;text-align:center;padding:32px 0 33px}
+.art{position:absolute;top:-2px;left:0;width:min(32%,465px);z-index:-1;height:auto}
+.right{left:auto;right:0;transform:scaleX(-1)}
+.kicker{font-size:.76rem;font-weight:700;letter-spacing:3.2px;color:#945024;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}
+.kicker:before,.kicker:after{content:"";width:26px;height:1px;background:#ca8f56}
+h1,h2{font-family:var(--serif);font-weight:500;color:#692538;margin:0;line-height:1.13;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,4vw,3.45rem);margin:6px auto 14px}
+h2{font-size:1.95rem}
+#total{font-size:.95rem;color:#715447}#total b{color:var(--wine)}
+progress{appearance:none;display:block;width:min(295px,65%);margin:10px auto 0;height:6px;border:0;border-radius:20px;background:#edddcc;overflow:hidden}
+progress::-webkit-progress-bar{background:#edddcc}progress::-webkit-progress-value{background:var(--wine);border-radius:20px}progress::-moz-progress-bar{background:var(--wine)}
+main{padding:26px 0 56px}
+.summary{background:#fff;border:1px solid #e7d8cc;box-shadow:0 3px 9px #633b2406;border-radius:16px;padding:18px 20px;gap:16px}
+.letter{background:#f9ede6;color:#973c4f;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;flex:none}.letter .icon{width:25px;height:25px;stroke-width:1.6}
+.grow{flex:1;min-width:0}.title{font-weight:650;font-size:1rem}
+#sample{color:#746359;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.93rem;margin-top:3px}
+.controls{margin:26px 0 16px}
+.search{position:relative;flex:1;max-width:350px}.search .icon{position:absolute;left:14px;top:14px;color:#917a6f}
+.search input{padding-left:42px;height:46px}
+.tabs{display:flex;gap:3px;align-items:center}
+.tabs button{color:#76655b;padding:8px 12px;border-radius:25px;gap:6px}
+.tabs [aria-pressed=true]{color:var(--wine);background:#f7e7e7}
+.tabs span{font-size:.82rem;opacity:.88}
+#list{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.row{min-height:80px;padding:13px 20px;gap:16px}
+.row+.row{border-top:1px solid #f1e9e1}
+.who{flex:1;min-width:0;justify-content:flex-start;text-align:left;font-size:1rem;padding:0;border:0;gap:14px;overflow-wrap:anywhere}
+.who:hover{background:transparent;color:var(--wine);text-decoration:underline}
+.avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f8e4e6;color:#8b3a50;font:600 1.03rem var(--serif)}
+.row:nth-child(4n+2) .avatar{background:#fcf0d7;color:#895516}
+.row:nth-child(4n+3) .avatar{background:#dfefe9;color:#28654e}
+.row:nth-child(4n+4) .avatar{background:#ede8f6;color:#665089}
+.state{color:#895719;font-weight:500;font-size:.85rem;width:22%;line-height:1.4;overflow-wrap:anywhere}
+.state span{display:inline-flex;align-items:center;gap:6px}
+.state span:before{content:"";width:7px;height:7px;border-radius:50%;background:#dd983b}
+.done{color:var(--green)}.done span:before{background:#29986e}.active{color:#78408f}.active span:before{background:#965bb0}
+small{display:block;font-size:.8rem;color:var(--muted);font-weight:400;margin-top:2px;overflow-wrap:anywhere}
+.wa{background:#137553;color:white}.wa:hover{background:#0a5b40}.wa .icon{width:20px;height:20px}
+.mark{border:1px solid #dfd6cf;color:#554842;min-width:154px}
+.mark .icon{color:#84746b}
+.actions{gap:10px}.bar{margin-top:14px;flex-wrap:wrap}
+#sync{font-size:.84rem;color:var(--green);padding-left:3px}#sync.problem,.error{color:#a03435}.bar .ghost{font-size:.85rem}
+.empty{text-align:center;padding:52px 14px;color:var(--muted)}
+dialog,.panel{border:1px solid var(--line);border-radius:21px;background:var(--paper);color:var(--ink);width:min(94%,465px);max-height:94dvh;box-shadow:0 16px 68px #46200b21;padding:28px;overflow:auto}
+dialog::backdrop{background:#31202266;backdrop-filter:blur(3px)}
+.panel{margin:32px auto;box-shadow:0 5px 22px #602a0e08}
+p,.hint{color:#756359;font-size:.95rem;line-height:1.55}
+label.field{display:block;font-size:.9rem;font-weight:600;margin:16px 0}
+.field input,.field textarea{margin-top:7px;font-weight:400}
+.close{padding:0;min-width:39px;min-height:39px;position:absolute;right:13px;top:13px;color:var(--muted)}
+dialog h2{padding-right:18px}
+dialog .primary,dialog .wa,.panel .primary,.wide{width:100%;min-height:48px}
+.preview{font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0;padding:16px;border:1px solid #e4d7ca;background:white;border-radius:12px;max-height:37dvh;overflow:auto}
+.error{font-size:.9rem;margin:10px 0}
+#toast{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:white;background:#442632;box-shadow:0 5px 20px #331b2033;border-radius:12px;padding:13px 20px;width:max-content;max-width:92%;z-index:9;font-size:.94rem}
+#alert{background:#fff0db;padding:12px 16px;border-radius:12px;margin-bottom:15px;font-size:.94rem;color:#7b4317}
+@media(max-width:850px){
+.wrap{width:94%}.controls{flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:start}.search{max-width:none}.art{width:30%}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px}
+.who{grid-column:1;grid-row:1}.state{grid-column:1;grid-row:2;width:auto;padding-left:56px;margin-top:-10px}
+.actions{grid-column:2;grid-row:1/3}
+}
+@media(max-width:650px){
+.wrap{width:92%}nav{min-height:62px}.brand{font-size:1.33rem;gap:5px}.brand svg{width:30px}
+.identity{gap:3px}.identity button{font-size:.85rem;padding:7px 11px}.identity #me span{display:none}
+.hero{padding:26px 0 22px}.art{width:36%}.kicker{font-size:.67rem;letter-spacing:2px}.kicker:before,.kicker:after{width:12px}
+h1{font-size:2.35rem;margin:6px auto 11px}#total{font-size:.9rem}
+main{padding-top:18px}.summary{padding:13px 11px;gap:10px;border-radius:13px}.letter{height:37px;width:37px}.letter .icon{width:21px;height:21px}
+.title{font-size:.94rem}.summary button{padding:7px 9px}.summary .long{display:none}#sample{font-size:.86rem}
+.controls{margin:17px 0 11px;gap:11px 8px}.controls>.primary{padding:8px 11px;height:46px;font-size:.86rem;gap:5px}.tabs{justify-content:space-between}
+.tabs button{padding:8px 10px;font-size:.88rem;gap:5px}
+.row{grid-template-columns:minmax(0,1fr) auto;gap:12px 8px;padding:14px}
+.who{gap:10px;min-height:38px}.avatar{width:37px;height:37px}
+.state{grid-column:2;grid-row:1;margin:0;padding:0;text-align:right;max-width:132px}
+.actions{grid-column:1/3;grid-row:2;gap:9px}.actions>*{flex:1;padding:8px 4px;min-width:0;font-size:.88rem;gap:6px;min-height:44px}
+dialog,.panel{padding:24px 19px}dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){.identity button{padding:7px}.tabs button,.actions>*{font-size:.8rem;gap:4px}.tabs button{padding:6px}.letter{display:none}.art{width:31%}.brand{font-size:1.16rem}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="39" height="39" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#932d46" stroke-width="1.8" fill="#fff6ec" stroke-linejoin="round"><path d="M24 39Q5 39 2 21Q16 21 24 36Q31 21 46 21Q43 39 24 39Z"/><path d="M24 38Q6 31 10 11Q24 16 24 35Q24 16 38 11Q42 31 24 38Z"/><path fill="#f5c3ac" d="M24 37Q9 21 24 4Q39 21 24 37Z"/></g><circle cx="24" cy="22" r="3" fill="#9b3446"/></svg>Aahvanam</div><div id="identity" class="identity" hidden><button id="me" class="ghost" title="Your name" aria-label="Your name"></button><button class="outline" id="share"></button></div></nav></header>
+<div class="hero"><div id="decoration" aria-hidden="true"></div><div class="kicker">Engagement</div><h1>Guest list</h1>
+<div id="total">Invitation tracker</div><progress id="progress" value="0" max="35" hidden></progress></div>
+<div class="panel" id="gate"><h2>Open the guest list</h2><p>Use the full link from your family, or paste the link or access code below.</p><form id="enter"><input type="password" aria-label="Family link or access code" autocomplete="off" id="code" placeholder="Family link or access code" required><div class="error" role="alert" id="gateError"></div><button class="primary">Open list</button></form></div>
+<main class="wrap" id="app" hidden>
+<div id="alert" hidden></div>
+<section class="summary"><div class="letter" id="letter"></div><div class="grow"><div class="title">Invitation message</div><div id="sample"></div></div><button id="edit" class="ghost" aria-label="Edit invitation message"></button></section>
+<div class="controls"><div class="search"><input type="search" id="find" aria-label="Search guests" placeholder="Search guests"></div><div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div><button class="primary" id="add"></button></div>
+<section id="list" aria-label="Guests"></section>
+<div class="bar"><button id="sync" title="Refresh shared status"></button><button id="export" class="ghost">Download list</button></div>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Please enable JavaScript to load the shared guest list.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), enc=new TextEncoder(),dec=new TextDecoder();
+const paths={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/>',share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6-4M9 13l6 4"/>',mail:'<rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 7 9 7 9-7"/>',edit:'<path d="m4 16-1 5 5-1L21 7q1-1 0-2l-2-2q-1-1-2 0ZM14 6l4 4"/>',plus:'<path d="M5 12h14M12 5v14"/>',check:'<path d="m5 12 4 4 10-10"/>',undo:'<path d="M4 10h11a6 6 0 010 12M9 5l-5 5 5 5"/>',close:'<path d="M6 6l12 12M6 18 18 6"/>',search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',sync:'<path d="M20 7a9 9 0 10.5 9M20 3v5h-5"/>',wa:'<path d="M3.8 17a10 10 0 1 1 3.5 3.7L2 22z"/><path stroke="none" fill="currentColor" d="M8 6.6q1-.4 1.5.5l1 2.3q.2.6-.9 1.6-.4.4.2 1.2a8 8 0 003.4 2.8q.5.2.9-.3l1-1.2q.3-.3.8-.1l2.2 1.1q.6.3.2 1.5-.9 2.6-4.6 1.6-4.5-1.5-7-6-1.6-3.1 1.3-5z"/>'}
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="icon">'+paths[n]+'</svg>';
+function art(){
+let flowers='',strands='';
+for(let i=0;i<12;i++)flowers+='<ellipse rx="4.3" ry="8" cy="-6" transform="rotate('+i*30+')" fill="currentColor" stroke="#b44819" stroke-width=".45"/>';
+const flower=(x,y,k,c)=>'<g transform="translate('+x+' '+y+') scale('+k+')" color="'+c+'">'+flowers+'<circle r="6" fill="#f6a51d" stroke="#ac4315"/><circle r="3" fill="#c95a13"/></g>';
+for(let i=0;i<9;i++){
+const x=14+i*43,y=[138,101,122,70,87,44,52,16,4][i]
+strands+='<path d="M'+x+' 0v'+y+'" stroke="#c69753" stroke-width="1.4"/>';
+for(let j=7;j<y-5;j+=10)strands+='<circle cx="'+x+'" cy="'+j+'" r="2.7" fill="#dfa943"/>';
+strands+=flower(x,y,.88,i%2?'#ed8620':'#d65832')+flower(x,y+19,.82,'#ffbb2d')+'<path d="M'+x+' '+(y+29)+'q-12 17 0 29q12-12 0-29" fill="#78894a"/>';
+}
+for(let i=0;i<25;i++)strands+=flower(i*15,4+23*Math.sin(i/24*Math.PI*2)-i*1.1,.84,['#f5a21f','#e26b20','#dc563b'][i%3])
+$('decoration').innerHTML=['','right'].map(cls=>'<svg class="art '+cls+'" viewBox="0 0 420 210">'+strands+'</svg>').join('')
+}
+art();
+$('letter').innerHTML=icon('mail');$('edit').innerHTML=icon('edit')+'Edit';$('add').innerHTML=icon('plus')+'Add guest';$('share').innerHTML=icon('share')+'Share list';$('find').insertAdjacentHTML('beforebegin',icon('search'));
+const seed='RIJbYWazr4/1MJFcaJuLZjqv/3R3/6HqId7AibNtjno27jSGyfTTyol9QT7opaQaxkdQGWr3ouk08f4VExzzyhXFqoXihoUdizmqvV8Vb8n/nCU9iYygZN+VjyKbpF0xBxeKhK5v/GrupkRec4f3NMEQAMaE03P0cgcCCW1kGYPB5PirNXzomXfph5aQF5ZWRnFVjJ2kgzX0vCMoWkjBVIHkMPaVbOOG7Tz6gXOrCITFdzFIbaI0VkfCuJ3MfWT9U3bWksNc0FKPwXu+tQn+qsaipXhjY98ylolttxwEMoeosdeIOW/fUe2zt5JJkqcUwu/5AnxHylr2x7nvGw3E02UY0Rd6ofUvhxdoyeSXlPlQXpGlam66i69LWW3wi539M8cndwknxeMZokMnRsHTr8KbV2He3jHqNor1w8MRoyTBww7kobscUAajb89nXJvZOwczbfJ23W9C6btt5yeijGXLk0oD3QfTJlZnlGsWBsXgCsGAWjl6pYCAuQKWumXmUq9Y3FcBwGoiNHxsjcRppwwGbaDNx1uEyKnXL6VOMOqILA==';
+const original='Dear {name},\n\nWe’re delighted to invite you and your family to our engagement ceremony. We would love to celebrate this special day with you and receive your blessings. 💐\n\nWith love,\nOur family';
+let key,base,link,names=[],records={},wire={},filter='All',device='',who='',busy=false,reading=false,epoch=0,notifyTimer,success=false,lastCheck=0;
+const modal=$('modal');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+async function openBox(field,box){
+const b=bytes(box);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(field)},key,b.slice(12))))
+}
+async function seal(field,obj){
+const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(field)},key,enc.encode(JSON.stringify(obj)));
+return btoa(String.fromCharCode(...iv,...new Uint8Array(data)))
+}
+function getPref(k){try{return localStorage.getItem('aahvanam1-'+k)||''}catch{return ''}}
+function setPref(k,v){try{localStorage.setItem('aahvanam1-'+k,v)}catch{}}
+function notify(s){clearTimeout(notifyTimer);$('toast').textContent=s;$('toast').hidden=false;notifyTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function setSync(msg,failed=false){
+$('sync').innerHTML=icon('sync')+esc(msg);$('sync').classList.toggle('problem',failed);$('alert').hidden=!failed;
+if(!success&&failed){$('list').innerHTML='<div class="empty">Tap the notice above to reload the list.</div>';$('total').textContent='Status unavailable';$('progress').hidden=true}
+$('alert').textContent='Couldn’t sync. The list may be out of date. Check your connection and tap here to retry.'
+}
+$('alert').onclick=()=>refresh();
+async function api(method='GET',obj){
+const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+try{
+const r=await fetch(base,{method,signal:ctrl.signal,cache:'no-store',referrerPolicy:'no-referrer',...(obj?{headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})});
+if(r.status===404&&method==='GET')return null;
+if(!r.ok)throw Error('Sync failed ('+r.status+'). Please retry.');
+return await r.json()
+}finally{clearTimeout(timer)}
+}
+async function loadData(ticket){
+let data=await api();
+if(ticket!==epoch)return;
+if(!data){
+if(success||getPref('seen-'+base))throw Error('Shared data unavailable.');
+// Only create an empty container. Never send the guest list in plaintext.
+await api('POST',{starts:1});
+data=await api();
+}
+if(!data||typeof data.starts!=='number')throw Error('Shared data unavailable.');
+const next={};
+await Promise.all(Object.keys(data).filter(k=>/^(msg|[nsl][a-z0-9]+)$/.test(k)&&k!=='starts').map(async k=>{
+next[k]=wire[k]===data[k]?records[k]:await openBox(k,data[k])
+}));
+if(ticket!==epoch)return;
+const changed=JSON.stringify(wire)!==JSON.stringify(data);
+wire=data;records=next;success=true;lastCheck=Date.now();setPref('seen-'+base,'1');
+if(changed)render();setSync('Synced')
+}
+async function refresh(){
+if(!base||busy||reading)return;reading=true;const t=epoch;
+try{await loadData(t)}catch{if(t===epoch)setSync('Retry sync',true)}finally{reading=false}
+}
+async function save(changes){
+const patch={};
+for(const [k,v] of Object.entries(changes))patch[k]=await seal(k,v);
+const result=await api('PATCH',patch);
+if(!result.success)throw Error('Change not confirmed.');
+Object.assign(records,changes);Object.assign(wire,patch);
+render();setSync('Synced')
+}
+async function run(fn){
+if(busy)return;busy=true;const ticket=++epoch;
+if($('err'))$('err').textContent='';
+document.querySelectorAll('dialog button:not(.close),#list button').forEach(b=>b.disabled=true);
+setSync('Syncing…');
+try{await loadData(ticket);await fn()}
+catch(e){setSync('Retry sync',true);const t='Couldn’t confirm the change. Check the shared list before trying again.';if(modal.open)$('err').textContent=t;else notify(t)}
+finally{busy=false;document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false)}
+}
+const msg=()=>records.msg||original;
+const textFor=g=>msg().replaceAll('{name}',()=>g.name);
+const status=id=>records['s'+id]||{};
+function guest(id){
+const name=(records['n'+id]||{}).name||names[Number(id)],phone=(records['n'+id]||{}).phone||'';
+const s=status(id),l=records['l'+id],lock=!s.sent&&l?.until>Date.now()?l:null;
+return {id,name,phone,...s,lock,other:lock&&lock.device!==device}
+}
+const guests=()=>names.map((_,i)=>guest(String(i))).concat(Object.keys(records).filter(k=>k.startsWith('nx')).sort().map(k=>guest(k.slice(1))));
+const date=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function render(){
+const all=guests(),count=all.filter(g=>g.sent).length;
+$('me').innerHTML=icon('user')+'<span>'+esc(who||'Your name')+'</span>';
+$('total').innerHTML='<b>'+count+' of '+all.length+' invited</b> &nbsp; · &nbsp; '+(all.length-count)+' pending';
+$('progress').hidden=false;$('progress').max=all.length;$('progress').value=count;
+$('sample').textContent=msg().replace(/\s+/g,' ');
+$('tabs').innerHTML=['All','Pending','Invited'].map((k,i)=>'<button aria-pressed="'+(k===filter)+'" data-filter="'+k+'">'+k+' <span>'+[all.length,all.length-count,count][i]+'</span></button>').join('');
+const query=$('find').value.trim().toLowerCase();
+const shown=all.filter(g=>(filter==='All'||(filter==='Invited')===!!g.sent)&&(g.name.toLowerCase().includes(query)||g.phone.includes(query)));
+$('list').innerHTML=shown.map(g=>{
+const letters=g.name.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
+const sub=g.sent?esc(g.by?g.by+' · ':'')+esc(date(g.at)):g.lock?esc(g.other?g.lock.by||'Another helper':'You'):'';
+return '<div class="row" data-id="'+g.id+'"><button class="who" data-action="details" title="Edit guest"><span class="avatar" aria-hidden="true">'+esc(letters)+'</span><span>'+esc(g.name)+(g.phone?'<small>+'+esc(g.phone)+'</small>':'')+'</span></button><div class="state '+(g.sent?'done':g.lock?'active':'')+'"><span>'+(g.sent?'Invited':g.lock?'In progress':'Pending')+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div><div class="actions">'+
+(g.sent?'<button data-action="undo" class="mark">'+icon('undo')+'Undo invite</button>':g.other?'<button data-action="check" class="mark">Check status</button>':'<button data-action="wa" class="wa">'+icon('wa')+'WhatsApp</button><button class="mark" data-action="mark">'+icon('check')+'Mark invited</button>')+'</div></div>'
+}).join('')||'<div class="empty">'+(query?'No matching guests.':filter==='Pending'?'Everyone has been invited.':'No invitations marked yet.')+'</div>';
+}
+function show(title,content){
+$('toast').hidden=true;
+modal.innerHTML='<button class="close" aria-label="Close">'+icon('close')+'</button><h2 id="heading">'+esc(title)+'</h2>'+content+'<div id="err" class="error" role="alert"></div>';
+modal.querySelector('.close').onclick=()=>{if(!busy)modal.close()};if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+const button=(id,label,cls='primary')=>'<button id="'+id+'" class="'+cls+'">'+label+'</button>';
+function profile(){
+show('Your name','<p>Family members will see who is sending each invitation. This name stays selected on this device.</p><label class="field">Display name<input id="person" maxlength="24" placeholder="Your name" value="'+esc(who)+'"></label>'+button('save','Save name'));
+$('save').onclick=()=>{who=$('person').value.trim();setPref('name',who);render();modal.close()}
+}
+$('me').onclick=profile;
+$('share').onclick=()=>{
+show('Share guest list','<p>Only share this link with people helping you send invitations. Anyone with it can see and edit the guest list.</p><label class="field">Family link<input readonly id="url" value="'+esc(link)+'"></label>'+button('copy','Copy family link')+'<a class="wide ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent('Help us send our engagement invitations. Please keep this family list private.\n'+link)+'">'+icon('wa')+'Share list via WhatsApp</a>');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);modal.close();notify('Family link copied')}catch{$('url').select();$('err').textContent='Select and copy the family link above.'}}
+}
+$('edit').onclick=()=>{
+let before=msg();
+show('Invitation message','<p>Editing this changes the message for everyone. Use <b>{name}</b> for the guest’s name. Include your date, time and venue or an invitation link.</p><label class="field">WhatsApp message<textarea id="message" maxlength="3000" rows="8">'+esc(before)+'</textarea></label>'+button('save','Save message'));
+$('save').onclick=()=>{const value=$('message').value.trim();if(!value){$('err').textContent='Enter your message.';return}
+run(async()=>{if(before!==msg()){before=msg();$('err').textContent='Someone edited this message. Close to review it, or save again to replace it.';return}
+await save({msg:value});modal.close();notify('Invitation updated for everyone')})}
+}
+function details(id){
+const g=id?guest(id):{name:'',phone:''};
+show(id?'Edit guest':'Add guest','<label class="field">Name<input id="name" maxlength="70" value="'+esc(g.name)+'"></label><label class="field">WhatsApp number (optional)<input type="tel" id="phone" maxlength="24" placeholder="+91" value="'+(g.phone?'+'+g.phone:'')+'"></label><p>Leave blank to choose the person or group in WhatsApp. Added numbers are visible to all helpers.</p>'+button('save',id?'Save changes':'Add guest'));
+$('save').onclick=()=>{
+const name=$('name').value.trim(),raw=$('phone').value.trim(),phone=raw.replace(/[ ()+-]/g,'');
+if(!name||raw&&!/^[1-9]\d{6,14}$/.test(phone)){$('err').textContent='Enter a name and, if adding a number, include the country code.';return}
+run(async()=>{
+if(id&&(guest(id).name!==g.name||guest(id).phone!==g.phone)){$('err').textContent='This guest changed. Reopen to see the latest details.';return}
+if(guests().some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){$('err').textContent='That name is already on the list. Add a distinguishing detail.';return}
+const gid=id||'x'+Date.now().toString(36)+crypto.randomUUID().slice(0,6);
+await save({['n'+gid]:{name,phone:phone.length===10&&!raw.startsWith('+')?'91'+phone:phone}});
+modal.close();$('find').value=name;filter='All';render();notify(id?'Guest updated':'Guest added')
+})
+}
+}
+$('add').onclick=()=>details();
+$('find').oninput=render;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.filter;render()}};
+function confirmStatus(id,undo){
+const g=guest(id);
+show(undo?'Undo invitation?':'Mark invited?', '<p>'+(undo?'Move <b>'+esc(g.name)+'</b> back to Pending? This won’t unsend a WhatsApp message.':'Confirm you have invited <b>'+esc(g.name)+'</b>. Everyone will see the updated status.')+'</p>'+button('yes',undo?'Move to pending':'Mark invited')+button('no','Cancel','wide ghost'));
+$('no').onclick=()=>modal.close();$('yes').onclick=()=>changeStatus(id,undo,g.at)
+}
+function changeStatus(id,undo,at){
+run(async()=>{
+const g=guest(id);
+if(g.other||!!g.sent!==undo||g.at!==at){modal.close();notify('The status has changed. Check the guest list.');return}
+await save({['s'+id]:{sent:!undo,by:who,at:Date.now()},['l'+id]:{until:0}});
+setPref('sending','');modal.close();notify(g.name+(undo?' moved to pending':' marked as invited'))
+})
+}
+modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+function compose(id){
+const g=guest(id);
+show('Invite '+g.name,'<p>'+(g.phone?'WhatsApp will open for +'+esc(g.phone)+'.':'Choose <b>'+esc(g.name)+'</b> in WhatsApp, then send the message.')+' Return here to mark it invited.</p><div class="preview">'+esc(textFor(g))+'</div><a id="launch" class="wa" rel="noopener noreferrer" target="_blank" href="https://wa.me/'+g.phone+'?text='+encodeURIComponent(textFor(g))+'">'+icon('wa')+'Open WhatsApp</a>'+button('cancel','Release guest','wide ghost'));
+$('launch').onclick=e=>{
+if(!guest(id).lock||guest(id).phone!==g.phone||guest(id).other||guest(id).sent||textFor(guest(id))!==textFor(g)){e.preventDefault();modal.close();notify('The list changed. Open this guest again.');return}
+setPref('sending',id);setTimeout(()=>afterSend(id),100)
+};
+$('cancel').onclick=()=>release(id);modal.querySelector('.close').onclick=()=>release(id)
+}
+function afterSend(id){
+const g=guest(id);
+if(g.sent||g.other){setPref('sending','');modal.close();return}
+show('Did you send it?','<p>Mark <b>'+esc(g.name)+'</b> as invited only if you sent the message.</p>'+button('yes',icon('check')+'Mark invited')+button('no','Not sent','wide ghost'));
+$('yes').onclick=()=>changeStatus(id,false,g.at);$('no').onclick=()=>release(id)
+}
+function release(id){
+run(async()=>{const g=guest(id);if(g.lock&&!g.other)await save({['l'+id]:{until:0}});setPref('sending','');modal.close()})
+}
+function start(id){
+show('Checking guest','<p>Checking the latest invitation status…</p>');
+run(async()=>{
+let g=guest(id);
+if(g.sent){modal.close();notify('Already invited');return}
+if(g.other){show('Invitation in progress','<p>'+esc(g.lock.by||'Another helper')+' is inviting '+esc(g.name)+'. The hold ends in '+Math.max(1,Math.ceil((g.lock.until-Date.now())/60000))+' minutes.</p>');return}
+const lock={device,by:who,until:Date.now()+300000};
+await save({['l'+id]:lock});
+await loadData(epoch);g=guest(id);
+if(g.sent||g.other||!g.lock){modal.close();notify('Someone else is handling this guest.');return}
+compose(id)
+})
+}
+$('list').onclick=e=>{
+const b=e.target.closest('button');if(!b||busy)return;
+const id=b.closest('.row').dataset.id,a=b.dataset.action;
+if(a==='details')details(id);else if(a==='mark'||a==='undo')confirmStatus(id,a==='undo');else start(id)
+}
+$('export').onclick=()=>{
+const lines=guests().map(g=>[g.name,g.sent?'Invited':g.lock?'In progress':'Pending',g.sent?g.by:'',g.sent?date(g.at):'']);
+const csv=[['Guest','Status','Invited by','Time'],...lines].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Engagement-guests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('sync').onclick=()=>refresh();
+async function boot(value){
+if(key&&base)return;
+try{
+const code=value.trim().split('#').pop().replace(/^list=/,'');
+if(!/^[a-zA-Z0-9_-]{43}$/.test(code))throw Error();
+key=await crypto.subtle.importKey('raw',bytes(code),'AES-GCM',false,['encrypt','decrypt']);
+names=await openBox('seed',seed);
+const room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('aahvanam:'+code)))).slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('');
+base='https://mantledb.sh/v2/aah-'+room+'/book';
+link=location.origin+location.pathname+'#'+code;
+history.replaceState(null,'','#'+code);
+device=getPref('device')||crypto.randomUUID();setPref('device',device);who=getPref('name');
+$('gate').hidden=true;$('app').hidden=$('identity').hidden=false;render();$('progress').hidden=true;$('total').textContent='Checking shared status…';$('list').innerHTML='<div class="empty">Loading guests…</div>';setSync('Connecting…');
+await refresh();
+const pending=getPref('sending');if(pending&&guests().some(g=>g.id===pending))afterSend(pending);
+setInterval(()=>{if(!document.hidden&&!busy){if(Date.now()-lastCheck>14000)refresh();if(Object.values(records).some(x=>x.until&&x.until<=Date.now()&&x.until>Date.now()-5500))render()}},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.addEventListener('online',refresh)
+}catch{$('gateError').textContent='This link didn’t unlock the list. Paste the full family link.'}
+}
+$('enter').onsubmit=e=>{e.preventDefault();boot($('code').value)};
+if(location.hash)boot(location.hash);
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>
