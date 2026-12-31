@@ -58,6 +58,24 @@ details summary{padding-block:5px}
 @media(max-width:545px){.tabs button{flex:1;flex-direction:column;font-size:.79rem;gap:2px;padding:9px 1px}}
 @media(max-width:355px){.tabs button{font-size:.72rem}.weekhead select,.weekhead button{font-size:.78rem}}
 @media print{.nowgrid{display:block}.weekhead select{display:none}}
+.audScale,.audRow{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:6px 10px;font-size:.9rem}
+.audScale{margin-top:12px;color:var(--muted);font-size:.8rem}
+.audScale>div,.audFoot,.audTotal,.audEntry{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.audCells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:clamp(2px,.5vw,7px);align-items:center}
+.audCells i{display:block;aspect-ratio:1;width:100%;max-width:20px;border-radius:100%;margin:auto;box-shadow:inset 0 0 0 1px #143f3412}
+.audRow[aria-pressed=true]{background:#e3eee3;outline:1px solid #89a694}
+.audDate{display:flex;align-items:center;gap:10px;margin:0;flex-wrap:wrap}.audDate input{width:auto;max-width:100%;margin:0}
+.audFoot{padding:15px 0 8px;margin-top:15px;border-top:1px solid var(--line)}
+.audDot{display:inline-block;flex:0 0 13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px #143f3412}
+.audEntry{width:100%;font-size:.95rem;padding:12px 4px;text-align:left}
+.audEntry span:nth-child(2){font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.audTotal{padding:7px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.trial{border-radius:14px;background:#edf3e8;padding:16px;margin-top:17px}.trial h3{margin:6px 0 9px}
+@media(max-width:580px){
+ .audScale,.audRow{grid-template-columns:4.7rem minmax(0,1fr);gap:4px;padding-inline:4px;font-size:.79rem}
+ .audCells{gap:1px}.audCells i{height:12px;border-radius:4px}.audFoot,.audFoot .flex,.audNav{gap:4px}.audFoot button{padding-inline:8px}
+ .audFoot b,.audEntry{font-size:.84rem}.audEntry{gap:5px}.audEntry svg{width:16px}.audDot{flex-basis:10px;height:10px}.audEntry span:nth-child(2){min-width:5.1rem}.audNav button{font-size:.8rem;padding-inline:8px}
+}
 </style></head><body><header><canvas id="mountains" aria-hidden="true"></canvas><nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><a href="./">My journal</a><button data-op="backup">Backup</button><button data-op="import">Import</button></nav>
 <h1>One <i>week</i></h1></header>
 <div class="tabs" aria-label="Planner sections" role="navigation"></div>
@@ -135,7 +153,7 @@ landscape();new ResizeObserver(landscape).observe(document.querySelector('header
 'use strict';
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const labels={challenge:'Big challenge',adventure:'Mini-adventures',habit:'Quarterly habits',goal:'Monthly goals'};
-const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback'};
+const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback',audit:'Seven-day time audit'};
 const categories=['Movement','Learning','Community','Experiences','Money & habits'];
 // The number of each prompt matches the order in the source caption.
 const ideas=[
@@ -168,7 +186,7 @@ const txt=(s,n=5000)=>typeof s==='string'&&s.length<=n;
 const arr=(x,n,fn)=>Array.isArray(x)&&x.length<=n&&x.every(fn);
 function validate(s){
  const fail=()=>{throw Error('Choose a valid 2027 planner JSON file. Coaching journal files belong in My journal.')};
- if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s))fail();
+ if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s)||!auditValid(s))fail();
  const ids=new Set();
  if(!arr(s.items,2000,x=>{
  if(!x||!integer(x.id,1,100000000)||ids.has(x.id)||!Object.hasOwn(labels,x.kind)||typeof x.kind!=='string'||!integer(x.m,0,11)||!txt(x.name,200)||!x.name.trim()||!txt(x.next,800)||!txt(x.busy,800)||!txt(x.notes)||!integer(x.source,0,40)||typeof x.done!=='boolean'||typeof x.paused!=='boolean'||!arr(x.days,365,d=>typeof d==='string'&&/^2027-\d\d-\d\d$/.test(d)))return false;
@@ -385,6 +403,178 @@ function lifeAction(action,a){
 }
 
 
+
+// Optional retrospective time audit. One letter per 15-minute interval.
+// Store by civil date so intersecting seven-day windows share the same entries.
+const auditNames=['Unlogged','Sleep & recovery','Work','Exercise','Friends & family','Adventure','Reading & learning','Creative projects','Travel','Meals & personal care','Chores & errands','Chosen leisure','Distraction'];
+const auditColors=['#ecece5','#405e91','#9172ad','#3c865f','#d58e1f','#d56732','#538fb9','#ab5d92','#82614a','#40a79a','#868f7c','#e291ab','#b33b38'];
+const auditLetters='-abcdefghijkl',emptyDay='-'.repeat(96);
+let auditPage=false,auditUndo=null,auditSelected=0,auditStart=null;
+function auditValid(s){
+ if(s.audit===undefined)s.audit={days:{},start:null};
+ const a=s.audit;
+ return !!a&&!Array.isArray(a)&&(a.start===null||integer(a.start,-6,359))&&a.days&&typeof a.days==='object'&&!Array.isArray(a.days)&&Object.entries(a.days).every(([d,x])=>String(+d)===d&&integer(+d,-6,365)&&typeof x==='string'&&x.length===96&&/^[-a-l]+$/.test(x))
+}
+const isoDay=d=>dayAt(d).toISOString().slice(0,10);
+const dayNumber=iso=>Math.round((Date.parse(iso+'T00:00:00Z')-Date.UTC(2027,0,1))/86400000)+1;
+function auditToday(){
+ const now=new Date();
+ return dayNumber(`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`)
+}
+function finishedSlots(d){
+ const today=auditToday(),now=new Date();
+ return d<today?96:d>today?0:now.getHours()*4+Math.floor(now.getMinutes()/15)
+}
+const latestStart=()=>Math.min(359,Math.max(-6,auditToday()-6));
+const auditDay=d=>db.audit.days[d]||emptyDay;
+const dayText=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dayAt(d).getUTCDay()]+' '+pretty(d);
+const auditSpan=d=>pretty(d)+' – '+pretty(d+6)+' '+dayAt(d+6).getUTCFullYear();
+const clockLabel=t=>pad(Math.floor(t/4))+':'+pad(15*(t%4));
+const durationText=t=>[Math.floor(t/4)?Math.floor(t/4)+'h':'',t%4?(t%4)*15+'m':''].filter(Boolean).join(' ')||'0m';
+function intervals(row){
+ const blocks=[];
+ for(let from=0;from<96;){
+ let end=from+1;
+ while(end<96&&row[end]===row[from])end++;
+ blocks.push({from,end,kind:auditLetters.indexOf(row[from])});from=end
+ }
+ return blocks
+}
+function auditSummary(start){
+ let totals=auditNames.map(()=>0),largest=null;
+ for(let d=start;d<start+7;d++){
+ for(const b of intervals(auditDay(d))){
+ const size=b.end-b.from;totals[b.kind]+=size;
+ if(b.kind===12&&(!largest||size>largest.size))largest={...b,size,d}
+ }
+ }
+ return {totals,largest,logged:672-totals[0]}
+}
+function auditApply(days,from,end,kind,overwrite=false){
+ if(!integer(kind,0,12)||!integer(from,0,95)||!integer(end,from+1,96)||!days.length||days.some(d=>!integer(d,-6,365)||end>finishedSlots(d)))return 0;
+ const undo={},code=auditLetters[kind];let count=0;
+ for(const d of new Set(days)){
+ const old=auditDay(d),row=old.split('');
+ for(let t=from;t<end;t++)if(row[t]!==code&&(overwrite||row[t]==='-')){row[t]=code;count++}
+ const next=row.join('');
+ if(next!==old){undo[d]=old;if(next===emptyDay)delete db.audit.days[d];else db.audit.days[d]=next}
+ }
+ if(count){auditUndo=undo;db.audit.start=auditStart}
+ return count
+}
+function auditRevert(){
+ if(!auditUndo)return;
+ for(const [d,row] of Object.entries(auditUndo))if(row===emptyDay)delete db.audit.days[d];else db.audit.days[d]=row;
+ auditUndo=null
+}
+function auditEditor(day,from=32,end=36,kind=1,editing=false){
+ const times=Array.from({length:97},(_,i)=>clockLabel(i));
+ const days=Array.from({length:7},(_,k)=>auditStart+k).filter(d=>d<=auditToday());
+ const chooseTime=(name,caption,value)=>`<label>${caption}<select name="${name}">${times.map((v,k)=>name==='from'&&k===96||name==='end'&&k===0?'':`<option value="${k}" ${value===k?'selected':''}>${v}</option>`).join('')}</select></label>`;
+ dialog(editing?'Reclassify hours':'Log a time block',`<p class="small">${dayText(day)} · Record what actually happened. For overnight sleep, split at midnight.</p>
+ ${selectable('kind','Activity',auditNames.map((x,i)=>i?x:'Erase this time'),kind)}
+ <div class="grid">${chooseTime('from','From',from)}${chooseTime('end','Until',end)}</div>
+ <details class="space"><summary>Apply the same hours to other days</summary><p class="hint">Select only days when this happened.</p>${days.map(d=>`<label class="row setting">${dayText(d)}<input name="d${d}" type="checkbox" ${d===day?'checked':''}></label>`).join('')}</details>
+ <label class="flex"><input type="checkbox" name="replace" ${editing?'checked':''}>Replace existing entries in this range</label>
+ <p class="hint">Only the selected hours change. Without Replace, existing entries stay intact.</p>
+ <p role="alert" class="warning" id="auditError"></p>`,data=>{
+ const err=s=>{$('#auditError').textContent=s;return false};
+ const chosen=days.filter(d=>data['d'+d]);
+ if(!chosen.length)return err('Choose at least one day.');
+ if(+data.from>=+data.end)return err('The end must be later. Use 24:00 for midnight.');
+ if(chosen.some(d=>+data.end>finishedSlots(d)))return err('Only record elapsed time. Shorten the range or deselect today.');
+ if(!+data.kind&&!data.replace)return err('Select Replace to erase recorded time.');
+ const count=auditApply(chosen,+data.from,+data.end,+data.kind,!!data.replace);
+ if(!count)return err('No change. Check the range or select Replace to change existing entries.');
+ auditSelected=chosen.includes(day)?day:chosen[0];notice(durationText(count)+' updated. Undo is available.')
+ },'Save block')
+}
+function auditCard(){
+ let start=db.audit.start??latestStart(),{logged}=auditSummary(start);
+ return `<section class="wide"><div class="row"><div><div class="eyebrow">Optional · 7 days</div><h3>Where did my time go?</h3></div></div>
+ <p class="hint">${logged?`${auditSpan(start)} · ${durationText(logged)} recorded.`:'Sample a week when you want to make room for something. Blank time stays unknown.'}</p>
+ <div class="flex space">${btn('auditOpen',logged?'Review time audit':'Open time audit','outline')}<span class="small">No reminders or streaks</span></div></section>`
+}
+function auditExperiment(snapshot){
+ const b=snapshot.largest;
+ if(!b)return null;
+ const next=Math.max(1,weekToday,Math.floor((auditStart+9)/7)+1);
+ if(next>52||next%13===0||db.life.weeks[next])return {b};
+ const cap=Math.min(light?15:30,b.size*15);
+ const option=suggestions(next).filter(q=>q.min<=cap&&q.cost===0)[0];
+ return {b,next,option}
+}
+function auditInsight(s){
+ const test=auditExperiment(s);
+ if(!test)return `<p class="hint">${s.logged?'No time here is marked as distraction.':'Log just the hours you remember.'} Rest, chosen leisure and gaps are never counted as spare time.</p>`;
+ const {b,next,option}=test;
+ return `<p class="hint">You marked ${durationText(s.totals[12])} as distraction. The longest stretch was ${dayText(b.d)}, ${clockLabel(b.from)}–${clockLabel(b.end)}.</p>`+
+ (option?`<div class="trial"><div class="mini">One experiment · ${span(next)}</div><h3>${e(option.name)}</h3><p>Next time a similar gap opens up, try ${option.min} minutes. ${e(option.step)}</p><p class="hint">Afterwards, check whether it gave you more energy.</p>${btn('auditTry','Preview in Week','primary space')}</div>`:`<p class="hint">No change suggested within your limits and next week’s plan. You can leave it as it is.</p>`)
+}
+
+
+function auditView(){
+ const start=auditStart,s=auditSummary(start),today=auditToday();
+ const nav=(d,text,off)=>btn('auditMove:'+d,text,'outline','',off?'disabled':'');
+ const dot=k=>`<span class="audDot" style="background:${auditColors[k]}"></span>`;
+ const rows=Array.from({length:7},(_,i)=>{
+ const d=i+start,row=auditDay(d);
+ const cells=Array.from({length:24},(_,h)=>{
+ const q=Array.from(row.slice(4*h,4*h+4),v=>auditColors[auditLetters.indexOf(v)]);
+ return `<i style="background:linear-gradient(to right,${q.map((v,j)=>v+' '+j*25+'% '+(j+1)*25+'%').join(',')})"></i>`}).join('');
+ return btn('auditSelect:'+d,`<span>${dayText(d)}</span><span aria-hidden="true" class="audCells">${cells}</span>`,'audRow','',`aria-pressed="${auditSelected===d}" aria-label="${dayText(d)}, ${durationText(row.replaceAll('-','').length)} recorded" ${d>today?'disabled':''}`)
+ }).join('');
+ const d=auditSelected,blocks=intervals(auditDay(d)).filter(b=>b.kind);
+ const sorted=s.totals.map((n,i)=>({n,i})).filter(o=>o.i&&o.n).sort((a,b)=>b.n-a.n);
+ const totalLine=(i,value)=>`<div class="audTotal">${dot(i)}<span class="grow">${auditNames[i]}</span><b>${value}</b></div>`;
+ const comparison=active('time')?[['Work',2,db.budget[0]],['Sleep',1,db.budget[1]*7]].map(([name,k,goal])=>{
+ let lower=s.totals[k]/4,upper=lower+s.totals[0]/4;
+ let diff=lower>goal?'at least '+Number((lower-goal).toFixed(2))+'h over':upper<goal?'at least '+Number((goal-upper).toFixed(2))+'h under':s.totals[0]?'incomplete':'on budget';
+ return `<p class="hint">${name} · ${durationText(s.totals[k])} recorded / ${Number(goal.toFixed(2))}h budgeted · ${diff}</p>`
+ }).join(''):'';
+ return `<div class="head"><div><div class="eyebrow">Notebook · Optional</div><h2>Seven-day time audit</h2></div>${btn('auditBack','Back to notebook','outline')}</div>
+ <section><div class="head"><h3>${auditSpan(start)}</h3><div class="flex audNav">${nav(-7,'Earlier',start<=-6)}${btn('auditLatest','Last 7 days','outline')}${nav(7,'Later',start>=latestStart())}</div></div>
+ <label class="audDate">Starting on <input id="auditDate" type="date" min="2026-12-25" max="${isoDay(latestStart())}" value="${isoDay(start)}"></label>
+ <p class="hint">Each dot is one hour. Choose a day and log a block of time. Blank dots mean unknown.</p>
+ <div class="audScale" aria-hidden="true"><span></span><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>${rows}
+ <div class="audFoot"><b>${dayText(d)}</b><div class="flex">${auditUndo?btn('auditUndo','Undo','quiet'):''}${btn('auditAdd','Log block','primary','plus')}</div></div>
+ ${blocks.map(b=>btn('auditEdit:'+b.from,`${dot(b.kind)}<span>${clockLabel(b.from)}–${clockLabel(b.end)}</span><span class="grow">${auditNames[b.kind]}</span>${icon('edit')}`,'audEntry')).join('')||'<p class="small">Nothing logged here. You can leave gaps.</p>'}</section>
+ <div class="grid"><section><div class="eyebrow">Recorded · ${durationText(s.logged)} of 168h</div><h3>Where the hours went</h3><div class="space">${sorted.map(({i,n})=>totalLine(i,durationText(n))).join('')}${totalLine(0,durationText(s.totals[0]))}</div>
+ ${s.logged&&comparison?`<div class="space"><b>Compared with your weekly budget</b>${comparison}<p class="hint">Unlogged hours limit what we can conclude.</p></div>`:''}</section>
+ <section><div class="eyebrow">Weekly decision</div><h3>Would I change anything?</h3>${auditInsight(s)}<p class="small space">Only time you mark as distraction can prompt a change. Nothing is scheduled automatically.</p></section></div>`
+}
+function auditWindow(n){
+ auditStart=Math.min(latestStart(),Math.max(-6,n));auditSelected=auditStart+6;auditUndo=null;
+}
+function auditOp(action,a){
+ if(!action.startsWith('audit'))return false;
+ if(action==='auditOpen'){auditWindow(db.audit.start??latestStart());auditPage=true;tab='Notebook';render(true);return true}
+ if(!auditPage)return true;
+ switch(action){
+ case 'auditBack':auditPage=false;render(true);return true;
+ case 'auditMove':auditWindow(auditStart+(+a));break;
+ case 'auditLatest':auditWindow(latestStart());break;
+ case 'auditSelect':auditSelected=+a;break;
+ case 'auditAdd':{
+ const row=auditDay(auditSelected),prev=intervals(row).filter(b=>b.kind).at(-1)?.end;
+ let from=prev&&prev<96&&row[prev]==='-'?prev:row[32]==='-'?32:Math.max(0,row.indexOf('-'));
+ const max=finishedSlots(auditSelected);
+ if(!max){notice('Choose an earlier day until the first 15 minutes have passed.');return true}
+ from=Math.min(from,Math.max(0,max-4));auditEditor(auditSelected,from,Math.min(from+4,max));return true}
+ case 'auditEdit':{
+ const b=intervals(auditDay(auditSelected)).find(q=>q.from===+a);
+ if(b)auditEditor(auditSelected,b.from,b.end,b.kind,true);return true}
+ case 'auditUndo':auditRevert();save();break;
+ case 'auditTry':{
+ const hint=auditExperiment(auditSummary(auditStart));
+ if(!hint?.option)return true;
+ const q=hint.option;goWeek(hint.next);
+ weekEditor({...blankWeek(),topic:q.topic,name:q.name,step:`If a similar gap opens up, take ${q.min} minutes. ${q.step}`,busy:q.busy});return true}
+ }
+ render();return true
+}
+
+
 let month=current,tab='Week',cat=-1,term='',light=false,db=validate(starter()),known=null,blocked=false,ok=false;
 try{known=localStorage.getItem(key);if(known!==null)db=validate(JSON.parse(known));ok=true}catch{blocked=true}
 const active=k=>!db.hidden.includes(k),all=k=>db.items.filter(x=>!x.paused&&x.kind===k).sort((a,b)=>a.m-b.m);
@@ -459,10 +649,12 @@ function total(v){
  let t=available(v);return `<p class="total ${t<0?'warning':''}">${Math.abs(t)} h</p><p class="small">${t<0?'over the weekly limit':'unallocated per week'} · 168 hours total</p>`
 }
 function notebook(){
+ if(auditPage&&active('audit'))return auditView()
  return `<div class="head"><h2>My notebook</h2><div class="flex">${btn('modules','Modules','outline','settings')}${btn('page:new','Add page','primary','plus')}</div></div>
  <div class="grid">
  ${active('areas')?`<section><div class="row"><h3>Life areas</h3>${btn('area:new','Add','outline','plus')}</div><p class="hint">Tap a label to rename or pause it. Dashed labels are paused.</p><div class="flex space">${db.areas.map(([v,on],i)=>btn('area:'+i,e(v),'chip '+(on?'':'off'),'',`aria-pressed="${on}"`)).join('')}</div></section>`:''}
  ${active('time')?`<section><div class="row"><h3>Weekly time budget</h3>${edit('time','time budget')}</div>${total(db.budget)}<p class="hint">${db.budget[0]} h work/week · ${db.budget[1]} h sleep/night · ${db.budget[2]} h phone/day · ${db.budget[3]} min × ${db.budget[4]} meals/day · ${db.budget[5]} h other/week</p><p class="hint">Count overlapping activities once. Unallocated hours also cover rest.</p></section>`:''}
+ ${active('audit')?auditCard():''}
  ${active('wishes')?`<section class="wide"><div class="row"><div><div class="eyebrow">${db.wishes.filter(v=>v.trim()).length} written</div><h3>13 wishes</h3></div>${edit('wishes','13 wishes')}</div><p class="small">Write freely. Pick one wish to take responsibility for this year.</p>${db.wishes.map((v,i)=>v.trim()?`<div class="idea"><div class="grow wrap">${pad(i+1)} · ${e(v)}</div>${btn('choose:'+i,db.chosen===i?'Chosen':'Choose',db.chosen===i?'primary':'outline')}</div>`:'').join('')}${db.chosen>=0?btn('wishgoal','Turn chosen wish into a goal','outline space'):btn('wishes','Write wishes','outline space')}</section>`:''}
  ${active('pages')?db.pages.map(([title,body],i)=>`<section><div class="row"><h3>${e(title)}</h3>${edit('page:'+i,title)}</div><div class="lined">${e(body||'Write a note…')}</div></section>`).join(''):''}
  </div><div class="flex space">${btn('page:new','New page','outline','plus')}${btn('print','Print notebook')}</div>`
@@ -472,6 +664,7 @@ function render(top=false){
  $('h1').innerHTML={Week:'One <i>week</i>',Year:'My year <i>ahead</i>',Month:'Month by <i>month</i>',Ideas:'An idea <i>bank</i>',Notebook:'Field <i>notes</i>'}[tab];
  $('.tabs').innerHTML=Object.keys(views).map(n=>btn('tab:'+n,n,'',n,tab===n?'aria-current="page"':'')).join('');
  main.innerHTML=views[tab]();sync();if(top)window.scrollTo(0,0);
+ if(tab==='Notebook'&&auditPage&&active('audit'))$('#auditDate').onchange=ev=>{if(ev.target.value&&ev.target.validity.valid){auditWindow(dayNumber(ev.target.value));render()}};
  if(tab==='Week')$('#weekSelect').onchange=event=>goWeek(+event.target.value);
  if(tab==='Ideas'){
  $('#query').oninput=ev=>{term=ev.target.value;$('#results').innerHTML=results()};
@@ -512,15 +705,15 @@ $('#file').onchange=async ev=>{
  if(file.size>50000000)throw Error();
  let draft=validate(JSON.parse(await file.text()));
  dialog('Import this plan?',`<p class="wrap">${e(draft.theme)}</p><p class="space">${draft.items.length} items · ${draft.pages.length} notebook pages</p><p class="space">This will replace the planner in this browser. Your coaching journal stays separate.</p><div class="space">${btn('backup','Back up current plan first','outline')}</div>`,()=>{
- db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
+ auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
  },'Import plan')
  }catch{notice('Invalid planner file. For a coaching layer, use My journal.')}
 };
 function change(op){
  let [action,a,b]=op.split(':'),i=+a,x=db.items.find(v=>v.id===i);
- if(lifeAction(action,a))return;
+ if(auditOp(action,a)||lifeAction(action,a))return;
  switch(action){
- case 'tab':tab=a;render(true);return;
+ case 'tab':auditPage=false;tab=a;render(true);return;
  case 'backup':backup();return;
  case 'import':$('#file').click();return;
  case 'print':window.print();return;
