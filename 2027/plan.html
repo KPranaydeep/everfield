@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff5df">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uT/VilK/vyeOd+hKmU5rNsTppvgbxlF535280MnPWLQ=' 'sha256-dV+ziTFi2FDSHUR229IPwqOqEABFDu5Ua9HZ3CJ9ZEM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; object-src 'none'; frame-src 'none'">
 <title>My plan · Everfield 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e34'/%3E%3Ccircle cx='16' cy='14' r='8' fill='%23ffbc62'/%3E%3Cpath d='M3 16Q14 16 29 22M3 22Q13 25 27 26' fill='%23163e34' stroke='%23fff4de' stroke-width='2'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box} :root{--ink:#163e34;--muted:#52675e;--brick:#a24318;--line:#d8dfd4;--paper:#faf9f3;--soft:#f0f2e9;--display:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);font:100%/1.5 system-ui,sans-serif}
@@ -80,7 +80,7 @@ details summary{padding-block:5px}
 <h1>One <i>week</i></h1></header>
 <div class="tabs" aria-label="Planner sections" role="navigation"></div>
 <main id="main"></main>
-<footer>Everfield · 2027 &nbsp; / &nbsp; <span id="status" role="status"></span><p>Planner backups are separate from journal transfers.</p></footer>
+<footer>Everfield · 2027 &nbsp; / &nbsp; <span id="status" role="status"></span><p>Planner backups are separate from journal transfers.</p><button class="outline space" data-op="coach"><span id="coachLabel">Coach sync · Off</span></button></footer>
 <dialog aria-labelledby="heading"></dialog><input type="file" accept=".json,application/json" id="file" hidden>
 <div id="notice" role="status"></div><noscript>Enable JavaScript to use the planner.</noscript><script>
 'use strict';
@@ -351,6 +351,232 @@ function monthLog(m){
  return db.life.weeks.flatMap((r,i)=>weekMonth(i)===m&&r&&!r.open&&r.outcome?[{...r,i}]:[])
 }
 const fiveQ='If the next five years felt like this month, would I be happy with the life I was living?';
+// Coaching sync is independent of the planner file, journal and backup/import schema.
+const coaching=(()=>{
+ const repo='KPranaydeep/everfield-coach',owner=210857975,api='https://api.github.com',site='https://github.com/',base='/repos/'+repo,
+ marker='everfield:coach:grant:2027',snapKey='everfield:coach:receipts:2027',prefix='Everfield check-ins 2027-';
+ let timer, running=false, pending=false, controller, status='Off', last='', failed=false;
+ const fault=message=>{throw new Error(message)};
+ const safeError=msg=>{let ex=new Error(msg);ex.publicMessage=msg;throw ex};
+ function grant(){try{const id=localStorage.getItem(marker);return /^[a-f0-9-]{36}$/.test(id)?id:''}catch{return ''}}
+ function tell(s,error=false){
+   status=s; failed=error;
+   for(let sel of ['#coachLabel','#coachState','#coachMonth']){
+     const el=$(sel);if(!el)continue;
+     el.textContent=(sel==='#coachLabel'?'Coach sync · ':'')+s;
+     el.className=error?'warning small':'small'
+   }
+ }
+ function snapshot(notes){
+  return MONTHS.map((_,m)=>{
+    const entries=monthLog(m).map(r=>{
+     const v={week:span(r.i),activity:r.name,outcome:outcomes[r.outcome]};
+     if(r.expect)v.expectedOutOf5=r.expect;
+     if(r.outcome===1){
+       if(r.joy)v.enjoymentOutOf5=r.joy;
+       if(r.repeat)v.nextTime=repeatNames[r.repeat];
+       if(r.people)v.company=connectionNames[r.people];
+       if(r.energy)v.energy=energies[r.energy];
+       if(r.duration!=='')v.minutes=Number(r.duration);
+     }
+     if(notes&&r.note.trim())v.note=r.note;
+     return v
+    });
+    return {month:'2027-'+pad(m+1),entries}
+  })
+ }
+ // Keep a non-exportable browser key separately from localStorage. It cannot protect against other scripts on this origin.
+ function vault(action,data){
+   return new Promise((resolve,reject)=>{
+    let req=indexedDB.open('everfield-coach-2027',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('connection');
+    req.onerror=req.onblocked=()=>reject(new Error('storage'));
+    req.onsuccess=()=>{
+      const d=req.result,t=d.transaction('connection',action==='read'?'readonly':'readwrite'),s=t.objectStore('connection');
+      const op=action==='write'?s.put(data,'device'):action==='clear'?s.delete('device'):s.get('device');
+      t.oncomplete=()=>{d.close();resolve(op.result)};t.onabort=()=>{d.close();reject(new Error('storage'))}
+    }
+   })
+ }
+ const bytes=x=>new TextEncoder().encode(x);
+ async function seal(token,extra){
+   const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   return {...extra,key,iv,box:await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes(token))}
+ }
+ async function openBox(v){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv},v.key,v.box))}
+ async function digest(s){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(s))),n=>n.toString(16).padStart(2,'0')).join('')}
+ function http(token,signal){
+   return async(path,method='GET',data)=>{
+     const timeout=AbortSignal.timeout(20000);
+     let res=await fetch(api+path,{method,signal:AbortSignal.any([signal,timeout]),cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',
+      headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(data?{'Content-Type':'application/json'}:{})},
+      body:data?JSON.stringify(data):undefined});
+     if(res.status===401)safeError('Token expired or invalid. Reconnect in Coach sync.');
+     if(res.status===404)safeError('Private repository unavailable. Check its name, token access and Issues setting.');
+     if(res.status===403)safeError('GitHub denied access. Check Issues read and write permission or retry later.');
+     if(!res.ok)safeError('GitHub returned '+res.status+'. Check access and retry.');
+     return res.json()
+   }
+ }
+ async function verify(call,id){
+   const r=await call(base);
+   if(!r.private||r.visibility!=='private'||r.full_name!==repo||r.owner?.id!==owner||!r.id||id&&r.id!==id||r.fork||r.archived||r.disabled||!r.has_issues||r.has_pages)
+     safeError('Stopped. Use the original private everfield-coach repository with Issues on and Pages off.');
+   return r.id
+ }
+ const issueList=async call=>{
+   const rows=await call(base+'/issues?state=all&per_page=100');
+   if(!Array.isArray(rows)||rows.length>=100)safeError('Check that this repository is dedicated to Everfield.');
+   return rows
+ };
+ // Only a dedicated, owner-authored issue may be edited. Never silently overwrite a divergent device.
+ async function push(call,v,check,force){
+   let receipt=JSON.parse(localStorage.getItem(snapKey)||'{}');
+   if(receipt.repoId!==v.repoId)receipt={repoId:v.repoId,months:{}};
+   const rows=snapshot(v.notes),jobs=[];
+   for(const [m,row] of rows.entries()){
+     const prior=receipt.months[row.month];
+     if(!row.entries.length&&!prior)continue;
+     const body='\x60\x60\x60json\n'+JSON.stringify(row,null,2).replaceAll('\x60','\\u0060').replaceAll('@','\\u0040')+'\n\x60\x60\x60';
+     const hash=await digest(body);
+     if(force||prior?.hash!==hash)jobs.push({row,body,hash,prior,title:prefix+pad(m+1)})
+   }
+   if(jobs.length){
+     check();await verify(call,v.repoId);const list=await issueList(call);
+     for(const {row,body,hash,prior,title} of jobs){
+       check();
+       const matches=list.filter(x=>x.title===title),old=matches[0];
+       if(matches.length>1||old&&(old.pull_request||old.user?.id!==owner||!Number.isSafeInteger(old.number)||old.state!=='open')||prior&&old?.number!==prior.number)
+         safeError('Issue changed for '+row.month+'. Check the private repository before retrying.');
+       if(old&&old.body!==body&&(!prior||await digest(old.body)!==prior.hash))
+         safeError('A different copy exists for '+row.month+'. Check the private issue before syncing again.');
+       let saved=old;
+       if(!old||old.body!==body){
+         await verify(call,v.repoId);check();
+         saved=await call(base+'/issues'+(old?'/'+old.number:''),old?'PATCH':'POST',old?{body}:{title,body});
+         if(saved.body!==body||saved.title!==title||saved.user?.id!==owner||!Number.isSafeInteger(saved.number))safeError('Could not verify the saved check-in. Retry.');
+       }
+       check();
+       receipt.months[row.month]={number:saved.number,hash};
+       receipt.last=Date.now();localStorage.setItem(snapKey,JSON.stringify(receipt))
+     }
+   }
+   check();
+   const count=rows.reduce((n,r)=>n+r.entries.length,0);
+   return count?'Synced · '+count+' check-in'+(count===1?'':'s')+' · '+new Date(receipt.last).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST':'On · waiting for a check-in'
+ }
+ function currentDevice(){
+   if(!ok||blocked||known!==localStorage.getItem(key)||window.top!==window.self||location.origin!=='https://kpranaydeep.github.io'||location.pathname!=='/everfield/2027/plan.html')safeError('Open the original Everfield planner and reload before syncing.')
+ }
+ async function locked(fn){
+   if(!navigator.locks||!crypto.subtle||!window.indexedDB||!AbortSignal.any)safeError('Use an updated browser with site storage enabled.');
+   return navigator.locks.request(marker,fn)
+ }
+ async function run(force=false){
+   const id=grant();if(!id)return;
+   if(running){pending=true;return}
+   running=true;controller=new AbortController();const signal=controller.signal;
+   try{
+     const check=()=>{if(signal.aborted||grant()!==id)fault('cancelled');currentDevice()};
+     check();
+     await locked(async()=>{
+       check();const v=await vault('read');
+       if(!v||id!==v.id)safeError('Reconnect to resume sync.');
+       const view=JSON.stringify(snapshot(v.notes));
+       if(!force&&last===view&&!failed)return;
+       tell('Checking…');const call=http(await openBox(v),signal);
+       const msg=await push(call,v,check,force);
+       check();last=view;tell(msg)
+     })
+   }catch(err){
+     if(id===grant()&&!signal.aborted){
+       tell(err.publicMessage||'Pending · check your connection and retry.',true);
+       if(!err.publicMessage){clearTimeout(timer);timer=setTimeout(()=>run(),60000)}
+     }
+   }finally{
+     running=false;
+     if(pending){pending=false;schedule()}
+   }
+ }
+ function schedule(){
+   if(!grant())return;
+   clearTimeout(timer);timer=setTimeout(()=>run(),250)
+ }
+ function stop(importing=false){
+   if(!grant())return;
+   localStorage.removeItem(marker);controller?.abort();clearTimeout(timer);pending=false;last='';
+   tell(importing?'Off · review imported data before reconnecting':'Off');
+   locked(()=>vault('clear')).catch(()=>tell('Off · revoke the token in GitHub.',true))
+ }
+ const link=(url,name)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">'+name+'</a>';
+ function panel(){
+   const on=!!grant();
+   modal.innerHTML='<div class="row"><h2 id="heading">Coach sync</h2>'+btn('close','','square','close','aria-label="Close"')+'</div>'+
+    '<p id="coachState" role="status"></p><p class="space">Share saved weekly check-ins with your monthly coach through '+link(site+repo+'/issues','private GitHub issues')+'. This phone sends changes while Everfield is open and retries when you return.</p>'+
+    '<p class="small space">Includes activity names, weeks, outcomes, ratings and minutes. Excludes plans, spending, monthly reflections, journal, notebook, horoscope and backups. Only enter details you want to share in these fields.</p>'+
+    '<label class="flex"><input id="coachNotes" type="checkbox" '+(on?'disabled':'')+'>Include written check-in notes</label>'+
+    '<details class="space"><summary id="coachCount">Preview</summary><pre class="small wrap" style="max-height:28vh;overflow:auto" id="coachPreview"></pre></details>'+
+    '<p class="small space">Use one trusted device. Anyone with repository access can read the issues, including previous edits. Keep the repository private and only for you.</p>'+
+    (on?'<div class="flex space">'+btn('coachRetry','Sync now','primary')+btn('coachOff','Disconnect','outline')+'</div><p class="small space">Disconnect to change permissions or renew. This stops future uploads. The coach can still read past issues. Close them in GitHub to exclude them. '+link(site+'settings/personal-access-tokens','Revoke the old token')+' there.</p>':
+    '<ol class="small" style="padding-left:1.2rem"><li>Use '+link(site+repo,'KPranaydeep/everfield-coach')+'. If missing, '+link(site+'new?name=everfield-coach&visibility=private','create it')+' and select <b>Private</b>. Keep Issues enabled.</li>'+
+    '<li class="space">'+link(site+'settings/personal-access-tokens/new?name=Everfield%20Coach&amp;target_name=KPranaydeep&amp;issues=write&amp;expires_in=90','Create a fine-grained token')+'. Select <b>Only select repositories → everfield-coach</b>. Give only <b>Issues · Read and write</b> plus required metadata. Renew when it expires.</li>'+
+    '<li class="space">Enter it here once. Never send it in chat. The token is encrypted in this browser. Other scripts on this GitHub Pages origin could use it. Only continue if you trust this device and site.</li></ol>'+
+    '<label>Fine-grained token<input id="coachToken" type="password" autocomplete="off" spellcheck="false" autocapitalize="none"></label><label class="flex"><input type="checkbox" id="coachConsent">Allow existing and future check-ins to sync automatically</label>'+
+    '<div class="flex space">'+btn('coachConnect','Connect and sync','primary')+btn('close','Cancel','outline')+'</div>')+
+    '<p id="coachResult" class="small warning" role="alert"></p>';
+   tell(status,failed);const box=$('#coachNotes');
+   const preview=()=>{
+    const all=snapshot(box.checked).filter(x=>x.entries.length);
+    $('#coachCount').textContent='Preview · '+all.reduce((n,m)=>n+m.entries.length,0)+' check-ins';
+    $('#coachPreview').textContent=all.length?JSON.stringify(all,null,2):'No check-ins yet. Plans and blank weeks stay here.'
+   };
+   box.onchange=preview;preview();
+   if(on)vault('read').then(v=>{if(v&&box.isConnected){box.checked=v.notes;preview()}}).catch(()=>{});
+   if(!modal.open)modal.showModal();modal.scrollTop=0
+ }
+ async function connect(){
+   const button=$('[data-op="coachConnect"]'),out=$('#coachResult'),field=$('#coachToken'),notes=$('#coachNotes').checked;
+   if(!button||button.disabled||grant())return;
+   const token=field.value.trim();
+   if(!$('#coachConsent').checked){out.textContent='Review and allow automatic sharing first.';return}
+   if(!/^github_pat_[a-zA-Z0-9_]{40,}$/.test(token)){out.textContent='Use a fine-grained GitHub token.';return}
+   field.value='';button.disabled=true;out.textContent='Checking the private repository…';out.scrollIntoView({block:'nearest'});
+   let cancel=new AbortController();
+   const consent=()=>{currentDevice();if(grant()||!modal.open||!button.isConnected||!$('#coachConsent').checked||$('#coachNotes').checked!==notes||cancel.signal.aborted)safeError('Setup cancelled. Check your choices and try again.')};
+   const abort=()=>cancel.abort();modal.addEventListener('close',abort,{once:true});
+   try{
+     consent();await locked(async()=>{
+       consent();const call=http(token,cancel.signal),me=await call('/user');
+       if(me.id!==owner)safeError('Use the owner account for this private planner.');
+       const repoId=await verify(call);await issueList(call);
+       const id=crypto.randomUUID(),v=await seal(token,{id,repoId,notes});
+       consent();await vault('write',v);
+       try{consent();localStorage.setItem(marker,id)}catch(err){await vault('clear');throw err}
+     });
+     last='';tell('Connected');render();panel();run(true)
+   }catch(err){out.textContent=err.publicMessage||'Could not connect. Check your connection and browser storage, then retry.'}
+   finally{button.disabled=false;modal.removeEventListener('close',abort)}
+ }
+ function act(a){
+   if(a==='coach')panel();
+   else if(a==='coachConnect')connect();
+   else if(a==='coachRetry')run(true);
+   else if(a==='coachOff'){stop();render();panel()}
+   else return false;
+   return true
+ }
+ function init(){
+   window.addEventListener('online',schedule);
+   window.addEventListener('pageshow',schedule);
+   window.addEventListener('storage',ev=>{if(ev.key===marker||ev.key===null){controller?.abort();last='';tell(grant()?'Reload to check sync settings':'Off');if(modal.open&&$('#coachState'))modal.close()}});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+   if(grant()){tell('Checking…');schedule()}
+   if(window.location?.hash==='#coach')panel()
+ }
+ return {init,act,stop,schedule,grant,get status(){return status}}
+})();
+
 function monthInsights(m){
  let logs=monthLog(m),last=db.life.weeks.findLastIndex((_,i)=>weekMonth(i)===m),suggestion=nextIdea(m)?.pick,wish=db.reviews[m][2];
  return `<section><div class="row"><h3>What to carry forward</h3>${btn('share:'+m,'Coach copy','outline')}</div>
@@ -361,7 +587,7 @@ function monthInsights(m){
 function coachCopy(m){
  const p=db.life;
  let copy=[MONTHS[m]+' 2027 · Everfield',...monthLog(m).map(r=>span(r.i)+' · '+r.name+' — '+report(r)+(r.note?'\n'+r.note:'')),...db.reviews[m].map((v,i)=>v?questions[i]+' '+v:''),p.five[m]?fiveQ+' '+p.five[m]:'','Planner limits (check before sharing) · '+p.minutes+' minutes, ₹'+p.rupees+' maximum.'].filter(Boolean).join('\n\n');
- modal.innerHTML=`<div class="row"><h2 id="heading">Coach copy</h2>${btn('close','','square','close','aria-label="Close"')}</div><p>Review or remove anything private. Paste this into your monthly Everfield chat if you want coaching. Nothing is sent automatically.</p><textarea id="previewCopy" aria-label="Editable check-in" rows="9">${e(copy)}</textarea><div class="flex space">${btn('copyNow','Copy text','primary')}${btn('close','Close','outline')}</div><p id="copyMsg" role="status"></p>`;
+ modal.innerHTML=`<div class="row"><h2 id="heading">Coach copy</h2>${btn('close','','square','close','aria-label="Close"')}</div><p>Review or remove anything private. Paste this into your monthly Everfield chat if you want coaching. This copy stays here. Coach sync is managed separately.</p><textarea id="previewCopy" aria-label="Editable check-in" rows="9">${e(copy)}</textarea><div class="flex space">${btn('copyNow','Copy text','primary')}${btn('close','Close','outline')}</div><p id="copyMsg" role="status"></p>`;
  modal.showModal()
 }
 
@@ -580,12 +806,12 @@ try{known=localStorage.getItem(key);if(known!==null)db=validate(JSON.parse(known
 const active=k=>!db.hidden.includes(k),all=k=>db.items.filter(x=>!x.paused&&x.kind===k).sort((a,b)=>a.m-b.m);
 function notice(msg){clearTimeout(notice.id);$('#notice').textContent=msg;notice.id=setTimeout(()=>$('#notice').textContent='',4000)}
 function sync(){
- $('#status').innerHTML=ok?(known?'Saved in this browser only':'Editable examples · changes save in this browser'):'<span class="warning">Unsaved · Download a backup before leaving</span>';
+ $('#status').innerHTML=ok?(known?(coaching.grant()?'Planner saved here · coach sync enabled':'Saved in this browser only'):'Editable examples · changes save in this browser'):'<span class="warning">Unsaved · Download a backup before leaving</span>';
 }
 function save(){
  try{
  if(blocked||localStorage.getItem(key)!==known)throw Error();
- let next=JSON.stringify(validate(db));localStorage.setItem(key,next);known=next;ok=true
+ let next=JSON.stringify(validate(db));localStorage.setItem(key,next);known=next;ok=true;coaching.schedule()
  }catch{ok=false;notice('Changes could not be saved. Back up this plan before reloading.')}
  sync()
 }
@@ -626,6 +852,7 @@ function monthView(){
  <div class="head"><div class="flex">${btn('week:normal','Normal week',!light?'primary':'outline')}${btn('week:light','Difficult week',light?'primary':'outline')}</div>${btn('tab:Ideas','Choose ideas','quiet')}</div>
  ${light?'<p class="small" style="margin-bottom:15px">Smaller steps appear where you’ve added them. Skip anything that can wait.</p>':''}
  ${groups.map(([k,list])=>section(k,list,true)).join('')||'<p class="sheet">Pick one small step from Ideas or add your own.</p>'}
+ <section class="row"><div class="grow"><h3>Coach sync</h3><span id="coachMonth" class="small" role="status">${e(coaching.status)}</span></div>${btn('coach',coaching.grant()?'Manage':'Set up','outline')}</section>
  ${active('learn')?monthInsights(month):''}
  ${active('review')?`<section><div class="row"><div><div class="eyebrow">Review · ${new Date(2027,month+1,0).getDate()} ${MONTHS[month]}</div><h3>End of the month</h3></div>${edit('review','monthly review')}</div>${r.map((v,i)=>`<p class="small">${questions[i]}</p><p class="wrap" style="margin-bottom:12px">${e(v||'—')}</p>`).join('')}<p class="small">${fiveQ}</p><p class="wrap">${e(db.life.five[month]||'—')}</p>${btn('review','Write review','outline space')}</section>`:''}`
 }
@@ -704,14 +931,14 @@ $('#file').onchange=async ev=>{
  try{
  if(file.size>50000000)throw Error();
  let draft=validate(JSON.parse(await file.text()));
- dialog('Import this plan?',`<p class="wrap">${e(draft.theme)}</p><p class="space">${draft.items.length} items · ${draft.pages.length} notebook pages</p><p class="space">This will replace the planner in this browser. Your coaching journal stays separate.</p><div class="space">${btn('backup','Back up current plan first','outline')}</div>`,()=>{
- auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
+ dialog('Import this plan?',`<p class="wrap">${e(draft.theme)}</p><p class="space">${draft.items.length} items · ${draft.pages.length} notebook pages</p><p class="space">This will replace the planner in this browser. Your coaching journal stays separate. Importing turns off Coach sync until you reconnect.</p><div class="space">${btn('backup','Back up current plan first','outline')}</div>`,()=>{
+ coaching.stop(true);auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
  },'Import plan')
  }catch{notice('Invalid planner file. For a coaching layer, use My journal.')}
 };
 function change(op){
  let [action,a,b]=op.split(':'),i=+a,x=db.items.find(v=>v.id===i);
- if(auditOp(action,a)||lifeAction(action,a))return;
+ if(coaching.act(action)||auditOp(action,a)||lifeAction(action,a))return;
  switch(action){
  case 'tab':auditPage=false;tab=a;render(true);return;
  case 'backup':backup();return;
@@ -749,7 +976,7 @@ function change(op){
 }
 document.addEventListener('click',event=>{const b=event.target.closest('[data-op]');if(b)change(b.dataset.op)});
 window.addEventListener('storage',ev=>{if((ev.key===key||ev.key===null)&&ev.newValue!==known){blocked=true;ok=false;sync();notice('Another tab changed your planner. Back up unsaved edits, then reload.')}});
-render();
+render();coaching.init();
 
 
 </script></body></html>
