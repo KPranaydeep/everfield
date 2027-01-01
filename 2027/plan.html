@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff5df">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uT/VilK/vyeOd+hKmU5rNsTppvgbxlF535280MnPWLQ=' 'sha256-dV+ziTFi2FDSHUR229IPwqOqEABFDu5Ua9HZ3CJ9ZEM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uT/VilK/vyeOd+hKmU5rNsTppvgbxlF535280MnPWLQ=' 'sha256-JAZjXfVux+uaojXBVtij/qqt8rCiF+avMMI/lCUef0E='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; object-src 'none'; frame-src 'none'">
 <title>My plan · Everfield 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e34'/%3E%3Ccircle cx='16' cy='14' r='8' fill='%23ffbc62'/%3E%3Cpath d='M3 16Q14 16 29 22M3 22Q13 25 27 26' fill='%23163e34' stroke='%23fff4de' stroke-width='2'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box} :root{--ink:#163e34;--muted:#52675e;--brick:#a24318;--line:#d8dfd4;--paper:#faf9f3;--soft:#f0f2e9;--display:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);font:100%/1.5 system-ui,sans-serif}
@@ -76,6 +76,43 @@ details summary{padding-block:5px}
  .audCells{gap:1px}.audCells i{height:12px;border-radius:4px}.audFoot,.audFoot .flex,.audNav{gap:4px}.audFoot button{padding-inline:8px}
  .audFoot b,.audEntry{font-size:.84rem}.audEntry{gap:5px}.audEntry svg{width:16px}.audDot{flex-basis:10px;height:10px}.audEntry span:nth-child(2){min-width:5.1rem}.audNav button{font-size:.8rem;padding-inline:8px}
 }
+.vbIntro,.vbLink{background:linear-gradient(115deg,#edf2e1,#fff5df);border-color:#d8dfcd}
+.vbLink{padding:13px 16px;gap:10px;flex-wrap:wrap}
+.vbLink .grow{min-width:165px}
+.vbLink b{display:block;font:1.42rem var(--display);letter-spacing:-.03em}
+.vbIntro>.row{margin-bottom:9px!important}
+.vbNav,.vbLegend,.vbRow,.vbTiles{display:grid;gap:6px;min-width:0}
+.vbNav{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(110px,1.4fr);margin-bottom:14px}
+.vbNav button{border:1px solid var(--line);background:white;min-width:0;padding:6px}
+.vbNav button[aria-pressed=true]{background:var(--ink);color:white}
+.vbLegend{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.vbLegend button{line-height:1.3;padding:10px 6px;font-size:.83rem}
+.vbPrompt{display:flex;align-items:center;gap:12px;padding:15px;border-radius:12px;margin-bottom:15px}
+.vbPrompt button{flex:none}
+.vbQ0{--wash:#e3eddb;--accent:#386435}
+.vbQ1{--wash:#fceaca;--accent:#88500a}
+.vbQ2{--wash:#dfecee;--accent:#245567}
+.vbQ3{--wash:#f3e4e5;--accent:#803e49}
+.vbLegend button,.vbCell,.vbPrompt{background:var(--wash);color:var(--accent)}
+.vbBoard{margin-bottom:16px}
+.vbRow{grid-template-columns:92px minmax(0,1fr);margin-bottom:6px;align-items:stretch;break-inside:avoid}
+.vbArea{align-self:center;font-weight:650;font-size:.89rem;overflow-wrap:anywhere}
+.vbArea small{display:block;font-weight:400}
+.vbTiles{grid-template-columns:repeat(8,minmax(0,1fr))}
+.vbSingle .vbTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vbCell{border:1px solid transparent;border-radius:10px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:9px 8px;text-align:left;line-height:1.27}
+.vbMeta{display:flex;justify-content:space-between;font-size:.71rem}
+.vbCell small{color:var(--accent);margin-top:auto;font-weight:500;font-size:.74rem;overflow-wrap:anywhere}
+.vbCell .vbName{overflow-wrap:anywhere;font-size:.83rem;color:#21382f;font-weight:550}
+.vbCell.vbStarred{border-color:var(--accent)}
+.vbCell.vbPlanned{box-shadow:inset 0 -3px var(--accent)}
+.vbCell.vbPaused{background:#efefea;border:1px dashed #9fa796;--accent:#586558}
+.vbCell:hover,.vbLegend button:hover{background:var(--wash);outline:1px solid var(--accent)}
+.vbCell:focus-visible{outline:3px solid var(--ink)}
+@media(min-width:851px){.vbAll .vbRow{grid-template-columns:85px minmax(0,1fr)}.vbAll .vbArea{font-size:.82rem}.vbAll .vbCell{min-height:106px}.vbAll .vbLegend{margin-left:91px}}
+@media(max-width:850px){.vbTiles{grid-template-columns:repeat(4,minmax(0,1fr))}.vbRow{grid-template-columns:1fr;margin-bottom:17px}.vbCell .vbName{font-size:.91rem}.vbArea small{display:inline;margin-left:8px}.vbLegend{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.vbTiles,.vbSingle .vbTiles{grid-template-columns:1fr 1fr}.vbCell{padding:11px;min-height:96px}.vbNav{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.vbNav span{display:none}.vbPrompt{flex-wrap:wrap}.vbPrompt .grow{min-width:162px}.vbLink button{width:100%}.vbLegend button{font-size:.77rem}}
+@media print{button.vbCell{display:flex!important;min-height:0!important;padding:4px;box-shadow:none}.vbCell .vbName{font-size:8pt}.vbMeta,.vbCell small{font-size:7pt}.vbNav,.vbLegend,.vbLink{display:none}.vbRow{grid-template-columns:70px minmax(0,1fr);margin-bottom:4px}.vbTiles{grid-template-columns:repeat(8,minmax(0,1fr))}.vbArea{font-size:8pt}.vbTiles,.vbRow{gap:3px}}
 </style></head><body><header><canvas id="mountains" aria-hidden="true"></canvas><nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><a href="./">My journal</a><button data-op="backup">Backup</button><button data-op="import">Import</button></nav>
 <h1>One <i>week</i></h1></header>
 <div class="tabs" aria-label="Planner sections" role="navigation"></div>
@@ -153,7 +190,7 @@ landscape();new ResizeObserver(landscape).observe(document.querySelector('header
 'use strict';
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const labels={challenge:'Big challenge',adventure:'Mini-adventures',habit:'Quarterly habits',goal:'Monthly goals'};
-const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback',audit:'Seven-day time audit'};
+const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback',audit:'Seven-day time audit',vision:'8 × 8 vision board'};
 const categories=['Movement','Learning','Community','Experiences','Money & habits'];
 // The number of each prompt matches the order in the source caption.
 const ideas=[
@@ -186,7 +223,7 @@ const txt=(s,n=5000)=>typeof s==='string'&&s.length<=n;
 const arr=(x,n,fn)=>Array.isArray(x)&&x.length<=n&&x.every(fn);
 function validate(s){
  const fail=()=>{throw Error('Choose a valid 2027 planner JSON file. Coaching journal files belong in My journal.')};
- if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s)||!auditValid(s))fail();
+ if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s)||!auditValid(s)||!vision.valid(s))fail();
  const ids=new Set();
  if(!arr(s.items,2000,x=>{
  if(!x||!integer(x.id,1,100000000)||ids.has(x.id)||!Object.hasOwn(labels,x.kind)||typeof x.kind!=='string'||!integer(x.m,0,11)||!txt(x.name,200)||!x.name.trim()||!txt(x.next,800)||!txt(x.busy,800)||!txt(x.notes)||!integer(x.source,0,40)||typeof x.done!=='boolean'||typeof x.paused!=='boolean'||!arr(x.days,365,d=>typeof d==='string'&&/^2027-\d\d-\d\d$/.test(d)))return false;
@@ -801,6 +838,116 @@ function auditOp(action,a){
 }
 
 
+// Standalone board. Examples only enter the planner through an explicit Add to plan.
+const vision = (()=>{
+ const phases=['Build the foundation','Build consistency','Grow & expand','Sustain & reflect'];
+ const questions=['What would be easy to try on a busy week?','What was worth repeating? Make the difficult part smaller.','What would be fun to explore if there is room?','What still fits your life? Keep, change or let it go.'];
+ const seed=[
+  ['Invite a friend for chai','Send a voice note','Share a Sunday breakfast','Walk with a friend','Join a local meetup','Bring two friends together','Thank an old friend','Repeat a favourite outing'],
+  ['Walk after dinner','Try a short easy run','Repeat a familiar route','Try a short strength routine','Join a group run','Try a dance class','Keep one easy session','Choose a winter walk'],
+  ['Map a short breakfast ride','Explore a nearby park','Ride a favourite route','Find a local viewpoint','Try a new breakfast stop','Take a day trip','Revisit a favourite place','Save one travel memory'],
+  ['Read five pages','Pick a book for fun','Read on the commute','Share a passage','Try a new author','Visit a book fair','Reread a favourite chapter','Choose a book to gift'],
+  ['Photograph a familiar street','Sketch a ride route','Keep a tiny photo diary','Record a morning sound','Make a short ride film','Cook a new dish','Print a favourite photo','Collect the year’s stories'],
+  ['Keep a free evening','Put the phone away at tea','Take a quiet lunch break','Protect a slow Sunday','Spend an afternoon outdoors','Try a screen-free outing','Drop a draining routine','Leave a weekend unplanned'],
+  ['List recurring bills','Set a ride budget','Check one week of spending','Review a subscription','Price a weekend trip','Compare two big purchases','Review an annual expense','Plan a January buffer'],
+  ['Help a neighbour','Thank someone who helped','Share a useful skill','Lend a book','Offer time to a local cause','Mentor someone once','Pass along unused gear','Ask what help is useful']
+ ].flat();
+ const qOf=i=>Math.floor(i%8/2),area=i=>Math.floor(i/8);
+ const names=phases.map((s,q)=>'Q'+(q+1)+' · '+s);
+ const valid=s=>{
+   if(s.vision!==undefined&&(!arr(s.vision,64,r=>r===null||Array.isArray(r)&&r.length===3&&txt(r[0],200)&&integer(r[1],0,3)&&typeof r[2]==='boolean')||s.vision.length!==64))return false;
+   const links=new Set();
+   return Array.isArray(s.items)&&s.items.every(x=>{if(x?.visionSlot===undefined)return true;
+     if(!integer(x.visionSlot,0,63)||links.has(x.visionSlot))return false;
+     links.add(x.visionSlot);return true})
+ };
+ let open=false,filter=-1,stars=false;
+ function read(i){
+   const data=db.vision?.[i],plan=db.items.find(x=>x.visionSlot===i);
+   return {i,plan,name:plan?.name??data?.[0]??seed[i],q:plan?quarter(plan.m):data?.[1]??qOf(i),star:data?.[2]||false,sample:!plan&&!data}
+ }
+ function write(i,data){
+   if(!db.vision)db.vision=Array(64).fill(null);
+   db.vision[i]=data
+ }
+ function start(){
+   if(!active('vision'))return;
+   open=true;tab='Year';stars=false;
+   filter=window.matchMedia?.('(max-width: 850px)').matches?quarter(current):-1
+ }
+ const close=()=>{open=false};
+ function card(c,paused){
+   const {name,q,i,plan,star,sample}=c;
+   const label=plan?(plan.paused?'Paused':plan.done?'Complete':MONTHS[plan.m].slice(0,3)+' · planned'):!name?'Blank':sample?'Idea':'Mine';
+   return btn('vCell:'+i,'<span class="vbMeta"><b>Q'+(q+1)+'</b>'+(star?'<span aria-label="Starred">★</span>':'')+'</span><span class="vbName">'+(e(name)||'+ Add idea')+'</span><small>'+e(label)+'</small>',
+    'vbCell vbQ'+q+(plan?' vbPlanned':'')+(star?' vbStarred':'')+(paused?' vbPaused':''),'','aria-label="'+e(topics[area(i)]+', '+names[q]+', '+(name||'Add idea')+', '+label+(star?', starred':''))+'"')
+ }
+ function view(){
+   const all=seed.map((_,i)=>read(i));
+   const show=c=>(filter<0||c.q===filter)&&(!stars||c.star);
+   const sections=topics.map((t,a)=>{
+     const group=all.filter(c=>area(c.i)===a&&show(c)).sort((x,y)=>x.q-y.q||x.i-y.i);
+     const paused=!enabled(a);
+     if(stars&&!group.length)return '';
+     return '<div class="vbRow"><div class="vbArea">'+e(t)+(paused?'<small>Paused</small>':'')+'</div><div class="vbTiles">'+(group.map(c=>card(c,paused)).join('')||'<p class="small">No ideas here this quarter.</p>')+'</div></div>'
+   }).join('');
+   const q=filter;
+   return '<div class="head"><div><div class="eyebrow">2027 · 8 × 8</div><h2>Vision board</h2></div>'+btn('vBack','Back to year','outline')+'</div>'+
+    '<section class="vbIntro"><div class="row"><div class="grow"><div class="mini">One vision</div><h3 class="wrap">'+e(db.theme||'Give the year a theme')+'</h3></div>'+edit('theme','year theme')+'</div>'+
+    '<p class="hint">Tap a square to personalise, move or star it. Ideas stay off your calendar until you add them to your plan.</p></section>'+
+    '<div class="vbNav">'+['All',...phases.map((_,k)=>'Q'+(k+1))].map((t,k)=>btn('vFilter:'+(k-1),t,'','', 'aria-pressed="'+(filter===k-1)+'"')).join('')+btn('vStars','★ <span>Starred</span>','','','aria-label="Starred only" aria-pressed="'+stars+'"')+'</div>'+
+    (q<0?'<div class="vbLegend">'+names.map((v,i)=>btn('vFilter:'+i,e(v),'vbQ'+i)).join('')+'</div>':
+      '<div class="vbPrompt vbQ'+q+'"><div class="grow"><b>'+e(names[q])+'</b><p class="hint">'+e(questions[q])+'</p>'+(q>0?'<p class="hint">Review your Q'+q+' habit before adding another.</p>':'')+'</div>'+(active('cycles')?btn('cycle:'+q,'Cycle '+(q+1),'outline'):'')+'</div>')+
+    '<div class="vbBoard '+(filter<0?'vbAll':'vbSingle')+'">'+(sections||'<section>No starred ideas in this view. Turn off the star filter to see all options.</section>')+'</div>'+
+    '<p class="hint">Each area has eight spaces. “Idea” marks an example. Paused areas stay off your schedule until you enable them. The board is saved in your planner backup and excluded from Coach sync.</p>'
+ }
+ function editor(i){
+   const c=read(i),t=area(i),p=c.plan,paused=!enabled(t),label=topics[t]+' · '+(i%8+1)+' of 8';
+   const pauseHint=paused?'<p class="small space">This area is paused. Check your life areas in Notebook and your preferences in Week before scheduling.</p>':'';
+   const star='<label class="flex"><input name="star" type="checkbox" '+(c.star?'checked':'')+'>Star this idea</label>';
+   if(p){
+     dialog(label,'<p class="wrap">'+e(p.name)+'</p><p class="hint">'+e(labels[p.kind])+' · '+e(schedule(p))+(p.paused?' · Paused':p.done?' · Complete':'')+'</p>'+star+pauseHint+
+       '<p class="small space">The title and quarter follow your plan. Unlinking leaves the scheduled item in your plan.</p>',d=>write(i,[p.name,c.q,!!d.star]),'Save',btn('vUnlink:'+i,'Unlink','quiet')+btn('edit:'+p.id,'Edit plan','outline'));
+     return
+   }
+   dialog(label,'<p class="small">'+(c.sample?'An editable example. ':'')+'Leave the idea blank to clear the square.</p>'+input('Idea','title',c.name,200,2)+selectable('quarter','Quarter',names,c.q)+star+pauseHint+
+     '<div id="vbError" role="alert" class="warning"></div>',d=>{
+       const name=d.title.trim();write(i,[name,+d.quarter,!!name&&!!d.star]);reveal(+d.quarter);
+     },'Save idea',(c.sample?'':btn('vRestore:'+i,'Reset square','quiet'))+(paused?'':btn('vPlan:'+i,'Plan this','outline')))
+ }
+ function reveal(q){if(filter!==-1&&q!==filter){filter=q;notice('Moved to Q'+(q+1))}}
+ function plan(i){
+   const form=modal.querySelector('form'),d=Object.fromEntries(new FormData(form)),name=d.title.trim(),q=+d.quarter;
+   if(!name){$('#vbError').textContent='Enter an idea to schedule.';return}
+   if(!enabled(area(i))||read(i).plan)return;
+   const same=db.items.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
+   if(same){$('#vbError').textContent='Already in your year plan · '+schedule(same)+(same.paused?' · Paused':'')+'. Edit it there or choose a different title.';return}
+   const id=Math.max(0,...db.items.map(x=>x.id))+1;
+   if(db.items.length>=2000||id>100000000){$('#vbError').textContent='Your plan is full.';return}
+   const m=quarter(current)===q?current:q*3;
+   const x=make(id,'goal',m,name);
+   itemEditor(x,true,()=>{
+     x.visionSlot=i;write(i,[x.name,quarter(x.m),!!d.star]);reveal(quarter(x.m));notice('Added to '+schedule(x))
+   })
+ }
+ function act(a,i){
+   if(a==='vOpen'){start();render(true);return true}
+   if(!open||tab!=='Year'||!active('vision'))return false;
+   switch(a){
+    case 'vBack':close();render(true);break;
+    case 'vFilter':filter=i;render();break;
+    case 'vStars':stars=!stars;render();break;
+    case 'vCell':editor(i);break;
+    case 'vPlan':plan(i);break;
+    case 'vRestore':dialog('Restore example?', '<p class="wrap">'+e(seed[i])+'</p><p class="hint">This replaces the idea, its quarter and its star.</p>',()=>{write(i,null);reveal(qOf(i))},'Restore');break;
+    case 'vUnlink':{const c=read(i);if(c.plan)dialog('Keep this as a separate idea?','<p>Your scheduled plan will stay intact.</p>',()=>{write(i,[c.name,c.q,c.star]);delete c.plan.visionSlot},'Unlink');break}
+    default:return false
+   }
+   return true
+ }
+ return {start,close,valid,act,view,get open(){return open}}
+})();
+
 let month=current,tab='Week',cat=-1,term='',light=false,db=validate(starter()),known=null,blocked=false,ok=false;
 try{known=localStorage.getItem(key);if(known!==null)db=validate(JSON.parse(known));ok=true}catch{blocked=true}
 const active=k=>!db.hidden.includes(k),all=k=>db.items.filter(x=>!x.paused&&x.kind===k).sort((a,b)=>a.m-b.m);
@@ -830,9 +977,11 @@ function section(k,items,calendar=false){
  return `<section class="${k} ${k==='challenge'?'wide':''}"><div class="row"><div class="summary"><span class="symbol">${icon(k)}</span><div><h3>${k==='challenge'&&items.length>1?'Big challenges':labels[k]}</h3><small>${k==='challenge'?'Misogi · ':''}${count} of ${items.length} complete</small></div></div>${btn('new:'+k,'','square','plus',`aria-label="Add to ${labels[k]}"`)}</div>${items.map(x=>task(x,calendar)).join('')||`<p class="hint">Use + to add your own, or choose from Ideas.</p>`}</section>`
 }
 function yearView(){
+ if(vision.open&&active("vision"))return vision.view();
  let paused=db.items.filter(x=>x.paused);
  return `<div class="head"><div><div class="eyebrow">2027 · Year plan</div><h2>My priorities</h2></div><div class="flex">${btn('modules','Modules','outline','settings')}${btn('new:goal','Add goal','primary','plus')}</div></div>
  <div class="row" style="margin-bottom:20px"><div class="wrap" style="font:italic 1.24rem/1.4 Georgia,serif">${e(db.theme||'Give this year a theme')}</div>${edit('theme','year theme')}</div>
+ ${active('vision')?`<section class="vbLink row"><div class="grow"><b>Vision board</b><p class="small">Eight areas · four quarters · one vision</p></div>${btn('vOpen','Open 8 × 8 board','outline')}</section>`:''}
  ${active('challenge')?section('challenge',all('challenge')):''}
  ${active('cycles')?'<details class="cycles"><summary>Four 12-week cycles · questions and trade-offs</summary><div class="grid space">'+[0,1,2,3].map(k=>cycleBox(k)).join('')+'</div></details>':''}
  <div class="yeargrid">${['adventure','habit'].filter(active).map(k=>section(k,all(k))).join('')}</div>
@@ -899,7 +1048,7 @@ function render(top=false){
  }
 }
 function showModule(k){db.hidden=db.hidden.filter(v=>v!==k)}
-function itemEditor(x,fresh=false){
+function itemEditor(x,fresh=false,fromBoard=null){
  let kinds=Object.keys(labels);
  dialog(fresh?'Add to my plan':'Edit my plan',input('What will you do?','name',x.name,200,2,'required')+
  `<div class="grid"><label>Module<select name="kind">${options(Object.values(labels),kinds.indexOf(x.kind))}</select></label><label><span id="when">Target month</span><select name="m">${options(MONTHS,x.m)}</select></label></div><p class="hint" id="info"></p>`+
@@ -910,6 +1059,7 @@ function itemEditor(x,fresh=false){
  let kind=kinds[+d.kind],m=+d.m;
  Object.assign(x,{kind,m,name:d.name.trim(),next:d.next,busy:d.busy,notes:d.notes,paused:!!d.paused});
  if(fresh)db.items.push(x);
+ if(fromBoard)fromBoard();
  showModule(kind);if(tab==='Month')month=m;
  if(tab==='Ideas')notice('Added to '+schedule(x)+'. See it in Year or Month.')
  },fresh?'Add to plan':'Save',fresh?'':btn('remove:'+x.id,'Delete','quiet'));
@@ -932,15 +1082,15 @@ $('#file').onchange=async ev=>{
  if(file.size>50000000)throw Error();
  let draft=validate(JSON.parse(await file.text()));
  dialog('Import this plan?',`<p class="wrap">${e(draft.theme)}</p><p class="space">${draft.items.length} items · ${draft.pages.length} notebook pages</p><p class="space">This will replace the planner in this browser. Your coaching journal stays separate. Importing turns off Coach sync until you reconnect.</p><div class="space">${btn('backup','Back up current plan first','outline')}</div>`,()=>{
- coaching.stop(true);auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
+ coaching.stop(true);vision.close();auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
  },'Import plan')
  }catch{notice('Invalid planner file. For a coaching layer, use My journal.')}
 };
 function change(op){
  let [action,a,b]=op.split(':'),i=+a,x=db.items.find(v=>v.id===i);
- if(coaching.act(action)||auditOp(action,a)||lifeAction(action,a))return;
+ if(vision.act(action,i)||coaching.act(action)||auditOp(action,a)||lifeAction(action,a))return;
  switch(action){
- case 'tab':auditPage=false;tab=a;render(true);return;
+ case 'tab':vision.close();auditPage=false;tab=a;render(true);return;
  case 'backup':backup();return;
  case 'import':$('#file').click();return;
  case 'print':window.print();return;
@@ -976,6 +1126,12 @@ function change(op){
 }
 document.addEventListener('click',event=>{const b=event.target.closest('[data-op]');if(b)change(b.dataset.op)});
 window.addEventListener('storage',ev=>{if((ev.key===key||ev.key===null)&&ev.newValue!==known){blocked=true;ok=false;sync();notice('Another tab changed your planner. Back up unsaved edits, then reload.')}});
+function openVisionLink(){
+ if(window.location?.hash!=='#vision')return;
+ tab='Year';vision.start()
+}
+openVisionLink();
+window.addEventListener('hashchange',()=>{if(window.location.hash==='#vision'){if(modal.open)modal.close();openVisionLink();render(true)}});
 render();coaching.init();
 
 
