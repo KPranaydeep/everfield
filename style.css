@@ -239,3 +239,39 @@ dialog [role=alert]{z-index:5}
 .install[open] summary svg{transform:rotate(180deg)}
 .entry small{font-size:.875rem}
 @media(max-width:490px){.entrance{padding:10px}.entry{padding:20px}.panorama{height:123px;padding:0 20px}.gate{border-radius:20px}.tools{gap:5px}.tools .icon{height:36px;width:36px}}
+
+.trialCard,.trialGrade,.trialItem,.trialSteps>div,.trialRate,.trialMeter label{display:flex;align-items:center;gap:14px}
+.trialCard{width:100%;padding:17px 21px;margin:18px 0 0;text-align:left;background:#ebf1e7;border:1px solid #d5e1ce;border-radius:16px}
+.trialCard>svg{width:29px;height:29px}
+.trialCard strong{font-size:1.55rem}
+.trialCard span:last-child{white-space:nowrap;margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+.trialBanner{font-size:.95rem!important;color:#224a37;background:#ecf1e7;border-radius:10px;padding:10px}
+.circlePage{margin:20px 0 54px}
+.circleIntro{background:linear-gradient(100deg,#fff7e5 2%,#fff7e5db 37%,#fff7e500 78%),url('./hills.webp') center 55%/cover;border-radius:20px;padding:clamp(24px,4vw,52px);margin:16px 0 0}
+.circleIntro h1{margin:9px 0 0}
+.circleIntro small{color:var(--green);margin-top:12px}
+.circleIntro p{max-width:430px;color:#304c3d}
+.circleGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.circleGrid>div{min-width:0}
+.circlePage .panel{padding:clamp(16px,2.5vw,28px);margin:20px 0 0}
+.circlePage .panel h2{font-size:1.75rem;margin:0}
+.trialStripe{display:flex;gap:4px;height:9px;margin:19px 0 6px}
+.trialStripe i{background:#34634d;border-radius:5px}
+.trialStripe i:nth-child(2){background:#ce8d43}
+.trialStripe i:last-child{background:#727b9c}
+.trialItem,.trialSteps>div{align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--border)}
+.trialItem svg{width:23px;flex:none;color:var(--green)}
+.trialItem:nth-child(4) svg{color:#995f22}
+.trialItem:nth-child(5) svg{color:#59668b}
+.trialItem p,.trialSteps small{margin:5px 0 0}
+.trialItem+small,.circlePage .panel .link,.trialDetail,.trialSteps details{margin-top:16px}
+.trialSteps b{flex:none;min-width:61px;padding:5px 7px;border-radius:8px;background:#eff2e9;text-align:center;font-size:.91rem}
+.trialSteps strong{font-size:1.4rem}
+.trialSteps p{margin:10px 0 0}
+.trialGrade{border-radius:14px;background:#eef3ea;padding:15px;margin:14px 0;justify-content:space-around;text-align:center}
+.trialGrade b{display:block;font:1.75rem var(--title);color:var(--green)}
+.trialMeter label,.trialRate{justify-content:space-between;margin-bottom:1px}
+.trialRate select{width:115px}
+.trialMeter progress{display:block;accent-color:var(--green);height:10px;width:100%}
+.trialDetail+button,.circlePage details+button{margin-top:16px}
+@media(max-width:740px){.circleGrid{display:block}.circleIntro{background-image:linear-gradient(100deg,#fff7e5f5,#fff7e5b0 74%,#fff7e526),url('./hills.webp');padding:21px 16px}.trialCard{padding:14px 12px;gap:9px}.trialCard strong{font-size:1.32rem}.trialCard svg{width:22px}.trialCard small{font-size:.86rem}.trialCard span:last-child{font-size:.86rem}.circlePage .panel{margin-top:13px}.circleIntro h1{font-size:2.3rem}.circleIntro small{display:inline-block;background:#fff9ebd9;padding:3px 5px;border-radius:6px}.circlePage .aRow{flex-wrap:wrap}}
