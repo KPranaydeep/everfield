@@ -1,6 +1,7 @@
 'use client'
 import {Impact,LifeSummary,Priorities,Benefits,Rationale} from './impact'
 import {reviewAdvice,result,priorities,dims,utility,cue} from './value'
+import {Reading,TrialCard,TrialForm} from './reading'
 import Discover from './discover'
 import {HomeScreen,useInstall} from './home-screen'
 import React,{useEffect,useState,useRef} from 'react'
@@ -60,18 +61,20 @@ function Modal({title,close,children}){
 }
 export default function Journal({session,leave,installState}){
  const [draft,setDraft]=useState(null),[file,setFile]=useState(null)
- const [j,setJ]=useState(session.journal),[tab,setTab]=useState(0),[modal,show]=useState(''),[d,D]=useState(null),[err,error]=useState(''),[msg,toast]=useState(''),[busy,setBusy]=useState(false),[novel,setNovel]=useState(false),[day,setDay]=useState(''),[off,setOff]=useState(false),[imported,setImport]=useState(null)
+ const [j,setJ]=useState(session.journal),[tab,setTab]=useState(()=>location.hash==='#reading-circle'?4:0),[modal,show]=useState(''),[d,D]=useState(null),[err,error]=useState(''),[msg,toast]=useState(''),[busy,setBusy]=useState(false),[novel,setNovel]=useState(false),[day,setDay]=useState(''),[off,setOff]=useState(false),[imported,setImport]=useState(null)
  const picker=useRef(),timer=useRef(),lock=useRef(false)
  function notify(s){clearTimeout(timer.current);toast(s);timer.current=setTimeout(()=>toast(''),3500)}
  useEffect(()=>{
+ const navigate=()=>{setTab(location.hash==='#reading-circle'?4:0);window.scrollTo(0,0)}
+ window.addEventListener('hashchange',navigate)
  const update=()=>setDay(today());update()
  const t=setInterval(update,30000)
- return ()=>clearInterval(t)
+ return ()=>{clearInterval(t);window.removeEventListener('hashchange',navigate)}
  },[])
  if(!day)return null
  const {age,start,next}=cycle(j.birth,day), existing=j.reviews.find(r=>r.start===start), active=j.hobbies.filter(h=>h.status==='Active')
  const phase=phases.find(([a,b])=>age>=a&&age<=b)
- const go=n=>{setTab(n);window.scrollTo(0,0)}
+ const go=n=>{if(n===4||location.hash==='#reading-circle')history.replaceState(null,'',location.pathname+location.search+(n===4?'#reading-circle':''));setTab(n);window.scrollTo(0,0)}
  const open=(m,x=j)=>{D(x);error('');setDraft(null);show(m)}
  const close=()=>{if(!busy){show('');error('')}}
  const patch=x=>D(prev=>({...prev,...x}))
@@ -133,6 +136,7 @@ export default function Journal({session,leave,installState}){
  <div className="tools"><button className="sync" onClick={()=>open('Data & backups')}><ShieldCheck/>{busy?'Saving':'Private'}</button><button className="icon" disabled={busy} onClick={leave} aria-label="Lock journal"><LockKeyhole/></button><button className="icon" aria-label="Settings" onClick={()=>open('Settings')}><Settings/></button></div>
  </div></header>
  <main className="wrap">
+ {tab===4&&<Reading j={j} day={day} open={open} back={()=>go(0)}/>}
  {tab===0&&<>
  <section className="hero">
  <div className="eyebrow"><CalendarDays/>{!j.birth?'Annual hobby journal':'Age '+age+' · '+fmt(start)}</div>
@@ -140,6 +144,7 @@ export default function Journal({session,leave,installState}){
  <p>{!j.birth?'Set your birthday to start your annual review.':start===day&&!existing?'Happy birthday! Take a moment to reflect.':(existing?'Next review · '+fmt(next):'Review the year and choose what to keep.')}</p>
  <button className="solid" onClick={birthday}>{!j.birth?<CalendarPlus/>:<NotebookPen/>}{!j.birth?'Set birthday':existing?'Edit birthday review':'Start birthday review'}</button>
  </section>
+ <TrialCard j={j} day={day} show={()=>go(4)}/>
  <div className="heading"><h2>My hobbies</h2><small className="badge">{active.length} active</small><div className="grow"/><button className="outline" onClick={()=>edit()}><Plus/>Add hobby</button></div>
  <div className="cards">{active.map(card)}</div>
  {!active.length&&<p>Choose Add hobby to record a favourite, or explore the discovery map.</p>}
@@ -162,6 +167,7 @@ export default function Journal({session,leave,installState}){
  <div className="bottom"><button onClick={()=>open('My profile')}>My profile</button><button onClick={()=>open('Data & backups')}>Data & backups</button><button onClick={()=>open('Model briefing')}>AI briefing</button></div>
  </main>
  {modal&&<Modal key={modal} title={modal} close={close}>
+ <TrialForm {...{modal,j,d,day,patch,save,buttons,submit}}/>
  {modal==='Life priorities'&&<form onSubmit={submit(()=>{if(!priorities(d).some(Boolean))return error('Select at least one life priority.');save(d,'Priorities saved')})}><Priorities j={d} patch={patch}/>{buttons('Save priorities')}</form>}
  {modal==='Home screen'&&<HomeScreen state={installState}/>}
  {modal==='Settings'&&<div className="menu">

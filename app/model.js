@@ -1,3 +1,4 @@
+import {circleSchema} from './trial-schema.js'
 import {defaultPriorities,utility} from './value.js'
 import {additions} from './directory.js'
 import {z} from 'zod'
@@ -27,7 +28,7 @@ const currency=z.number().finite().min(0).max(1e10).nullable().optional()
 const hobby=z.object({outcomes:z.array(z.number().int().min(-2).max(2).nullable()).length(12).optional(),spent:currency,returns:currency,proof:z.string().max(300).optional(),checked:day.optional(),id:z.string().min(1).max(80),name:z.string().trim().min(1).max(60),category:z.enum(categories),rhythm:z.string().max(80),status:z.enum(states),level:z.number().int().min(0).max(3),art:z.enum(['shoe','camera','reel','auto']),ratings:z.union([z.tuple([]),z.array(z.number().int().min(0).max(10)).length(5)]),note:z.string().max(600),rated:day.or(z.literal('')),added:day})
 const measure=z.string().max(8).refine(x=>x===''||(+x>0&&+x<=999))
 const base=z.object({priorities:z.array(z.number().int().min(0).max(5)).length(12).refine(a=>a.some(Boolean)).default(()=>[...defaultPriorities]),fit:z.object({gear:z.string().max(60).default(''),minHeight:measure.default(''),maxHeight:measure.default(''),maxWeight:measure.default(''),goal:z.number().int().min(0).max(4),effort:z.number().int().min(0).max(3),energy:z.number().int().min(0).max(2),recovery:z.number().int().min(0).max(2),budget:z.number().int().min(0).max(3),minutes:z.number().int().min(10).max(1440),company:z.number().int().min(0).max(2),space:z.number().int().min(0).max(2),avoid:z.boolean(),curious:z.string().max(200),exclude:z.string().max(200),filled:z.boolean()}),birth:day.or(z.literal('')),height:measure,weight:measure,hours:z.number().min(0).max(168),ideas:z.array(z.string().max(80)).length(2),hobbies:z.array(hobby).max(500).refine(h=>new Set(h.map(x=>x.id)).size===h.length)})
-export const schema=base.extend({version:z.literal(1),reviews:z.array(base.extend({start:day,saved:day,age:z.number().int().min(0).max(500),reflection:z.string().max(1500),plan:z.string().max(1500)})).max(500)})
+export const schema=base.extend({circle:circleSchema.optional(),version:z.literal(1),reviews:z.array(base.extend({start:day,saved:day,age:z.number().int().min(0).max(500),reflection:z.string().max(1500),plan:z.string().max(1500)})).max(500)})
 export const goals=['Movement','Creativity','Relaxation','Connection','Learning']
 export const fitness=['Mostly seated','Gentle movement','Moderate effort','Vigorous effort']
 export const money=['No new spending','Up to ₹500','Up to ₹2,000','Flexible']

@@ -45,7 +45,7 @@ function Landing({enter,installState,offline}){
  }
  return <main className="entrance"><section className="gate">
  <div className="panorama"><div><Sprout size={34} strokeWidth={1.8}/>Everfield</div><span>Your annual hobby journal</span></div>
- <div className="entry"><h2>{raw?'Welcome back':file?'Bring your journal here':'Start your journal'}</h2>
+ <div className="entry">{location.hash==='#reading-circle'&&<p className="trialBanner">Reading circle · {raw?'Unlock to open your plan.':'Create or import a journal to open the plan.'}</p>}<h2>{raw?'Welcome back':file?'Bring your journal here':'Start your journal'}</h2>
  <p>{raw?'Use your passphrase to unlock this device.':encrypted?'Enter your backup passphrase. It will also unlock this copy.':file?'Choose a passphrase to encrypt your imported entries.':'Your entries stay encrypted in this browser. Keep your passphrase safe. There’s no password reset.'}</p>
  {blocked?<p role="alert">Allow site storage and reopen Everfield.</p>:<form onSubmit={submit} key={label+setup}>
  <label>{encrypted?'Backup passphrase':'Passphrase'}<div className="pass"><input type={show?'text':'password'} name="passphrase" autoComplete={setup?'new-password':'current-password'} required placeholder={setup?'At least 12 characters':'Enter passphrase'} />
