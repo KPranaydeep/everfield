@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff5df">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uT/VilK/vyeOd+hKmU5rNsTppvgbxlF535280MnPWLQ=' 'sha256-JAZjXfVux+uaojXBVtij/qqt8rCiF+avMMI/lCUef0E='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uT/VilK/vyeOd+hKmU5rNsTppvgbxlF535280MnPWLQ=' 'sha256-jaABjGIpF8Qsh+cyfWXy2q7dW4U0UF3SWCo7dDF3JRU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; object-src 'none'; frame-src 'none'">
 <title>My plan · Everfield 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163e34'/%3E%3Ccircle cx='16' cy='14' r='8' fill='%23ffbc62'/%3E%3Cpath d='M3 16Q14 16 29 22M3 22Q13 25 27 26' fill='%23163e34' stroke='%23fff4de' stroke-width='2'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box} :root{--ink:#163e34;--muted:#52675e;--brick:#a24318;--line:#d8dfd4;--paper:#faf9f3;--soft:#f0f2e9;--display:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);font:100%/1.5 system-ui,sans-serif}
@@ -113,6 +113,23 @@ details summary{padding-block:5px}
 @media(max-width:850px){.vbTiles{grid-template-columns:repeat(4,minmax(0,1fr))}.vbRow{grid-template-columns:1fr;margin-bottom:17px}.vbCell .vbName{font-size:.91rem}.vbArea small{display:inline;margin-left:8px}.vbLegend{grid-template-columns:1fr 1fr}}
 @media(max-width:570px){.vbTiles,.vbSingle .vbTiles{grid-template-columns:1fr 1fr}.vbCell{padding:11px;min-height:96px}.vbNav{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.vbNav span{display:none}.vbPrompt{flex-wrap:wrap}.vbPrompt .grow{min-width:162px}.vbLink button{width:100%}.vbLegend button{font-size:.77rem}}
 @media print{button.vbCell{display:flex!important;min-height:0!important;padding:4px;box-shadow:none}.vbCell .vbName{font-size:8pt}.vbMeta,.vbCell small{font-size:7pt}.vbNav,.vbLegend,.vbLink{display:none}.vbRow{grid-template-columns:70px minmax(0,1fr);margin-bottom:4px}.vbTiles{grid-template-columns:repeat(8,minmax(0,1fr))}.vbArea{font-size:8pt}.vbTiles,.vbRow{gap:3px}}
+.rfMorning{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;position:relative;overflow:hidden;background:linear-gradient(115deg,#fff4dc,#fffaf1 57%,#eff4e9);border-color:#e8dcc0}
+.rfMorning:before{content:"";width:24px;height:15px;flex:none;background:radial-gradient(circle at bottom,#e49342 0 53%,transparent 56%);border-bottom:2px solid #9d542b;margin-top:2px}
+.rfMorning .eyebrow{margin:0 0 5px}.rfMorning p{font:1.21rem/1.36 var(--display);letter-spacing:-.012em}
+.rfMorning .square{flex:none;margin:-6px}
+.rfEntry{background:linear-gradient(110deg,#e9f2ed,#edf2f4)}
+.rfWrap .row>button,.rfPrivate .row>button{flex:none}
+.rfWrap>.row:first-child{margin-bottom:5px}.rfWrap h3{font-size:1.35rem}
+.rfLine,.rfPath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rfMoment,.rfStep{padding:17px;border-radius:13px;min-width:0;overflow-wrap:anywhere}
+.rfMoment h3{font-size:1.33rem;margin:5px 0 10px}
+.rfThen{background:#f0efeb}.rfNext{background:#fff1d8}.rfNow{background:#184b3c;color:#fffef6}.rfNow .hint{color:#e7efe9}.rfNow .mini{color:#ffd399}
+.rfReview{margin-top:16px;border-left:3px solid #c6a166;padding-left:15px}.rfPath{margin-top:15px}
+.rfStep{display:flex;justify-content:flex-start;align-items:flex-start;text-align:left;flex-direction:column;gap:4px;background:#faf9f3;border:1px solid var(--line);font-weight:400}
+.rfStep .mini{margin-bottom:1px}.rfStep strong{font:1.23rem var(--display)}.rfStep .wrap{max-width:100%}
+.rfCurrent{border-color:#416856;background:#eff5e9}
+@media(max-width:760px){.rfLine,.rfPath{grid-template-columns:1fr}.rfMoment,.rfStep{padding:13px}.rfMoment h3{font-size:1.23rem;margin-bottom:5px}.rfMorning{padding:13px;gap:7px}.rfMorning:before{display:none}.rfMorning p{font-size:1.07rem}.rfPrivate .row{flex-wrap:wrap}.rfWrap .row>button{padding-inline:9px}}
+@media print{.rfWrap,.rfPrivate,.rfMorning{display:none!important}}
 </style></head><body><header><canvas id="mountains" aria-hidden="true"></canvas><nav><div class="brand"><svg viewBox="0 0 36 36"><path d="M2 23h32M6 27h24M12 31h12M9 23a9 9 0 0 1 18 0M18 4v6M5 10l4 4m18 0 4-4M2 17l3 1m26 0 3-1M11 6l1.5 3M25 6l-1.5 3"/></svg>2027</div><a href="./">My journal</a><button data-op="backup">Backup</button><button data-op="import">Import</button></nav>
 <h1>One <i>week</i></h1></header>
 <div class="tabs" aria-label="Planner sections" role="navigation"></div>
@@ -191,7 +208,7 @@ landscape();new ResizeObserver(landscape).observe(document.querySelector('header
 'use strict';
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const labels={challenge:'Big challenge',adventure:'Mini-adventures',habit:'Quarterly habits',goal:'Monthly goals'};
-const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback',audit:'Seven-day time audit',vision:'8 × 8 vision board'};
+const features={...labels,areas:'Life areas',time:'Weekly time budget',wishes:'13 wishes',pages:'Reading & notes',review:'Monthly reviews',cycles:'12-week cycles',learn:'Learn from feedback',audit:'Seven-day time audit',vision:'8 × 8 vision board',manifesto:'Morning manifesto',trajectory:'Six-month trajectory',connection:'Connection reflections'};
 const categories=['Movement','Learning','Community','Experiences','Money & habits'];
 // The number of each prompt matches the order in the source caption.
 const ideas=[
@@ -224,7 +241,7 @@ const txt=(s,n=5000)=>typeof s==='string'&&s.length<=n;
 const arr=(x,n,fn)=>Array.isArray(x)&&x.length<=n&&x.every(fn);
 function validate(s){
  const fail=()=>{throw Error('Choose a valid 2027 planner JSON file. Coaching journal files belong in My journal.')};
- if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s)||!auditValid(s)||!vision.valid(s))fail();
+ if(!s||s.version!=='everfield-planner-2027-v1'||!txt(s.theme,190)||!arr(s.hidden,20,x=>typeof x==="string"&&Object.hasOwn(features,x))||!checkLife(s)||!auditValid(s)||!vision.valid(s)||!reflections.valid(s))fail();
  const ids=new Set();
  if(!arr(s.items,2000,x=>{
  if(!x||!integer(x.id,1,100000000)||ids.has(x.id)||!Object.hasOwn(labels,x.kind)||typeof x.kind!=='string'||!integer(x.m,0,11)||!txt(x.name,200)||!x.name.trim()||!txt(x.next,800)||!txt(x.busy,800)||!txt(x.notes)||!integer(x.source,0,40)||typeof x.done!=='boolean'||typeof x.paused!=='boolean'||!arr(x.days,365,d=>typeof d==='string'&&/^2027-\d\d-\d\d$/.test(d)))return false;
@@ -375,10 +392,11 @@ function weekly(){
  ${w.outcome?`<p class="hint">${e(report(w))}</p><p class="wrap">${e(w.note)}</p>`:''}<div class="flex space">${btn('reflect',w.outcome?'Edit check-in':'How did it go?','primary')}${btn('design','Change plan','outline')}</div>`:
  `${breakTime?'<h3>A little space to reflect</h3><p class="hint">Take the week off or pick your own activity. Review your cycle below.</p>':pick?`<h3>${e(pick.name)}</h3><p class="measure">${topics[pick.topic]} · ${pick.min} min · ${pick.cost?'about ₹'+pick.cost:'free'}</p><p>${e(pick.step)}</p><p class="hint">${e(pick.why)}</p><div class="flex space">${btn('pick','Plan this','primary')}${rec.length>1?btn('another','Another idea','outline'):''}</div>`:'<h3>Keep the space free</h3><p class="hint">No suggestions fit your current limits. Choose your own or leave this week open.</p>'}
  <div class="flex space">${btn('design','Choose my own','quiet')}${btn('openWeek','Keep it open','quiet')}${btn('reflect','Log something else','quiet')}</div>`;
- return `<div class="head weekhead"><div><div class="eyebrow">2027 · ${!wk?'Opening weekend':breakTime?'Review week':'Week '+((wk-1)%13+1)+' of 12'}</div><h2>${span(wk)}</h2></div>
+ return `${reflections.morning()}<div class="head weekhead"><div><div class="eyebrow">2027 · ${!wk?'Opening weekend':breakTime?'Review week':'Week '+((wk-1)%13+1)+' of 12'}</div><h2>${span(wk)}</h2></div>
  <div class="flex">${btn('move:-1','Previous','outline','',!wk?'disabled':'')}<select aria-label="Choose week" id="weekSelect">${options(p.weeks.map((_,i)=>span(i)),wk)}</select>${btn('move:1','Next','outline','',wk===52?'disabled':'')}</div></div>
  <div class="nowgrid"><div><section class="mainpick"><div class="row"><div class="eyebrow">${w?'My week':breakTime?'Time off':'One idea for the week'}</div>${btn('week:'+(light?'normal':'light'),light?'Use normal week':'Difficult week','outline')}</div>
  ${plan}</section>
+ ${reflections.weeklyCard()}
  ${active('learn')?`<section><div class="row"><h3>What I’m learning</h3>${btn('summary:'+m,'Month review','quiet')}</div>${previous?`<p class="mini">${span(previous.i)}</p><p class="wrap"><b>${e(previous.name)}</b></p><p class="hint">${e(report(previous))}</p><p class="wrap">${e(previous.note)}</p>`:'<p class="hint">After you try something, a quick check-in helps shape later suggestions. No daily logging needed.</p>'}
  <details class="space"><summary>How suggestions work</summary><p class="hint">Only earlier weeks with feedback count. Recent enjoyment, energy, connection and wanting to repeat carry more weight. Missed opportunities are neutral. Let go removes that specific idea. Change a check-in to revise the advice. Weekly plans are independent of goal completion.</p></details></section>`:''}
  </div><div><section><div class="row"><h3>What matters</h3>${edit('values','values and limits')}</div><p class="wrap">${e(p.good||db.theme||'Describe a good ordinary week.')}</p>${p.protect?`<p class="hint wrap">Protect · ${e(p.protect)}</p>`:''}
@@ -949,6 +967,116 @@ const vision = (()=>{
  return {start,close,valid,act,view,get open(){return open}}
 })();
 
+// These fields live only in the planner and its backup. No Coach copy or sync fields.
+const reflections=(()=>{
+ const empty=()=>({words:'',views:Array(12).fill(null),people:Array(53).fill(null)});
+ const get=()=>db.reflections||empty();
+ const store=()=>db.reflections??=empty();
+ function valid(s){
+   const a=s.reflections;
+   if(a===undefined)return true;
+   return !!a&&txt(a.words,750)&&arr(a.views,12,t=>t===null||arr(t,4,x=>txt(x,500))&&t.length===4)&&a.views.length===12&&
+     arr(a.people,53,r=>r===null||Array.isArray(r)&&r.length===3&&txt(r[0],100)&&integer(r[1],0,3)&&txt(r[2],500))&&a.people.length===53
+ }
+ const sample='Today I’ll make time for a real conversation, a little movement or something I’m curious about. I can enjoy it without having to be good at it.';
+ const choices=['Leave open','Yes','Maybe','No'];
+ const months=['Reconnect','Make time for people','Explore','Join in','Share','Belong','Return','Try together','Slow down','Learn together','Make space','Look back'];
+ const prompts=['Invite a friend for a Sunday breakfast.','Leave time for an unhurried conversation.','Take a ride or walk somewhere new.','Try a group activity once.','Share a story from something you enjoyed.','Repeat the experience you most want to return to.','Revisit a place you liked.','Let a friend choose the outing.','Enjoy a slow morning outside.','Discuss a book with someone.','Leave an evening open for a friend.','Tell someone which shared memory stayed with you.'];
+ const privacy='<p class="hint space">Saved in this browser and in planner backups. Excluded from Coach sync and Coach copy.</p>';
+ const dateLabel=m=>MONTHS[(m+12)%12]+' '+(2027+Math.floor(m/12));
+ const latest=m=>get().views[m]||['','','',''];
+ let anchor=current,expanded=false,opened=false;
+ function morning(){
+   if(!active('manifesto'))return '';
+   const line=get().words;
+   return '<section class="rfMorning"><div class="grow"><div class="eyebrow">Morning manifesto'+(line?'':' · Example')+'</div><p class="wrap">'+e(line||sample)+'</p></div>'+edit('rfWords','morning manifesto')+'</section>'
+ }
+ function words(){
+   dialog('Morning manifesto','<p class="hint">What do you want to remember before you pick up your phone? Clear the text to restore the example.</p>'+input('In my own words','words',get().words||sample,750,5)+privacy,d=>{store().words=d.words.trim()})
+ }
+ function weeklyCard(){
+   if(!active('connection'))return '';
+   const r=get().people[wk];
+   return '<section class="rfWrap"><div class="row"><div class="grow"><div class="mini">Connection · '+span(wk)+'</div><h3>'+(r?'A moment saved':'Who made time feel well spent?')+'</h3></div>'+btn('rfPerson:'+wk,r?'View':'Reflect','outline')+'</div><p class="hint">Optional and private. '+(r?'Open your reflection to see the details.':'An initial is enough.')+'</p></section>'
+ }
+ function person(i){
+   const row=get().people[i],r=row||['',0,''];
+   dialog('Connection · '+span(i),input('Who did you enjoy spending time with?','who',r[0],100)+selectable('again','Would you like to meet again?',choices,r[1])+input('What stayed with you, or what could you do together?','moment',r[2],500,3)+privacy,d=>{
+     const a=[d.who.trim(),+d.again,d.moment.trim()];
+     store().people[i]=a.some(Boolean)?a:null
+   },'Save reflection',row?btn('rfClear:'+i,'Delete','quiet'):'')
+ }
+ function monthCard(m){
+   if(!active('connection'))return '';
+   const people=get().people,indices=people.map((_,i)=>i).filter(i=>weekMonth(i)===m);
+   const n=indices.filter(i=>people[i]).length;
+   return '<section class="rfWrap" id="rfPeople"><div class="row"><div class="grow"><div class="mini">'+MONTHS[m]+' · Private</div><h3>Connection reflections</h3></div>'+btn('rfReveal',expanded?'Hide':'View weeks','outline','','aria-expanded="'+expanded+'"')+'</div><p class="hint">'+(n?n+' saved.':'Who would you like to see again?')+' Weeks are grouped by their end date.</p>'+
+    (expanded?indices.map(i=>{
+      const r=people[i];
+      return '<div class="idea"><div class="grow"><div class="mini">'+span(i)+'</div>'+(r?'<strong class="wrap">'+e(r[0]||'Shared moment')+'</strong>'+(r[1]?'<p class="small">Meet again · '+choices[r[1]]+'</p>':'')+'<p class="wrap">'+e(r[2])+'</p>':'')+'</div>'+btn('rfPerson:'+i,r?'Edit':'Reflect','outline')+'</div>'
+    }).join(''):'')+'</section>'
+ }
+ function yearLink(){
+   if(!active('trajectory'))return '';
+   return '<section class="vbLink rfEntry row"><div class="grow"><b>Six-month trajectory</b><p class="small">Compare where you were, where you are and where you want to be.</p></div>'+btn('rfOpen:'+current,'Compare months','outline')+'</section>'
+ }
+ function monthLink(m){
+   if(!active('trajectory'))return '';
+   const step=latest(m)[3];
+   return '<section class="rfWrap"><div class="row"><div class="grow"><div class="mini">Six-month trajectory</div><p class="wrap">'+e(step||'What would make '+MONTHS[m]+' memorable?')+'</p></div>'+btn('rfOpen:'+m,'Compare','outline')+'</div></section>'
+ }
+ function editView(m){
+   const v=latest(m),prior=m>=6?latest(m-6):null;
+   dialog(dateLabel(m)+' · Trajectory','<p class="small">Use your own observations. Leave unknowns blank.</p>'+
+     input(dateLabel(m-6)+' · What was life like?','past',v[0],500,2,prior?.[1]?'placeholder="Leave blank to show your earlier observation"':'')+
+     (prior?.[1]?'<p class="small wrap">Earlier observation · '+e(prior[1])+'</p>':'')+
+     input(dateLabel(m)+' · What is happening?','now',v[1],500,2)+
+     input(dateLabel(m+6)+' · What would you like to be different?','next',v[2],500,2)+
+     input('One experience for '+MONTHS[m]+' (optional)','step',v[3],500,2,'placeholder="'+e(prompts[m])+'"')+privacy,
+     d=>{const t=['past','now','next','step'].map(k=>d[k].trim());store().views[m]=t.some(Boolean)?t:null},'Save snapshot')
+ }
+ function timeline(){
+   const m=anchor,v=latest(m),prior=m>=6?latest(m-6):null,start=m<6?0:6;
+   const col=(tag,date,text,question,cls)=>'<div class="rfMoment '+cls+'"><div class="mini">'+tag+'</div><h3>'+dateLabel(date)+'</h3>'+(text?'<p class="wrap">'+e(text)+'</p>':'<p class="hint">'+question+'</p>')+'</div>';
+   return '<div class="head"><div><div class="eyebrow">Year · One month at a time</div><h2>Six-month trajectory</h2></div>'+btn('rfBack','Back to year','outline')+'</div>'+
+     '<div class="months">'+MONTHS.map((s,i)=>btn('rfMonth:'+i,s.slice(0,3),'','','aria-pressed="'+(m===i)+'" '+(m===i?'aria-current="date"':''))).join('')+'</div>'+
+     '<section class="rfPrivate"><div class="row"><div class="grow"><div class="mini">Looking from '+dateLabel(m)+'</div><h3>What has changed?</h3></div>'+btn('rfEdit:'+m,v.some(Boolean)?'Edit snapshot':'Write snapshot','primary')+'</div><div class="rfLine">'+
+     col(!v[0]&&prior?.[1]?'Earlier observation':'Six months earlier',m-6,v[0]||prior?.[1],'What did an ordinary week look like?','rfThen')+
+     col('Observation',m,v[1],'What are you actually doing this month?','rfNow')+
+     col('Hope · six months on',m+6,v[2],'What would you like to make room for?','rfNext')+'</div>'+
+     (prior?.[2]?'<div class="rfReview"><div class="mini">What I hoped for in '+dateLabel(m-6)+'</div><p class="wrap">'+e(prior[2])+'</p><p class="hint">How does that compare with your observation for '+MONTHS[m]+'?</p></div>':'')+'</section>'+
+     '<section class="rfPrivate"><div class="mini">'+MONTHS[start]+' – '+MONTHS[start+5]+' 2027</div><h3>One experience at a time</h3><p class="hint">Tap a month to write a possibility. Examples stay off your calendar. A blank month is fine.</p><div class="rfPath">'+
+       months.slice(start,start+6).map((t,i)=>{
+         const j=start+i,step=latest(j)[3];
+         return btn('rfStep:'+j,'<span class="mini">'+MONTHS[j]+' · '+(step?'My idea':'Example')+'</span>'+(step?'<span class="wrap">'+e(step)+'</span>':'<strong>'+e(t)+'</strong><span class="small">'+e(prompts[j])+'</span>'),'rfStep'+(j===m?' rfCurrent':''))
+       }).join('')+'</div>'+privacy+'</section>'
+ }
+ function editStep(i){
+   dialog(MONTHS[i]+' · One experience','<p class="hint">Example · '+e(prompts[i])+'</p>'+input('What sounds worth trying?','step',latest(i)[3],500,3)+
+    '<p class="hint">Leave this blank to restore the example. No goal or check-in is created.</p>',d=>{
+      const row=[...latest(i)];row[3]=d.step.trim();store().views[i]=row.some(Boolean)?row:null
+    },'Save idea')
+ }
+ function close(){opened=false;expanded=false}
+ function open(i){close();vision.close();tab='Year';anchor=i;opened=active('trajectory')}
+ function act(a,i){
+   switch(a){
+    case 'rfWords':words();break;
+    case 'rfPerson':person(i);break;
+    case 'rfClear':dialog('Delete this reflection?','<p>This removes only the connection note for '+span(i)+'. Your weekly plan and check-in stay intact.</p>',()=>{store().people[i]=null},'Delete');break;
+    case 'rfReveal':expanded=!expanded;render();break;
+    case 'rfOpen':open(i);render(true);break;
+    case 'rfBack':close();tab='Year';render(true);break;
+    case 'rfMonth':anchor=i;render();break;
+    case 'rfEdit':editView(i);break;
+    case 'rfStep':editStep(i);break;
+    default:if(['tab','month','summary','jump','current','move','vOpen'].includes(a))close();return false
+   }
+   return true
+ }
+ return {valid,morning,weeklyCard,monthCard,yearLink,monthLink,timeline,act,close,open,get opened(){return opened}}
+})();
+
 let month=current,tab='Week',cat=-1,term='',light=false,db=validate(starter()),known=null,blocked=false,ok=false;
 try{known=localStorage.getItem(key);if(known!==null)db=validate(JSON.parse(known));ok=true}catch{blocked=true}
 const active=k=>!db.hidden.includes(k),all=k=>db.items.filter(x=>!x.paused&&x.kind===k).sort((a,b)=>a.m-b.m);
@@ -978,11 +1106,13 @@ function section(k,items,calendar=false){
  return `<section class="${k} ${k==='challenge'?'wide':''}"><div class="row"><div class="summary"><span class="symbol">${icon(k)}</span><div><h3>${k==='challenge'&&items.length>1?'Big challenges':labels[k]}</h3><small>${k==='challenge'?'Misogi · ':''}${count} of ${items.length} complete</small></div></div>${btn('new:'+k,'','square','plus',`aria-label="Add to ${labels[k]}"`)}</div>${items.map(x=>task(x,calendar)).join('')||`<p class="hint">Use + to add your own, or choose from Ideas.</p>`}</section>`
 }
 function yearView(){
+ if(reflections.opened&&active("trajectory"))return reflections.timeline();
  if(vision.open&&active("vision"))return vision.view();
  let paused=db.items.filter(x=>x.paused);
  return `<div class="head"><div><div class="eyebrow">2027 · Year plan</div><h2>My priorities</h2></div><div class="flex">${btn('modules','Modules','outline','settings')}${btn('new:goal','Add goal','primary','plus')}</div></div>
  <div class="row" style="margin-bottom:20px"><div class="wrap" style="font:italic 1.24rem/1.4 Georgia,serif">${e(db.theme||'Give this year a theme')}</div>${edit('theme','year theme')}</div>
  ${active('vision')?`<section class="vbLink row"><div class="grow"><b>Vision board</b><p class="small">Eight areas · four quarters · one vision</p></div>${btn('vOpen','Open 8 × 8 board','outline')}</section>`:''}
+ ${reflections.yearLink()}
  ${active('challenge')?section('challenge',all('challenge')):''}
  ${active('cycles')?'<details class="cycles"><summary>Four 12-week cycles · questions and trade-offs</summary><div class="grid space">'+[0,1,2,3].map(k=>cycleBox(k)).join('')+'</div></details>':''}
  <div class="yeargrid">${['adventure','habit'].filter(active).map(k=>section(k,all(k))).join('')}</div>
@@ -1004,6 +1134,8 @@ function monthView(){
  ${groups.map(([k,list])=>section(k,list,true)).join('')||'<p class="sheet">Pick one small step from Ideas or add your own.</p>'}
  <section class="row"><div class="grow"><h3>Coach sync</h3><span id="coachMonth" class="small" role="status">${e(coaching.status)}</span></div>${btn('coach',coaching.grant()?'Manage':'Set up','outline')}</section>
  ${active('learn')?monthInsights(month):''}
+ ${reflections.monthCard(month)}
+ ${reflections.monthLink(month)}
  ${active('review')?`<section><div class="row"><div><div class="eyebrow">Review · ${new Date(2027,month+1,0).getDate()} ${MONTHS[month]}</div><h3>End of the month</h3></div>${edit('review','monthly review')}</div>${r.map((v,i)=>`<p class="small">${questions[i]}</p><p class="wrap" style="margin-bottom:12px">${e(v||'—')}</p>`).join('')}<p class="small">${fiveQ}</p><p class="wrap">${e(db.life.five[month]||'—')}</p>${btn('review','Write review','outline space')}</section>`:''}`
 }
 function results(){
@@ -1083,13 +1215,13 @@ $('#file').onchange=async ev=>{
  if(file.size>50000000)throw Error();
  let draft=validate(JSON.parse(await file.text()));
  dialog('Import this plan?',`<p class="wrap">${e(draft.theme)}</p><p class="space">${draft.items.length} items · ${draft.pages.length} notebook pages</p><p class="space">This will replace the planner in this browser. Your coaching journal stays separate. Importing turns off Coach sync until you reconnect.</p><div class="space">${btn('backup','Back up current plan first','outline')}</div>`,()=>{
- coaching.stop(true);vision.close();auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
+ coaching.stop(true);reflections.close();vision.close();auditUndo=null;auditPage=false;db=draft;tab='Year';month=current;wk=weekToday;skipPick=0;try{known=localStorage.getItem(key);blocked=false}catch{}window.scrollTo(0,0)
  },'Import plan')
  }catch{notice('Invalid planner file. For a coaching layer, use My journal.')}
 };
 function change(op){
  let [action,a,b]=op.split(':'),i=+a,x=db.items.find(v=>v.id===i);
- if(vision.act(action,i)||coaching.act(action)||auditOp(action,a)||lifeAction(action,a))return;
+ if(reflections.act(action,i)||vision.act(action,i)||coaching.act(action)||auditOp(action,a)||lifeAction(action,a))return;
  switch(action){
  case 'tab':vision.close();auditPage=false;tab=a;render(true);return;
  case 'backup':backup();return;
@@ -1128,12 +1260,20 @@ function change(op){
 document.addEventListener('click',event=>{const b=event.target.closest('[data-op]');if(b)change(b.dataset.op)});
 window.addEventListener('storage',ev=>{if((ev.key===key||ev.key===null)&&ev.newValue!==known){blocked=true;ok=false;sync();notice('Another tab changed your planner. Back up unsaved edits, then reload.')}});
 function openVisionLink(){
+ if(window.location?.hash==='#trajectory'){reflections.open(current);return}
+ if(window.location?.hash==='#connections'){reflections.close();vision.close();tab='Month';month=current;return}
+ if(window.location?.hash==='#morning'){reflections.close();vision.close();tab='Week';return}
+ reflections.close();
  if(window.location?.hash!=='#vision')return;
  tab='Year';vision.start()
 }
 openVisionLink();
-window.addEventListener('hashchange',()=>{if(window.location.hash==='#vision'){if(modal.open)modal.close();openVisionLink();render(true)}});
+window.addEventListener('hashchange',()=>{if(['#vision','#trajectory','#connections','#morning'].includes(window.location.hash)){if(modal.open)modal.close();openVisionLink();render(true)}});
 render();coaching.init();
+function scrollReflection(){
+ if(window.location?.hash==='#connections')$('#rfPeople')?.scrollIntoView?.({block:'center'})
+}
+window.addEventListener('hashchange',scrollReflection);scrollReflection();
 
 
 </script></body></html>
